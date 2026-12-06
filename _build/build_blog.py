@@ -324,6 +324,7 @@ def head(lang, title, desc, url, alts, extra="", og_img="images/olha-portrait.jp
          '<meta property="og:locale" content="%s">\n<link rel="canonical" href="%s">\n' % (B.LOCALE[lang], url)]
     for l2, u in alts.items():
         o.append('<link rel="alternate" hreflang="%s" href="%s">\n' % (l2, u))
+    o.append('<link rel="alternate" type="application/rss+xml" title="%s" href="%s">\n' % (esc(FEED_TITLE[lang]), feed_url(lang)))
     o.append(extra)
     o.append('<style>\n' + B.FONTS + B.CSS + BLOG_CSS + '</style>\n' + B.analytics_html() + '</head>\n<body>\n\n')
     return "".join(o)
@@ -419,6 +420,69 @@ def render_post(p, lang):
     return "".join(o).replace(" €", " €")
 
 
+# RSS-лента для Pinterest (Auto-publish) и читалок, 06.12.2026.
+# Адреса: /feed.xml (DE), /uk/feed.xml, /ru/feed.xml. Пересобирается вместе с блогом.
+# Картинка пина берётся так: images/blog/pin/<slug без .html>.jpg (или .png), если файл есть;
+# иначе картинка статьи ("image"); иначе вертикальный портрет. Для Pinterest лучше 1000×1500 (2:3).
+FEED_TITLE = {
+    "de": "Olha Polishchuk – Blog: Google Maps & Website für Selbstständige",
+    "uk": "Olha Polishchuk — блог: Google Maps і сайти для малого бізнесу",
+    "ru": "Olha Polishchuk — блог: Google Maps и сайты для малого бизнеса",
+}
+PIN_DIR = "images/blog/pin"
+DEFAULT_PIN = "images/olha-portrait.jpg"
+
+
+def feed_url(lang):
+    return B.SITE + B.PATHS[lang] + "feed.xml"
+
+
+def pin_image(p, lang):
+    stem = os.path.splitext(p[lang]["slug"])[0]
+    for ext in (".jpg", ".jpeg", ".png", ".webp"):
+        rel = "%s/%s%s" % (PIN_DIR, stem, ext)
+        if os.path.exists(os.path.join(B._ROOT, rel)):
+            return rel
+    return p.get("image", {}).get(lang, DEFAULT_PIN)
+
+
+def rfc822(d):
+    import datetime
+    from email.utils import format_datetime
+    y, m, dd = (int(x) for x in d.split("-"))
+    return format_datetime(datetime.datetime(y, m, dd, 9, 0, tzinfo=datetime.timezone(datetime.timedelta(hours=1))))
+
+
+def x(s):
+    return html.escape(s, quote=True)
+
+
+def render_feed(lang):
+    u = UI[lang]
+    mime = {".jpg": "image/jpeg", ".jpeg": "image/jpeg", ".png": "image/png", ".webp": "image/webp"}
+    posts = sorted([p for p in POSTS if lang in p], key=lambda q: q["date"], reverse=True)
+    last = max(p.get("updated", p["date"]) for p in posts)
+    o = ['<?xml version="1.0" encoding="UTF-8"?>\n',
+         '<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom" xmlns:media="http://search.yahoo.com/mrss/">\n<channel>\n',
+         '<title>%s</title>\n<link>%s</link>\n<description>%s</description>\n' % (x(FEED_TITLE[lang]), B.SITE + B.PATHS[lang] + "blog/", x(u["desc"])),
+         '<language>%s</language>\n<lastBuildDate>%s</lastBuildDate>\n' % (B.LOCALE[lang].replace("_", "-").lower(), rfc822(last)),
+         '<atom:link href="%s" rel="self" type="application/rss+xml"/>\n' % feed_url(lang),
+         '<image><url>%sicon-512.png</url><title>%s</title><link>%s</link></image>\n' % (B.SITE, x(FEED_TITLE[lang]), B.SITE + B.PATHS[lang] + "blog/")]
+    for p in posts:
+        a = p[lang]
+        url = B.SITE + B.PATHS[lang] + "blog/" + a["slug"]
+        img = pin_image(p, lang)
+        full = os.path.join(B._ROOT, img)
+        size = os.path.getsize(full) if os.path.exists(full) else 0
+        typ = mime.get(os.path.splitext(img)[1].lower(), "image/jpeg")
+        o.append('<item>\n<title>%s</title>\n<link>%s</link>\n<guid isPermaLink="true">%s</guid>\n<pubDate>%s</pubDate>\n' % (x(a["title"]), url, url, rfc822(p["date"])))
+        o.append('<description>%s</description>\n' % x(a["desc"]))
+        o.append('<enclosure url="%s" length="%d" type="%s"/>\n<media:content url="%s" medium="image" type="%s"/>\n' % (B.SITE + img, size, typ, B.SITE + img, typ))
+        o.append('</item>\n')
+    o.append('</channel>\n</rss>\n')
+    return "".join(o)
+
+
 def main():
     root = sys.argv[1] if len(sys.argv) > 1 else os.path.join(os.path.dirname(os.path.abspath(__file__)), "..")
     for lang in B.BLOG_LANGS:
@@ -426,6 +490,9 @@ def main():
         os.makedirs(d, exist_ok=True)
         with open(os.path.join(d, "index.html"), "w", encoding="utf-8", newline="\n") as f:
             f.write(render_index(lang))
+        with open(os.path.join(root, B.PATHS[lang], "feed.xml"), "w", encoding="utf-8", newline="\n") as f:
+            f.write(render_feed(lang))
+        print("ok", lang, "feed.xml")
         print("ok", lang, "blog/index.html")
         for p in POSTS:
             if lang in p:

@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom" xmlns:media="http://search.yahoo.com/mrss/">
+<channel>
+<title>Olha Polishchuk — блог: Google Maps и сайты для малого бизнеса</title>
+<link>https://olhapolishchuk.de/ru/blog/</link>
+<description>Статьи для мастеров, салонов, кафе и самозанятых в Германии: Google Maps, сайт-визитка, отзывы, Impressum.</description>
+<language>ru-ru</language>
+<lastBuildDate>Tue, 24 Nov 2026 09:00:00 +0100</lastBuildDate>
+<atom:link href="https://olhapolishchuk.de/ru/feed.xml" rel="self" type="application/rss+xml"/>
+<image><url>https://olhapolishchuk.de/icon-512.png</url><title>Olha Polishchuk — блог: Google Maps и сайты для малого бизнеса</title><link>https://olhapolishchuk.de/ru/blog/</link></image>
+<item>
+<title>Impressum и Datenschutz для мастера маникюра и косметолога: что обязательно в 2026 году</title>
+<link>https://olhapolishchuk.de/ru/blog/impressum-i-datenschutz-dlya-mastera.html</link>
+<guid isPermaLink="true">https://olhapolishchuk.de/ru/blog/impressum-i-datenschutz-dlya-mastera.html</guid>
+<pubDate>Tue, 24 Nov 2026 09:00:00 +0100</pubDate>
+<description>Что должно быть в Impressum и Datenschutz у мастера маникюра и косметолога: адрес при работе из дома, Wirtschafts-ID, Instagram, онлайн-запись, фото «до/после».</description>
+<enclosure url="https://olhapolishchuk.de/images/blog/pin/impressum-i-datenschutz-dlya-mastera.jpg" length="120353" type="image/jpeg"/>
+<media:content url="https://olhapolishchuk.de/images/blog/pin/impressum-i-datenschutz-dlya-mastera.jpg" medium="image" type="image/jpeg"/>
+</item>
+<item>
+<title>Tilda или заказать сайт: что выбрать мастеру в Германии</title>
+<link>https://olhapolishchuk.de/ru/blog/tilda-ili-zakazat-sajt.html</link>
+<guid isPermaLink="true">https://olhapolishchuk.de/ru/blog/tilda-ili-zakazat-sajt.html</guid>
+<pubDate>Fri, 20 Nov 2026 09:00:00 +0100</pubDate>
+<description>Сделать сайт самой на Tilda или заказать? Сравниваю деньги, время и то, о чём конструктор не скажет: Impressum, Datenschutz, немецкие тексты и Google Maps.</description>
+<enclosure url="https://olhapolishchuk.de/images/blog/pin/tilda-ili-zakazat-sajt.jpg" length="122249" type="image/jpeg"/>
+<media:content url="https://olhapolishchuk.de/images/blog/pin/tilda-ili-zakazat-sajt.jpg" medium="image" type="image/jpeg"/>
+</item>
+<item>
+<title>Только Instagram — это аренда</title>
+<link>https://olhapolishchuk.de/ru/blog/tolko-instagram-eto-arenda.html</link>
+<guid isPermaLink="true">https://olhapolishchuk.de/ru/blog/tolko-instagram-eto-arenda.html</guid>
+<pubDate>Sat, 07 Nov 2026 09:00:00 +0100</pubDate>
+<description>Аккаунт могут заблокировать за один день. Почему сайт и Google-профиль — ваша собственность, а Instagram — съёмное жильё.</description>
+<enclosure url="https://olhapolishchuk.de/images/blog/pin/tolko-instagram-eto-arenda.jpg" length="118606" type="image/jpeg"/>
+<media:content url="https://olhapolishchuk.de/images/blog/pin/tolko-instagram-eto-arenda.jpg" medium="image" type="image/jpeg"/>
+</item>
+<item>
+<title>Почему вас не находят в Google Maps: 7 причин, о которых молчат чек-листы</title>
+<link>https://olhapolishchuk.de/ru/blog/pochemu-vas-ne-nakhodyat-v-google-maps.html</link>
+<guid isPermaLink="true">https://olhapolishchuk.de/ru/blog/pochemu-vas-ne-nakhodyat-v-google-maps.html</guid>
+<pubDate>Wed, 28 Oct 2026 09:00:00 +0100</pubDate>
+<description>Профиль заполнен, а клиенты не находят? Разбираю, как Google решает, кого показать на карте, и 7 причин, почему вас там нет — для бизнеса в Германии.</description>
+<enclosure url="https://olhapolishchuk.de/images/blog/pin/pochemu-vas-ne-nakhodyat-v-google-maps.jpg" length="101418" type="image/jpeg"/>
+<media:content url="https://olhapolishchuk.de/images/blog/pin/pochemu-vas-ne-nakhodyat-v-google-maps.jpg" medium="image" type="image/jpeg"/>
+</item>
+</channel>
+</rss>
