@@ -1,94 +1,106 @@
 {
  "": {
-  "date": "2026-12-09",
-  "hash": "8507aa687889f133444077f39c5ff8778f84625ee564af8ec7d4063bb38aa36d"
+  "date": "2026-12-14",
+  "hash": "e37efa080734b80f0e8816e7f6321f78e6b8e0dbb55bb396a7eec35967c4edbe"
  },
  "blog/": {
-  "date": "2026-12-09",
-  "hash": "ff0759c5351a234105ba51c57ced2b3ee78d34f1fe88d877776c6a862ac59720"
+  "date": "2026-12-14",
+  "hash": "b1190533e21901ad1ea898b8f1117ee2922a9e63e8d2d60f353e61fa3c6daa27"
+ },
+ "blog/auf-google-bewertungen-antworten.html": {
+  "date": "2026-12-14",
+  "hash": "f9f052982471919a76779482e2d63a3951ddedc925192ca150e9b375430b96dd"
  },
  "blog/impressum-datenschutz-nagelstudio-kosmetikstudio.html": {
-  "date": "2026-12-09",
-  "hash": "60ffc9551ce7108ddd554d946849bfe9d973f5b99d435f854510eb52ca6ead17"
+  "date": "2026-12-14",
+  "hash": "40c06391877d5c53011cda9fd6c1d99354a4dc3e631fae352b1caa5cff005669"
  },
  "blog/nur-instagram-ist-miete.html": {
-  "date": "2026-12-09",
-  "hash": "98dd0e458c958f70369e8db23452ed49c60b8195b4f6a598a016ff67dc7a69ee"
+  "date": "2026-12-14",
+  "hash": "c891d6483b89e8ac25567acb26a89cd2fd53777c00c5f3f5ec06b27e244017e7"
  },
  "blog/tilda-oder-website-erstellen-lassen.html": {
-  "date": "2026-12-09",
-  "hash": "17d0d17af785b7d71316d5d6d6eb4ae4fcbd6945c972d6d4f0085fd832269711"
+  "date": "2026-12-14",
+  "hash": "af89b1b5e77bd49df1ee09973cadae61529b84bc7bec198072ef84524b2993c8"
  },
  "blog/warum-sie-bei-google-maps-nicht-gefunden-werden.html": {
-  "date": "2026-12-09",
-  "hash": "723072d2cf9a28d2ecc2d6f5f200c16d7999de367f293510ec82d7d195b0b0ea"
+  "date": "2026-12-14",
+  "hash": "284097d2694ae8e2192023682428d356e4deaf3bbe9bdfaa38f50ded5be325a8"
  },
  "checklist-google-maps.html": {
   "date": "2026-11-28",
   "hash": "31b09042f1ebf0c6b63fab51d9b1de6869fd1918ac48d6e743be9247d48c8445"
  },
  "ru/": {
-  "date": "2026-12-09",
-  "hash": "c0e741f3022b4511e935e6042372d2e8d3d50a7d04825eef878a56dfaf106979"
+  "date": "2026-12-14",
+  "hash": "cfac34586afb80de8eac605de1331620f60b3202fa4f205a1a819a5b5bc16ebf"
  },
  "ru/blog/": {
-  "date": "2026-12-09",
-  "hash": "8f806d19df46b4e53610d5e3222ac5f4ced5d8fa2348b9b2e9dba3eede0fec72"
+  "date": "2026-12-14",
+  "hash": "bc36d3b35db39b2028ba49912702512fa6a5e7e8469141e375e77f59efcb88db"
  },
  "ru/blog/impressum-i-datenschutz-dlya-mastera.html": {
-  "date": "2026-12-09",
-  "hash": "85594b701c3aa2b20ad453a2b5765f99c62039ce348886fbd216f7f284cfd242"
+  "date": "2026-12-14",
+  "hash": "f3a84239512a3a1fb66a853dd434490e406f693b60c940feb1a36f7f8b492e98"
+ },
+ "ru/blog/otvety-na-otzyvy-v-google.html": {
+  "date": "2026-12-14",
+  "hash": "112d0d595932e8f788514880ef327716287f41c2e482fd7bc6293d92e72966dd"
  },
  "ru/blog/pochemu-vas-ne-nakhodyat-v-google-maps.html": {
-  "date": "2026-12-09",
-  "hash": "794f05826205a076ae22b847cec9a8a62303d14751a0d7bb40a314fb18efa1f9"
+  "date": "2026-12-14",
+  "hash": "f591e21aae27b29c4977c577c6685c258c261a0e33b36efd188342ca6fe923a8"
  },
  "ru/blog/tilda-ili-zakazat-sajt.html": {
-  "date": "2026-12-09",
-  "hash": "0f1bec39e12f739752588f5aeb5ef5114af7bdea29c8de34d09c0f0e8da1b6db"
+  "date": "2026-12-14",
+  "hash": "0ea3c5360fdf8a50a2b40830a18623af2aa745de2979ebf4b8af7fb985fb29f9"
  },
  "ru/blog/tolko-instagram-eto-arenda.html": {
-  "date": "2026-12-09",
-  "hash": "02fbf5225285a27cb70d4580ab94718a6605eb7df8acfe254362d504c027894b"
+  "date": "2026-12-14",
+  "hash": "fe51d96cb506cdc1a9981524388bb6b109b55507efab66ca3f5a8edeae67c75f"
  },
  "ru/checklist-google-maps.html": {
   "date": "2026-11-28",
   "hash": "8e955b0b1eb722989ac75ebf45067ec2dcb57f67ec8776e8aead42b833a33bec"
  },
  "ru/sait-vizitka-dlya-mastera-manikyura.html": {
-  "date": "2026-12-09",
-  "hash": "4c504ad44de8f13c50e5f16a7df2d830cc92fdaa46b1988f1a5e8bb99bf476be"
+  "date": "2026-12-14",
+  "hash": "34e14d06f71e326069bb516206e46b88d073705d89bc2f771a343393ee281603"
  },
  "uk/": {
-  "date": "2026-12-09",
-  "hash": "6400adc944223b9e9d8b3e19970b81033d48647d80414a95b0c228e55203fcc0"
+  "date": "2026-12-14",
+  "hash": "b9ecc4af264a41f063f8a054eae3e9f5fbf009a8d0332b4d6f3d7c5df8ff678a"
  },
  "uk/blog/": {
-  "date": "2026-12-09",
-  "hash": "a13d0d9bfcc66055e0212c22c230951706c4c0b7da82330694b76c10f4ed3b3a"
+  "date": "2026-12-14",
+  "hash": "67d3037f8eb4324f1f10b19aef73c37299402a8a104efa383a835663dca62b4c"
  },
  "uk/blog/chomu-vas-ne-znakhodyat-u-google-maps.html": {
-  "date": "2026-12-09",
-  "hash": "d7f369d870270a92a9a9880a56c7132c1f4af5a5fd8c7a655ce4d92044772f88"
+  "date": "2026-12-14",
+  "hash": "36d65f07de0d3ddadbec53733d4361352c1c45cfeab7a598490883eafeffdbc3"
  },
  "uk/blog/impressum-i-datenschutz-dlia-maistra.html": {
-  "date": "2026-12-09",
-  "hash": "c455d6dd9a177a75c6a47d430a23c2bdaddfd878b98a843c77dbe499830566e8"
+  "date": "2026-12-14",
+  "hash": "9d850ade69fbe05d847876b319ce1fa90c6676d87add3aebd0ce65d092ecdb24"
  },
  "uk/blog/tilda-chy-zamovyty-sait.html": {
-  "date": "2026-12-09",
-  "hash": "4ec52e0928b48ba29d693d3951929b0780e72aa51a2d19779797e8ec8d8ed611"
+  "date": "2026-12-14",
+  "hash": "2f0d0c01bfe050c7f3faef6b229a4b0cceac3f62d1b04e271e8c4d5bc5c38321"
  },
  "uk/blog/tilky-instagram-tse-orenda.html": {
-  "date": "2026-12-09",
-  "hash": "e2ea7615b755e1d346668ed343ef12e266bb9aa5b9b6f24cf521ce6e3c10129d"
+  "date": "2026-12-14",
+  "hash": "ce2b15d91205d5a2cc46b4e9427376a8824c032c3306bf4ded3fb0274b4c1d83"
+ },
+ "uk/blog/vidpovidi-na-vidguky-v-google.html": {
+  "date": "2026-12-14",
+  "hash": "d4b8a064928cdf1a9116e8423166339a890bffa99b7bba849c54a650b547083a"
  },
  "uk/checklist-google-maps.html": {
   "date": "2026-11-28",
   "hash": "1636ee40502428409270929e31befab2d754212f84e21b8947514fe4f63d10c6"
  },
  "uk/sait-vizytka-dlia-maistra-manikiuru.html": {
-  "date": "2026-12-09",
-  "hash": "34cad9f8dd167981b82bbba26accc0ee3ade2a5e3606ef64fd694fc83e45c364"
+  "date": "2026-12-14",
+  "hash": "70e87c01aa7d562d722916ee321091ee7c48ad1d6dc066b50915a93ddeaf49f5"
  }
 }

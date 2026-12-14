@@ -249,6 +249,10 @@ POSTS.append(TILDA_POST)
 from blog_posts_impressum import IMPRESSUM_POST  # noqa: E402
 POSTS.append(IMPRESSUM_POST)
 
+# Статья «Ответы на отзывы в Google» (14.12.2026) — RU/UK/DE в отдельном файле
+from blog_posts_otzyvy import OTZYVY_POST  # noqa: E402
+POSTS.append(OTZYVY_POST)
+
 # Доп. стили блога: картинки и таблицы в статьях
 HEADER = "/images/blog/blog-header.jpg"  # фото-шапка списка статей (Canva, 2:1)
 DEKO = "/images/blog/blog-deko.png"  # иллюстрация в списке статей; исходник — blog-deko.svg рядом
