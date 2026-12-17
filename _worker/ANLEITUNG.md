@@ -55,3 +55,18 @@ git push
 | `whatsapp-float` | круглая зелёная кнопка WhatsApp в углу (видна всегда) |
 | `formular-gesendet` / `formular-fehler` | форма ушла / не ушла |
 | `puzzle-geloest`, `puzzle-checkliste`, `puzzle-whatsapp` | пазл в «Обо мне» |
+| `demo-cta-hero` | 17.12: кнопка «Бесплатное демо» в hero / шапке / нижней панели (+ `wo`: hero/header/bar) |
+| `demo-form-gesendet` / `demo-form-fehler` | форма демо ушла / не ушла |
+| `demo-whatsapp` | кнопка «Написать „САЙТ“ в WhatsApp» (+ `wo`) |
+| `hero-demo-preview` | «Ваше демо за 10 секунд»: ввели название или сменили стиль |
+| `video-play` | запуск ролика в блоке «Опыт» (только RU/UK) |
+| `instagram-portfolio` | «Смотреть все работы в Instagram» |
+| `lang-hint` (+ `ziel`: ru/uk/close) | плашка языка на DE-странице |
+
+
+## Обновление Worker 17.12.2026 — форма «Бесплатное демо»
+В `kontakt.js` добавлена заявка `kind: "demo"` (Instagram, город, WhatsApp или e-mail). Старые формы работают как раньше.
+1. Cloudflare → Workers & Pages → `kontakt` → **Edit code**.
+2. Выделить весь код (Ctrl+A) → вставить содержимое `_worker/kontakt.js` → **Deploy**.
+3. Переменные (BREVO_API_KEY, TO_EMAIL, FROM_EMAIL) не трогать.
+4. Проверка после публикации сайта: заявка демо с телефона → письмо «[Website] Demo: …» в Gmail.

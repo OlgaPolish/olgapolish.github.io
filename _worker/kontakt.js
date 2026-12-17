@@ -11,6 +11,9 @@
  *
  * 20.11.2026: + заявки конструктора «Website selbst» (/website-selbst/, поле kind = "website-selbst").
  * Письмо с текстом заявки + вложение website-selbst.json (все поля). Фото не передаются — клиент шлёт их в WhatsApp.
+ *
+ * 17.12.2026: + заявка «Бесплатное демо» (поле kind = "demo"): Instagram*, город*, контакт* (WhatsApp или e-mail), имя (необяз.).
+ * Если контакт — e-mail, «Ответить» в Gmail идёт на него; если телефон — в письме ссылка wa.me.
  */
 
 const ALLOWED_ORIGINS = [
@@ -127,6 +130,57 @@ async function websiteSelbst(data, env, origin) {
   return json({ ok: true }, 200, origin);
 }
 
+const PHONE_RE = /^\+?[\d\s()\/-]{6,25}$/;
+
+function parseTermin(raw) {
+  const tm = TERMIN_RE.exec(clean(raw, 20));
+  if (!tm) return "";
+  const d = new Date(Date.UTC(+tm[1], +tm[2] - 1, +tm[3]));
+  return d.toLocaleDateString("de-DE", { weekday: "short", day: "2-digit", month: "2-digit", year: "numeric", timeZone: "UTC" }) + ", " + tm[4] + " Uhr";
+}
+
+async function demoAnfrage(data, env, origin) {
+  const one = (v, max) => clean(v, max).replace(/[\r\n]+/g, " ");
+  const insta = one(data.instagram, 200);
+  const city = one(data.city, 100);
+  const contact = one(data.contact, 200);
+  const name = one(data.name, 100);
+  const lang = LANG_LABEL[data.lang] || "DE";
+  const page = clean(data.page, 200);
+  const termin = parseTermin(data.termin);
+  const isMail = EMAIL_RE.test(contact);
+  const isPhone = !isMail && PHONE_RE.test(contact);
+  if (!insta || !city || !(isMail || isPhone)) return json({ ok: false, error: "invalid" }, 422, origin);
+
+  const wa = isPhone ? "https://wa.me/" + contact.replace(/[^\d]/g, "").replace(/^00/, "") : "";
+  const when = new Date().toLocaleString("de-DE", { timeZone: "Europe/Berlin" });
+  const text =
+    `KOSTENLOSE DEMO – neue Anfrage über olhapolishchuk.de (${lang})\n\n` +
+    (termin ? `WUNSCHTERMIN: ${termin}\n(noch nicht bestätigt)\n\n` : "") +
+    `Instagram: ${insta}\nStadt:     ${city}\nKontakt:   ${contact}${wa ? "  →  " + wa : ""}\nName:      ${name || "—"}\n\n` +
+    `Seite: ${page || "/"}\nZeit:  ${when}\n\n` +
+    (isMail ? `Antworten: einfach auf diese E-Mail antworten (geht direkt an ${contact}).`
+            : `Antworten: per WhatsApp (Link oben). Demo versprochen in 2–3 Werktagen.`);
+
+  const res = await fetch("https://api.brevo.com/v3/smtp/email", {
+    method: "POST",
+    headers: { "api-key": env.BREVO_API_KEY, "Content-Type": "application/json", "Accept": "application/json" },
+    body: JSON.stringify({
+      sender: { email: env.FROM_EMAIL, name: "Website olhapolishchuk.de" },
+      to: [{ email: env.TO_EMAIL, name: "Olha Polishchuk" }],
+      ...(isMail ? { replyTo: { email: contact, name: name || insta } } : {}),
+      subject: `[Website] Demo: ${insta} · ${city} (${lang})`,
+      textContent: text,
+      tags: ["website-demo"],
+    }),
+  });
+  if (!res.ok) {
+    console.log("Brevo error (demo)", res.status, (await res.text()).slice(0, 500));
+    return json({ ok: false, error: "send" }, 502, origin);
+  }
+  return json({ ok: true }, 200, origin);
+}
+
 export default {
   async fetch(request, env) {
     const origin = request.headers.get("Origin") || "";
@@ -150,6 +204,7 @@ export default {
     if (clean(data.website, 200) || Number(data.ms) < 3000) return json({ ok: true }, 200, origin);
 
     if (data.kind === "website-selbst") return websiteSelbst(data, env, origin);
+    if (data.kind === "demo") return demoAnfrage(data, env, origin);
 
     const name = clean(data.name, 100).replace(/[\r\n]+/g, " ");
     const email = clean(data.email, 200);

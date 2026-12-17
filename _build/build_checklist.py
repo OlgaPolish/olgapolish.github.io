@@ -369,7 +369,7 @@ def render(lang):
     for q, a in c["faq"]:
         w.append('<details><summary>%s</summary><p>%s</p></details>\n' % (e(q), e(a)))
     w.append('</div>\n')
-    w.append('<p class="sig">Olha Polishchuk · <a href="/%s">olhapolishchuk.de</a></p>\n</main>\n<script>%s</script>\n</body>\n</html>\n' % (B.PATHS[lang], JS))
+    w.append('<p class="sig">Olha Polishchuk · <a href="/%s">olhapolishchuk.de</a></p>\n</main>\n<script>%s</script>\n%s</body>\n</html>\n' % (B.PATHS[lang], JS, B.TOTOP))
     return "".join(w).replace(" €", " €")
 
 

@@ -24,8 +24,8 @@ UI = {
         desc="Artikel für Beauty-Studios, Salons, Cafés und Selbstständige in Deutschland: Google Maps, Website, Bewertungen, Impressum.",
         more="Weiterlesen →", home="Startseite", blog="Blog", min="Min. Lesezeit",
         cta_t="Soll ich mir Ihr Profil ansehen?",
-        cta_p="Kostenloser Google-Check: Ich schaue mir Ihr Profil in Google Maps an und schicke Ihnen 3–5 konkrete Schritte, was Sie verbessern können.",
-        cta_b1="Kostenloser Google-Check", cta_b2="Checkliste: 10 Punkte",
+        cta_p="Kostenlose Demo: In 2–3 Werktagen baue ich Ihre Webseite mit Ihren Fotos und schaue mir dabei Ihr Google-Profil an — mit 3–5 konkreten Schritten, was Sie verbessern können.",
+        cta_b1="Kostenlose Demo anfordern", cta_b2="Checkliste: 10 Punkte",
         months=["Januar", "Februar", "März", "April", "Mai", "Juni", "Juli", "August", "September", "Oktober", "November", "Dezember"],
     ),
     "uk": dict(
@@ -35,8 +35,8 @@ UI = {
         desc="Статті для майстрів, салонів, кафе й самозайнятих у Німеччині: Google Maps, сайт-візитка, відгуки, Impressum.",
         more="Читати →", home="Головна", blog="Блог", min="хв читання",
         cta_t="Хочете, я перевірю ваш профіль?",
-        cta_p="Безкоштовний аудит: подивлюся ваш профіль у Google Maps і надішлю 3–5 конкретних кроків, що виправити.",
-        cta_b1="Отримати безкоштовний аудит у Google", cta_b2="Чек-лист: 10 перевірок",
+        cta_p="Безкоштовне демо: за 2–3 робочі дні зберу ваш сайт із вашими фото й заразом подивлюся ваш профіль у Google — з 3–5 конкретними кроками, що виправити.",
+        cta_b1="Отримати безкоштовне демо", cta_b2="Чек-лист: 10 перевірок",
         months=["січня", "лютого", "березня", "квітня", "травня", "червня", "липня", "серпня", "вересня", "жовтня", "листопада", "грудня"],
     ),
     "ru": dict(
@@ -46,8 +46,8 @@ UI = {
         desc="Статьи для мастеров, салонов, кафе и самозанятых в Германии: Google Maps, сайт-визитка, отзывы, Impressum.",
         more="Читать →", home="Главная", blog="Блог", min="мин чтения",
         cta_t="Хотите, я проверю ваш профиль?",
-        cta_p="Бесплатный аудит: посмотрю ваш профиль в Google Maps и пришлю 3–5 конкретных шагов, что исправить.",
-        cta_b1="Получить бесплатный аудит в Google", cta_b2="Чек-лист: 10 проверок",
+        cta_p="Бесплатное демо: за 2–3 рабочих дня соберу ваш сайт с вашими фото и заодно посмотрю ваш профиль в Google — с 3–5 конкретными шагами, что исправить.",
+        cta_b1="Получить бесплатное демо", cta_b2="Чек-лист: 10 проверок",
         months=["января", "февраля", "марта", "апреля", "мая", "июня", "июля", "августа", "сентября", "октября", "ноября", "декабря"],
     ),
 }
@@ -253,6 +253,10 @@ POSTS.append(IMPRESSUM_POST)
 from blog_posts_otzyvy import OTZYVY_POST  # noqa: E402
 POSTS.append(OTZYVY_POST)
 
+# Лид-магнит «Работа после работы» (17.12.2026) — только RU, чек-лист + калькулятор, не в RSS
+from blog_posts_rabota import RABOTA_POST  # noqa: E402
+POSTS.append(RABOTA_POST)
+
 # Доп. стили блога: картинки и таблицы в статьях
 HEADER = "/images/blog/blog-header.jpg"  # фото-шапка списка статей (Canva, 2:1)
 DEKO = "/images/blog/blog-deko.png"  # иллюстрация в списке статей; исходник — blog-deko.svg рядом
@@ -288,7 +292,9 @@ def md(text):
     for block in [b.strip() for b in text.strip().split("\n\n") if b.strip()]:
         lines = block.split("\n")
         m = re.match(r"^!\[(.*?)\]\((.+?)\)$", block)
-        if m:
+        if block.startswith("<"):   # готовый HTML (интерактивные блоки, 17.12.2026) — как есть
+            out.append(block)
+        elif m:
             out.append('<figure>%s</figure>' % B.pic(m.group(2), 1200, 630, m.group(1), (600, 1200), "(max-width:760px) 92vw, 720px"))
         elif all(l.startswith("|") for l in lines):
             rows = [[c.strip() for c in l.strip().strip("|").split("|")] for l in lines]
@@ -356,7 +362,7 @@ def render_index(lang):
         if lang not in p:
             continue
         a = p[lang]
-        mins = max(1, round(words(a["body"]) / 180))
+        mins = a.get("mins") or max(1, round(words(a["body"]) / 180))
         o.append('<a class="post-card" href="/%sblog/%s"><div class="post-meta">%s · %d %s</div><h2>%s</h2><p>%s</p><span class="post-more">%s</span></a>\n' % (
             B.PATHS[lang], a["slug"], nice_date(p["date"], lang), mins, u["min"], esc(a["title"]), esc(a["excerpt"]), u["more"]))
     o.append('</div>\n</div>\n')
@@ -407,19 +413,21 @@ def render_post(p, lang):
         {"@type": "ListItem", "position": 1, "name": u["home"], "item": B.SITE + B.PATHS[lang]},
         {"@type": "ListItem", "position": 2, "name": u["blog"], "item": B.SITE + B.PATHS[lang] + "blog/"},
         {"@type": "ListItem", "position": 3, "name": a["title"], "item": url}]}
-    extra = '<meta property="og:type" content="article">\n<script type="application/ld+json">%s</script>\n<script type="application/ld+json">%s</script>\n' % (
+    extra = ('<style>%s</style>\n' % p["css"] if p.get("css") else "") + '<meta property="og:type" content="article">\n<script type="application/ld+json">%s</script>\n<script type="application/ld+json">%s</script>\n' % (
         json.dumps(ld, ensure_ascii=False), json.dumps(crumbs, ensure_ascii=False))
-    mins = max(1, round(words(a["body"]) / 180))
+    mins = a.get("mins") or max(1, round(words(a["body"]) / 180))
     o = [head(lang, a["seo_title"], a["desc"], url, alts, extra, og_img), B.header_html(lang, home=False, alt_paths=hdr_alt, current="blog")]
     o.append('<main id="inhalt" tabindex="-1">\n<article class="post">\n')
     o.append('<nav class="crumbs" aria-label="Breadcrumb"><a href="/%s">%s</a> / <a href="/%sblog/">%s</a></nav>\n' % (B.PATHS[lang], esc(u["home"]), B.PATHS[lang], esc(u["blog"])))
     o.append('<div class="post-meta">%s · %d %s</div>\n<h1>%s</h1>\n<p class="lead">%s</p>\n' % (
         nice_date(p["date"], lang), mins, u["min"], esc(a["title"]), esc(a["lead"])))
     o.append(md(a["body"]) + "\n")
-    o.append('<div class="post-cta"><h2>%s</h2><p>%s</p><div class="btns"><a class="b1" href="/%s#contact">%s</a><a class="b2" href="/%s%s">%s</a></div></div>\n' % (
-        esc(u["cta_t"]), esc(u["cta_p"]), B.PATHS[lang], esc(u["cta_b1"]), B.PATHS[lang], CHECKLIST, esc(u["cta_b2"])))
+    if not p.get("no_cta"):
+        o.append('<div class="post-cta"><h2>%s</h2><p>%s</p><div class="btns"><a class="b1" href="/%s#contact">%s</a><a class="b2" href="/%s%s">%s</a></div></div>\n' % (
+            esc(u["cta_t"]), esc(u["cta_p"]), B.PATHS[lang], esc(u["cta_b1"]), B.PATHS[lang], CHECKLIST, esc(u["cta_b2"])))
     o.append(related_html(p, lang))
     o.append('</article>\n</main>\n')
+    o.append(p.get("js", ""))
     o.append(tail(lang))
     return "".join(o).replace(" €", " €")
 
@@ -464,7 +472,7 @@ def x(s):
 def render_feed(lang):
     u = UI[lang]
     mime = {".jpg": "image/jpeg", ".jpeg": "image/jpeg", ".png": "image/png", ".webp": "image/webp"}
-    posts = sorted([p for p in POSTS if lang in p], key=lambda q: q["date"], reverse=True)
+    posts = sorted([p for p in POSTS if lang in p and not p.get("no_feed")], key=lambda q: q["date"], reverse=True)
     last = max(p.get("updated", p["date"]) for p in posts)
     o = ['<?xml version="1.0" encoding="UTF-8"?>\n',
          '<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom" xmlns:media="http://search.yahoo.com/mrss/">\n<channel>\n',

@@ -697,18 +697,18 @@ T["de"] = dict(
            ("Umsetzung", "Sie schicken Fotos und Infos, ich setze um. Ich zeige Ihnen das Ergebnis, wir nehmen Korrekturen vor."),
            ("Fertig", "Rechnung nach Abschluss. Auf Wunsch geht es mit der Betreuung weiter.")],
     cs_label="Ergebnisse", cs_title="Echte Ergebnisse für echte Unternehmen", cs_sub="Fertige Projekte für Kundinnen und Kunden — mit Zahlen und Bewertungen.", dm_label="Beispiele",
-    dm_title="Demo-Design — so kann Ihre Webseite aussehen", dm_sub="Beispiele für erfundene Studios — damit Sie Stil und Aufbau sehen. Zum Blättern wischen oder die Pfeile nutzen.",
+    dm_title="Demo-Design — so kann Ihre Webseite aussehen", dm_sub="Beispiel-Webseiten für Studios — damit Sie Stil und Aufbau sehen. Zum Blättern wischen oder die Pfeile nutzen.",
     dm_prev="Vorheriges Beispiel", dm_next="Nächstes Beispiel", dm_of="von", cs_prev="Vorheriges Projekt", cs_next="Nächstes Projekt", swipe="Weiter blättern",
-    demos=[dict(img='/images/case-midna.jpg', img_alt='Startseite der Konzept-Webseite Midna Nails — fiktives Nagelstudio mit Kursen', tag='Konzept · fiktives Studio', name='Midna Nails — Konzept-Webseite für ein Nagelstudio mit Kursen', link='/demo/midna/', text='Kupfer und Creme, im Header bewegt der Wind die Haare. Preise in zwei Stufen, Arbeiten, Studio, Team, Maniküre-Kurse mit Programm und häufige Fragen — auf Deutsch und Ukrainisch. Das Studio ist erfunden — Fotos, Zahlen und Angaben dienen nur als Beispiel.', res=[]),
-           dict(img='/images/case-lila.jpg', img_alt='Startseite der Konzept-Webseite Studio Lila — fiktive Friseurin', tag='Konzept · fiktives Studio', name='Studio Lila — Konzept-Webseite für eine Friseurin', link='/demo/lila/', text='Preise nach Haarlänge, Vorher/Nachher-Galerie, Termin per WhatsApp. Hell, mit Cormorant und handschriftlicher Allura, Akzent in Weinrot — auf Deutsch, Ukrainisch und Russisch. Das Studio ist erfunden — Fotos, Bewertungen und Angaben dienen nur als Beispiel.', res=[]),
-           dict(img='/images/case-salbei.jpg', img_alt='Startseite der Konzept-Webseite SALBEI Studio & Coworking — fiktives Nagelstudio mit Arbeitsplatz-Vermietung', tag='Konzept · fiktives Studio', name='SALBEI — Nagelstudio mit Arbeitsplatz-Vermietung', link='/demo/salbei/', text='Zwei Zielgruppen auf einer Seite: Kundinnen buchen Maniküre und Pediküre, Meisterinnen mieten einen Arbeitsplatz — mit Tagespreisen, Inklusivleistungen und Buchungsregeln. Dunkelgrün und Salbei, moderne Schriften Jost und Manrope — auf Deutsch und Ukrainisch. Das Studio ist erfunden — Fotos, Bewertungen und Angaben dienen nur als Beispiel.', res=[]),
-           dict(img="/images/case-elle.jpg", img_alt="Startseite der Portfolio-Webseite Elle's Beauty Studio — fiktives Beauty-Studio in Düsseldorf", tag="Portfolio-Case · fiktives Studio", name="Elle's Beauty Studio — Webseite für ein Beauty-Studio in der Innenstadt", link="/demo/elle/",
-                text="Dunkles Graphit, Gold und Pink mit Federn — ein eleganter Auftritt für ein Studio im gehobenen Segment. Maniküre, Pediküre, Wimpern, Brauen und Permanent Make-up: Preisliste nach Stylistinnen, Terminanfrage per WhatsApp mit vorbereitetem Text, Regeln zu Absage und Verspätung gut sichtbar, Galerie, Bewertungen und Öffnungszeiten — auf Deutsch und Russisch. Das Studio ist erfunden — Fotos, Bewertungen und Angaben dienen nur als Beispiel.", res=[]),
-           dict(img='/images/case-rose.jpg', img_alt='Startseite der Konzept-Webseite ROSÉ beauty space — fiktives Beauty-Studio in Düsseldorf', tag='Konzept · fiktives Studio', name='ROSÉ beauty space — Konzept-Webseite für Nägel, Wimpern & Augenbrauen', link='/demo/rose/', text='Ruhiges Taupe und Graphit, elegante Bodoni-Schrift, ein Bogen mit Ranunkel und fallende Rosenblätter. Leistungen als Kacheln, ausführliche Preisliste, Studio, Team, Galerie, Bewertungen und häufige Fragen — auf Deutsch und Russisch. Das Studio ist erfunden — Fotos, Bewertungen und Angaben dienen nur als Beispiel.', res=[]),
-           dict(img="/images/case-makova.jpg", img_alt="Startseite der Konzept-Webseite MAKOVA Art & Beauty Studio — fiktives Beauty-Studio", tag="Konzept · fiktives Studio", name="MAKOVA — Konzept-Webseite für ein Beauty-Studio", link="/demo/makova/",
-                text="Ein Studio mit vielen Leistungen auf einer Seite: Nägel, Pediküre, Massage, Brows & Lashes, Make-up und Workshops. Preisliste nach Kategorien, Galerie, Team, Studio und Öffnungszeiten — auf Deutsch und Ukrainisch. Eigenes Farbkonzept: Bordeaux, Creme und Mohnblumen. Das Studio ist erfunden — Fotos, Bewertungen und Angaben dienen nur als Beispiel.", res=[]),
-           dict(img="/images/case-feinschliff.jpg", img_alt="Startseite der Demo-Webseite Feinschliff — fiktives Nagelstudio", tag="Demo · fiktives Studio", name="Feinschliff — Beispiel-Webseite für ein Nagelstudio", link="/demo/feinschliff/",
-                text="So kann eine Studio-Webseite aussehen: Leistungen und Preise, Studio, Team, Öffnungszeiten und Terminanfrage, optimiert fürs Smartphone. Das Studio ist erfunden — alle Fotos, Bewertungen und Angaben dienen nur als Beispiel.", res=[])],
+    demos=[dict(img='/images/case-midna.jpg', img_alt='Startseite der Konzept-Webseite Midna Nails — Beispiel-Webseite für ein Nagelstudio mit Kursen', tag='Konzept · Beispiel-Webseite', name='Midna Nails — Konzept-Webseite für ein Nagelstudio mit Kursen', link='/demo/midna/', text='Kupfer und Creme, im Header bewegt der Wind die Haare. Preise in zwei Stufen, Arbeiten, Studio, Team, Maniküre-Kurse mit Programm und häufige Fragen — auf Deutsch und Ukrainisch. Fotos, Zahlen und Angaben dienen nur als Beispiel.', res=[]),
+           dict(img='/images/case-lila.jpg', img_alt='Startseite der Konzept-Webseite Studio Lila — Beispiel-Webseite für eine Friseurin', tag='Konzept · Beispiel-Webseite', name='Studio Lila — Konzept-Webseite für eine Friseurin', link='/demo/lila/', text='Preise nach Haarlänge, Vorher/Nachher-Galerie, Termin per WhatsApp. Hell, mit Cormorant und handschriftlicher Allura, Akzent in Weinrot — auf Deutsch, Ukrainisch und Russisch. Fotos, Bewertungen und Angaben dienen nur als Beispiel.', res=[]),
+           dict(img='/images/case-salbei.jpg', img_alt='Startseite der Konzept-Webseite SALBEI Studio & Coworking — Beispiel-Webseite für ein Nagelstudio mit Arbeitsplatz-Vermietung', tag='Konzept · Beispiel-Webseite', name='SALBEI — Nagelstudio mit Arbeitsplatz-Vermietung', link='/demo/salbei/', text='Zwei Zielgruppen auf einer Seite: Kundinnen buchen Maniküre und Pediküre, Meisterinnen mieten einen Arbeitsplatz — mit Tagespreisen, Inklusivleistungen und Buchungsregeln. Dunkelgrün und Salbei, moderne Schriften Jost und Manrope — auf Deutsch und Ukrainisch. Fotos, Bewertungen und Angaben dienen nur als Beispiel.', res=[]),
+           dict(img="/images/case-elle.jpg", img_alt="Startseite der Portfolio-Webseite Elle's Beauty Studio — Beispiel-Webseite für ein Beauty-Studio in Düsseldorf", tag="Portfolio-Case · Beispiel-Webseite", name="Elle's Beauty Studio — Webseite für ein Beauty-Studio in der Innenstadt", link="/demo/elle/",
+                text="Dunkles Graphit, Gold und Pink mit Federn — ein eleganter Auftritt für ein Studio im gehobenen Segment. Maniküre, Pediküre, Wimpern, Brauen und Permanent Make-up: Preisliste nach Stylistinnen, Terminanfrage per WhatsApp mit vorbereitetem Text, Regeln zu Absage und Verspätung gut sichtbar, Galerie, Bewertungen und Öffnungszeiten — auf Deutsch und Russisch. Fotos, Bewertungen und Angaben dienen nur als Beispiel.", res=[]),
+           dict(img='/images/case-rose.jpg', img_alt='Startseite der Konzept-Webseite ROSÉ beauty space — Beispiel-Webseite für ein Beauty-Studio in Düsseldorf', tag='Konzept · Beispiel-Webseite', name='ROSÉ beauty space — Konzept-Webseite für Nägel, Wimpern & Augenbrauen', link='/demo/rose/', text='Ruhiges Taupe und Graphit, elegante Bodoni-Schrift, ein Bogen mit Ranunkel und fallende Rosenblätter. Leistungen als Kacheln, ausführliche Preisliste, Studio, Team, Galerie, Bewertungen und häufige Fragen — auf Deutsch und Russisch. Fotos, Bewertungen und Angaben dienen nur als Beispiel.', res=[]),
+           dict(img="/images/case-makova.jpg", img_alt="Startseite der Konzept-Webseite MAKOVA Art & Beauty Studio — Beispiel-Webseite für ein Beauty-Studio", tag="Konzept · Beispiel-Webseite", name="MAKOVA — Konzept-Webseite für ein Beauty-Studio", link="/demo/makova/",
+                text="Ein Studio mit vielen Leistungen auf einer Seite: Nägel, Pediküre, Massage, Brows & Lashes, Make-up und Workshops. Preisliste nach Kategorien, Galerie, Team, Studio und Öffnungszeiten — auf Deutsch und Ukrainisch. Eigenes Farbkonzept: Bordeaux, Creme und Mohnblumen. Fotos, Bewertungen und Angaben dienen nur als Beispiel.", res=[]),
+           dict(img="/images/case-feinschliff.jpg", img_alt="Startseite der Demo-Webseite Feinschliff — Beispiel-Webseite für ein Nagelstudio", tag="Demo · Beispiel-Webseite", name="Feinschliff — Beispiel-Webseite für ein Nagelstudio", link="/demo/feinschliff/",
+                text="So kann eine Studio-Webseite aussehen: Leistungen und Preise, Studio, Team, Öffnungszeiten und Terminanfrage, optimiert fürs Smartphone. Fotos, Bewertungen und Angaben dienen nur als Beispiel.", res=[])],
     
     cases=[dict(wide=True, img="/images/case-jana-nails.jpg", img_alt='Startseite von jana-nails-beauty.de — Webseite des Nagelstudios JANA NAILS & Beauty', tag='Webseite · Online-Terminbuchung · eigene Domain', name='JANA NAILS & Beauty — Webseite für ein Nagelstudio in Düsseldorf-Benrath', link="https://jana-nails-beauty.de/",
                 text='Webseite auf Deutsch und Russisch: Leistungen und Preise mit Behandlungsdauer, Arbeitsfotos, Team, Google-Bewertungen, Karte und Kontakt. Online-Terminbuchung über Fresha — Kundinnen wählen Leistung, Nageldesignerin und Uhrzeit selbst, Erinnerungen kommen automatisch. Umzug auf die eigene Domain des Studios, optimiert fürs Smartphone.',
@@ -827,18 +827,18 @@ T["uk"] = dict(
            ("Робота", "Ви надсилаєте фото й інформацію, я роблю. Показую результат, вносимо правки."),
            ("Готово", "Рахунок — після виконання. Якщо потрібно — далі підтримка.")],
     cs_label="Результати", cs_title="Реальні результати для реального бізнесу", cs_sub="Завершені проєкти для клієнтів — з цифрами та відгуками.", dm_label="Приклади сайтів",
-    dm_title="Демо-дизайн — так може виглядати ваш сайт", dm_sub="Приклади для вигаданих студій — щоб ви побачили стиль і структуру. Гортайте пальцем або стрілками.",
+    dm_title="Демо-дизайн — так може виглядати ваш сайт", dm_sub="Приклади сайтів для студій — щоб ви побачили стиль і структуру. Гортайте пальцем або стрілками.",
     dm_prev="Попередній приклад", dm_next="Наступний приклад", dm_of="з", cs_prev="Попередній проєкт", cs_next="Наступний проєкт", swipe="Гортайте далі",
-    demos=[dict(img='/images/case-midna.jpg', img_alt='Головна сторінка концепт-сайту Midna Nails — вигадана нейл-студія з курсами', tag='Концепт · вигадана студія', name='Midna Nails — концепт-сайт для нейл-студії з курсами', link='/demo/midna/', text='Мідь і крем, у шапці вітер ворушить волосся. Ціни у два рівні, роботи, студія, команда, курси манікюру з програмою й часті запитання — німецькою та українською. Студія вигадана — фото, цифри й дані лише для прикладу.', res=[]),
-           dict(img='/images/case-lila.jpg', img_alt='Головна сторінка концепт-сайту Studio Lila — вигадана перукарка', tag='Концепт · вигадана студія', name='Studio Lila — концепт-сайт для перукаря', link='/demo/lila/', text='Ціни за довжиною волосся, галерея «до/після», запис у WhatsApp. Світлий дизайн, шрифти Cormorant і рукописний Allura, винний акцент — німецькою, українською та російською. Студія вигадана — фото, відгуки й дані лише для прикладу.', res=[]),
-           dict(img='/images/case-salbei.jpg', img_alt='Головна сторінка концепт-сайту SALBEI Studio & Coworking — вигадана студія з орендою робочих місць', tag='Концепт · вигадана студія', name='SALBEI — студія манікюру з орендою робочих місць', link='/demo/salbei/', text='Дві аудиторії на одному сайті: клієнтки записуються на манікюр і педикюр, майстри орендують робоче місце — з цінами за день, тим, що входить, і правилами бронювання. Темно-зелений і шавлія, сучасні шрифти Jost і Manrope — німецькою та українською. Студія вигадана — фото, відгуки й дані лише для прикладу.', res=[]),
-           dict(img="/images/case-elle.jpg", img_alt="Головна сторінка сайту-портфоліо Elle's Beauty Studio — вигадана б’юті-студія в Дюссельдорфі", tag="Кейс портфоліо · вигадана студія", name="Elle's Beauty Studio — сайт для б’юті-студії в центрі міста", link="/demo/elle/",
-                text="Темний графіт, золото й рожевий із пір’ям — образ студії преміум-класу. Манікюр, педикюр, вії, брови й перманент: прайс за майстринями, запис у WhatsApp із готовим текстом, правила скасування й запізнень на видноті, галерея робіт, відгуки та години роботи — німецькою й російською. Студія вигадана — фото, відгуки й дані лише для прикладу.", res=[]),
-           dict(img='/images/case-rose.jpg', img_alt='Головна сторінка концепт-сайту ROSÉ beauty space — вигадана б’юті-студія в Дюссельдорфі', tag='Концепт · вигадана студія', name='ROSÉ beauty space — концепт-сайт для нігтів, вій і брів', link='/demo/rose/', text='Спокійний тауп і графіт, елегантний шрифт Bodoni, арка з ранункулюсом і пелюстки, що падають. Послуги плитками, детальний прайс, студія, команда, галерея, відгуки й часті запитання — німецькою та російською. Студія вигадана — фото, відгуки й дані лише для прикладу.', res=[]),
-           dict(img="/images/case-makova.jpg", img_alt="Головна сторінка концепт-сайту MAKOVA Art & Beauty Studio — вигадана б’юті-студія", tag="Концепт · вигадана студія", name="MAKOVA — концепт-сайт для б’юті-студії", link="/demo/makova/",
-                text="Студія з багатьма послугами на одній сторінці: нігті, педикюр, масаж, брови й вії, макіяж і майстер-класи. Прайс за категоріями, галерея, команда, студія та години роботи — німецькою й українською. Власна кольорова концепція: бордо, крем і маки. Студія вигадана — фото, відгуки й дані лише для прикладу.", res=[]),
-           dict(img="/images/case-feinschliff.jpg", img_alt="Головна сторінка демо-сайту Feinschliff — вигадана нейл-студія", tag="Демо · вигадана студія", name="Feinschliff — приклад сайту для нейл-студії", link="/demo/feinschliff/",
-                text="Так може виглядати сайт студії: послуги й ціни, студія, команда, години роботи та запис, зручно на смартфоні. Студія вигадана — усі фото, відгуки й дані лише для прикладу.", res=[])],
+    demos=[dict(img='/images/case-midna.jpg', img_alt='Головна сторінка концепт-сайту Midna Nails — приклад сайту для нейл-студії з курсами', tag='Концепт · приклад сайту', name='Midna Nails — концепт-сайт для нейл-студії з курсами', link='/demo/midna/', text='Мідь і крем, у шапці вітер ворушить волосся. Ціни у два рівні, роботи, студія, команда, курси манікюру з програмою й часті запитання — німецькою та українською. Фото, цифри й дані — лише для прикладу.', res=[]),
+           dict(img='/images/case-lila.jpg', img_alt='Головна сторінка концепт-сайту Studio Lila — приклад сайту для перукарки', tag='Концепт · приклад сайту', name='Studio Lila — концепт-сайт для перукаря', link='/demo/lila/', text='Ціни за довжиною волосся, галерея «до/після», запис у WhatsApp. Світлий дизайн, шрифти Cormorant і рукописний Allura, винний акцент — німецькою, українською та російською. Фото, відгуки й дані — лише для прикладу.', res=[]),
+           dict(img='/images/case-salbei.jpg', img_alt='Головна сторінка концепт-сайту SALBEI Studio & Coworking — приклад сайту для студії з орендою робочих місць', tag='Концепт · приклад сайту', name='SALBEI — студія манікюру з орендою робочих місць', link='/demo/salbei/', text='Дві аудиторії на одному сайті: клієнтки записуються на манікюр і педикюр, майстри орендують робоче місце — з цінами за день, тим, що входить, і правилами бронювання. Темно-зелений і шавлія, сучасні шрифти Jost і Manrope — німецькою та українською. Фото, відгуки й дані — лише для прикладу.', res=[]),
+           dict(img="/images/case-elle.jpg", img_alt="Головна сторінка сайту-портфоліо Elle's Beauty Studio — приклад сайту для б’юті-студії в Дюссельдорфі", tag="Кейс портфоліо · приклад сайту", name="Elle's Beauty Studio — сайт для б’юті-студії в центрі міста", link="/demo/elle/",
+                text="Темний графіт, золото й рожевий із пір’ям — образ студії преміум-класу. Манікюр, педикюр, вії, брови й перманент: прайс за майстринями, запис у WhatsApp із готовим текстом, правила скасування й запізнень на видноті, галерея робіт, відгуки та години роботи — німецькою й російською. Фото, відгуки й дані — лише для прикладу.", res=[]),
+           dict(img='/images/case-rose.jpg', img_alt='Головна сторінка концепт-сайту ROSÉ beauty space — приклад сайту для б’юті-студії в Дюссельдорфі', tag='Концепт · приклад сайту', name='ROSÉ beauty space — концепт-сайт для нігтів, вій і брів', link='/demo/rose/', text='Спокійний тауп і графіт, елегантний шрифт Bodoni, арка з ранункулюсом і пелюстки, що падають. Послуги плитками, детальний прайс, студія, команда, галерея, відгуки й часті запитання — німецькою та російською. Фото, відгуки й дані — лише для прикладу.', res=[]),
+           dict(img="/images/case-makova.jpg", img_alt="Головна сторінка концепт-сайту MAKOVA Art & Beauty Studio — приклад сайту для б’юті-студії", tag="Концепт · приклад сайту", name="MAKOVA — концепт-сайт для б’юті-студії", link="/demo/makova/",
+                text="Студія з багатьма послугами на одній сторінці: нігті, педикюр, масаж, брови й вії, макіяж і майстер-класи. Прайс за категоріями, галерея, команда, студія та години роботи — німецькою й українською. Власна кольорова концепція: бордо, крем і маки. Фото, відгуки й дані — лише для прикладу.", res=[]),
+           dict(img="/images/case-feinschliff.jpg", img_alt="Головна сторінка демо-сайту Feinschliff — приклад сайту для нейл-студії", tag="Демо · приклад сайту", name="Feinschliff — приклад сайту для нейл-студії", link="/demo/feinschliff/",
+                text="Так може виглядати сайт студії: послуги й ціни, студія, команда, години роботи та запис, зручно на смартфоні. Фото, відгуки й дані — лише для прикладу.", res=[])],
     
     cases=[dict(wide=True, img="/images/case-jana-nails.jpg", img_alt='Головна сторінка jana-nails-beauty.de — сайт нейл-студії JANA NAILS & Beauty', tag='Сайт-візитка · онлайн-запис · власний домен', name='JANA NAILS & Beauty — сайт нейл-студії в Düsseldorf-Benrath', link="https://jana-nails-beauty.de/",
                 text='Сайт німецькою та російською: послуги й прайс із тривалістю процедур, фото робіт, команда, відгуки з Google, мапа й контакти. Онлайн-запис через Fresha — клієнтки самі обирають послугу, майстриню й час, нагадування надходять автоматично. Перенесення на власний домен студії та зручна мобільна версія.',
@@ -960,18 +960,18 @@ T["ru"] = dict(
            ("Работа", "Вы присылаете фото и информацию, я делаю. Показываю результат, вносим правки."),
            ("Готово", "Счёт после выполнения. Если нужно — дальше поддержка.")],
     cs_label="Результаты", cs_title="Реальные результаты для реального бизнеса", cs_sub="Готовые проекты для клиентов — с цифрами и отзывами.", dm_label="Примеры сайтов",
-    dm_title="Демо-дизайн — так может выглядеть ваш сайт", dm_sub="Примеры для вымышленных студий — чтобы вы увидели стиль и структуру. Листайте пальцем или стрелками.",
+    dm_title="Демо-дизайн — так может выглядеть ваш сайт", dm_sub="Примеры сайтов для студий — чтобы вы увидели стиль и структуру. Листайте пальцем или стрелками.",
     dm_prev="Предыдущий пример", dm_next="Следующий пример", dm_of="из", cs_prev="Предыдущий проект", cs_next="Следующий проект", swipe="Листайте дальше",
-    demos=[dict(img='/images/case-midna.jpg', img_alt='Главная страница концепт-сайта Midna Nails — вымышленная нейл-студия с курсами', tag='Концепт · вымышленная студия', name='Midna Nails — концепт-сайт для нейл-студии с курсами', link='/demo/midna/', text='Медь и крем, в шапке ветер шевелит волосы. Цены в два уровня, работы, студия, команда, курсы маникюра с программой и частые вопросы — на немецком и украинском. Студия вымышленная — фото, цифры и данные только для примера.', res=[]),
-           dict(img='/images/case-lila.jpg', img_alt='Главная страница концепт-сайта Studio Lila — вымышленный парикмахер', tag='Концепт · вымышленная студия', name='Studio Lila — концепт-сайт для парикмахера', link='/demo/lila/', text='Цены по длине волос, галерея «до/после», запись в WhatsApp. Светлый дизайн, шрифты Cormorant и рукописный Allura, винный акцент — на немецком, украинском и русском. Студия вымышлена — фото, отзывы и данные только для примера.', res=[]),
-           dict(img='/images/case-salbei.jpg', img_alt='Главная страница концепт-сайта SALBEI Studio & Coworking — вымышленная студия с арендой рабочих мест', tag='Концепт · вымышленная студия', name='SALBEI — студия маникюра с арендой рабочих мест', link='/demo/salbei/', text='Две аудитории на одном сайте: клиентки записываются на маникюр и педикюр, мастера арендуют рабочее место — с ценами за день, тем, что входит, и правилами брони. Тёмно-зелёный и шалфей, современные шрифты Jost и Manrope — на немецком и украинском. Студия вымышлена — фото, отзывы и данные только для примера.', res=[]),
-           dict(img="/images/case-elle.jpg", img_alt="Главная страница сайта-портфолио Elle's Beauty Studio — вымышленная бьюти-студия в Дюссельдорфе", tag="Кейс портфолио · вымышленная студия", name="Elle's Beauty Studio — сайт для бьюти-студии в центре города", link="/demo/elle/",
-                text="Тёмный графит, золото и розовый с перьями — образ студии премиум-класса. Маникюр, педикюр, ресницы, брови и перманент: прайс по мастерам, запись в WhatsApp с готовым текстом, правила отмены и опозданий на виду, галерея работ, отзывы и часы работы — на немецком и русском. Студия вымышленная — фото, отзывы и данные только для примера.", res=[]),
-           dict(img='/images/case-rose.jpg', img_alt='Главная страница концепт-сайта ROSÉ beauty space — вымышленная бьюти-студия в Дюссельдорфе', tag='Концепт · вымышленная студия', name='ROSÉ beauty space — концепт-сайт для ногтей, ресниц и бровей', link='/demo/rose/', text='Спокойный тауп и графит, элегантный шрифт Bodoni, арка с ранункулюсом и падающие лепестки. Услуги плитками, подробный прайс, студия, команда, галерея, отзывы и частые вопросы — на немецком и русском. Студия вымышленная — фото, отзывы и данные только для примера.', res=[]),
-           dict(img="/images/case-makova.jpg", img_alt="Главная страница концепт-сайта MAKOVA Art & Beauty Studio — вымышленная бьюти-студия", tag="Концепт · вымышленная студия", name="MAKOVA — концепт-сайт для бьюти-студии", link="/demo/makova/",
-                text="Студия с множеством услуг на одной странице: ногти, педикюр, массаж, брови и ресницы, макияж и мастер-классы. Прайс по категориям, галерея, команда, студия и часы работы — на немецком и украинском. Собственная цветовая концепция: бордо, крем и маки. Студия вымышленная — фото, отзывы и данные только для примера.", res=[]),
-           dict(img="/images/case-feinschliff.jpg", img_alt="Главная страница демо-сайта Feinschliff — вымышленная ногтевая студия", tag="Демо · вымышленная студия", name="Feinschliff — пример сайта для ногтевой студии", link="/demo/feinschliff/",
-                text="Так может выглядеть сайт студии: услуги и цены, студия, команда, часы работы и запись, удобно на смартфоне. Студия вымышленная — все фото, отзывы и данные только для примера.", res=[])],
+    demos=[dict(img='/images/case-midna.jpg', img_alt='Главная страница концепт-сайта Midna Nails — пример сайта для нейл-студии с курсами', tag='Концепт · пример сайта', name='Midna Nails — концепт-сайт для нейл-студии с курсами', link='/demo/midna/', text='Медь и крем, в шапке ветер шевелит волосы. Цены в два уровня, работы, студия, команда, курсы маникюра с программой и частые вопросы — на немецком и украинском. Фото, цифры и данные — только для примера.', res=[]),
+           dict(img='/images/case-lila.jpg', img_alt='Главная страница концепт-сайта Studio Lila — пример сайта для парикмахера', tag='Концепт · пример сайта', name='Studio Lila — концепт-сайт для парикмахера', link='/demo/lila/', text='Цены по длине волос, галерея «до/после», запись в WhatsApp. Светлый дизайн, шрифты Cormorant и рукописный Allura, винный акцент — на немецком, украинском и русском. Фото, отзывы и данные — только для примера.', res=[]),
+           dict(img='/images/case-salbei.jpg', img_alt='Главная страница концепт-сайта SALBEI Studio & Coworking — пример сайта для студии с арендой рабочих мест', tag='Концепт · пример сайта', name='SALBEI — студия маникюра с арендой рабочих мест', link='/demo/salbei/', text='Две аудитории на одном сайте: клиентки записываются на маникюр и педикюр, мастера арендуют рабочее место — с ценами за день, тем, что входит, и правилами брони. Тёмно-зелёный и шалфей, современные шрифты Jost и Manrope — на немецком и украинском. Фото, отзывы и данные — только для примера.', res=[]),
+           dict(img="/images/case-elle.jpg", img_alt="Главная страница сайта-портфолио Elle's Beauty Studio — пример сайта для бьюти-студии в Дюссельдорфе", tag="Кейс портфолио · пример сайта", name="Elle's Beauty Studio — сайт для бьюти-студии в центре города", link="/demo/elle/",
+                text="Тёмный графит, золото и розовый с перьями — образ студии премиум-класса. Маникюр, педикюр, ресницы, брови и перманент: прайс по мастерам, запись в WhatsApp с готовым текстом, правила отмены и опозданий на виду, галерея работ, отзывы и часы работы — на немецком и русском. Фото, отзывы и данные — только для примера.", res=[]),
+           dict(img='/images/case-rose.jpg', img_alt='Главная страница концепт-сайта ROSÉ beauty space — пример сайта для бьюти-студии в Дюссельдорфе', tag='Концепт · пример сайта', name='ROSÉ beauty space — концепт-сайт для ногтей, ресниц и бровей', link='/demo/rose/', text='Спокойный тауп и графит, элегантный шрифт Bodoni, арка с ранункулюсом и падающие лепестки. Услуги плитками, подробный прайс, студия, команда, галерея, отзывы и частые вопросы — на немецком и русском. Фото, отзывы и данные — только для примера.', res=[]),
+           dict(img="/images/case-makova.jpg", img_alt="Главная страница концепт-сайта MAKOVA Art & Beauty Studio — пример сайта для бьюти-студии", tag="Концепт · пример сайта", name="MAKOVA — концепт-сайт для бьюти-студии", link="/demo/makova/",
+                text="Студия с множеством услуг на одной странице: ногти, педикюр, массаж, брови и ресницы, макияж и мастер-классы. Прайс по категориям, галерея, команда, студия и часы работы — на немецком и украинском. Собственная цветовая концепция: бордо, крем и маки. Фото, отзывы и данные — только для примера.", res=[]),
+           dict(img="/images/case-feinschliff.jpg", img_alt="Главная страница демо-сайта Feinschliff — пример сайта для ногтевой студии", tag="Демо · пример сайта", name="Feinschliff — пример сайта для ногтевой студии", link="/demo/feinschliff/",
+                text="Так может выглядеть сайт студии: услуги и цены, студия, команда, часы работы и запись, удобно на смартфоне. Фото, отзывы и данные — только для примера.", res=[])],
     
     cases=[dict(wide=True, img="/images/case-jana-nails.jpg", img_alt='Главная страница jana-nails-beauty.de — сайт ногтевой студии JANA NAILS & Beauty', tag='Сайт-визитка · онлайн-запись · свой домен', name='JANA NAILS & Beauty — сайт ногтевой студии в Düsseldorf-Benrath', link="https://jana-nails-beauty.de/",
                 text='Сайт на немецком и русском: услуги и прайс с длительностью процедур, фото работ, команда, отзывы из Google, карта и контакты. Онлайн-запись через Fresha — клиентки сами выбирают услугу, мастера и время, напоминания приходят автоматически. Перенос на собственный домен студии и удобная мобильная версия.',
@@ -1026,6 +1026,18 @@ T["ru"] = dict(
 EXTRA = {'de': {'pk_sep': 'Jede Leistung wird einzeln gebucht: Google-Profil (A), Webseite (B), Betreuung (C) und das Website-Abo haben jeweils einen eigenen Preis. Sie wählen nur, was Sie brauchen — A + B zusammen gibt es günstiger.', 'seats': '%d von %d Startplätzen vergeben', 'ws_seats': 'Noch %d von %d Gründerplätzen frei', 'fa_title': 'Ihre Frage ist nicht dabei?', 'fa_text': 'Schreiben Sie mir kurz auf WhatsApp — auf Deutsch, Ukrainisch oder Russisch. Antwort innerhalb von 24 Stunden.', 'fa_wa': 'Per WhatsApp fragen', 'fa_check': 'Kostenloser Google-Check →'}, 'uk': {'pk_sep': 'Кожна послуга оплачується окремо: Google-профіль (A), сайт (B), супровід (C) і підписка «Сайт самостійно» мають свою ціну. Ви обираєте лише те, що потрібно, — A + B разом дешевше.', 'seats': '%d з %d стартових місць зайнято', 'ws_seats': 'Залишилось %d з %d місць за ціною засновниці', 'fa_title': 'Не знайшли свого питання?', 'fa_text': 'Напишіть мені коротко у WhatsApp — українською, російською чи німецькою. Відповідь протягом 24 годин.', 'fa_wa': 'Запитати у WhatsApp', 'fa_check': 'Безкоштовний аудит у Google →'}, 'ru': {'pk_sep': 'Каждая услуга оплачивается отдельно: Google-профиль (A), сайт (B), сопровождение (C) и подписка «Сайт самостоятельно» имеют свою цену. Вы выбираете только то, что нужно, — A + B вместе дешевле.', 'seats': '%d из %d стартовых мест занято', 'ws_seats': 'Осталось %d из %d мест по цене основательницы', 'fa_title': 'Не нашли свой вопрос?', 'fa_text': 'Напишите мне коротко в WhatsApp — по-русски, по-украински или по-немецки. Ответ в течение 24 часов.', 'fa_wa': 'Спросить в WhatsApp', 'fa_check': 'Бесплатный аудит в Google →'}}
 for _l, _d in EXTRA.items():
     T[_l].update(_d)
+
+# ---- Редизайн 17.12.2026: новые тексты главной (redesign.py) поверх старых ----
+import redesign as RDM  # noqa: E402
+for _l in ("de", "uk", "ru"):
+    _r = RDM.RD[_l]
+    T[_l]["faq"] = RDM.resolve_faq(_l, T[_l]["faq"])
+    for _k in ("nav", "cta_nav", "wa_text", "eyebrow", "claim", "sub", "metrics", "dm_label", "dm_title", "dm_sub",
+               "ab", "ab_title", "ab_langs", "fq_title", "ct_title", "ct_sub", "f_alert", "fa_check"):
+        T[_l][_k] = _r[_k]
+    T[_l]["quiz"] = None   # мини-тест убран с главной (один главный шаг — демо)
+    T[_l]["faq"] = RDM.talk_list(_l, T[_l]["faq"])   # «Мастера часто говорят» (17.12)
+    T[_l]["fq_label"], T[_l]["fq_title"] = RDM.TALK[_l]["label"], RDM.TALK[_l]["title"]
 
 PZ_SLUG = "checklist-google-maps.html"
 PZ = {
@@ -1089,7 +1101,7 @@ PZ_CSS = r"""
 @media (max-width:860px){.pz{grid-template-columns:1fr;padding:26px 18px;gap:24px;margin-top:56px}}
 """
 
-ANCHORS = ["pakete", "ablauf", "ergebnisse", "about", "contact"]
+ANCHORS = ["ablauf", "pakete", "beispiele", "about"]   # 17.12: Demo · Pakete · Beispiele · Über mich (+ Blog)
 
 
 def esc(s):
@@ -1283,7 +1295,7 @@ def header_html(lang, home=True, alt_paths=None, current=None):
             continue
         cur = ' class="on" aria-current="true"' if l2 == lang else ''
         w('<a href="%s" hreflang="%s" lang="%s" translate="no"%s>%s</a>' % (alt[l2], l2, l2, cur, LABELS[l2]))
-    w('</div>\n      <a href="%s#contact" class="cta-nav">%s</a>\n' % (base, esc(t["cta_nav"])))
+    w('</div>\n      <a href="%s#contact" class="cta-nav" data-umami-event="demo-cta-hero" data-umami-event-wo="header">%s</a>\n' % (base, esc(t["cta_nav"])))
     w('      <button class="burger" type="button" aria-label="%s" aria-expanded="false" aria-controls="mnav"><span></span></button>\n' % MENU_LABEL[lang])
     w('    </div>\n  </nav>\n  <div class="mnav" id="mnav">\n    <div class="wrap">\n')
     for href, label, key in links:
@@ -1303,8 +1315,27 @@ window.addEventListener('resize',function(){if(window.innerWidth>980)set(false);
 """
 
 
+# Кнопка «наверх» (17.12.2026): появляется после первого экрана; над кнопкой WhatsApp, на телефоне — над нижней панелью
+TOTOP = (
+    '<style>.totop{position:fixed;right:24px;bottom:90px;z-index:149;width:46px;height:46px;border-radius:50%;border:1px solid rgba(30,42,74,.15);'
+    'background:#fff;color:#1E2A4A;box-shadow:0 6px 18px rgba(30,42,74,.18);display:flex;align-items:center;justify-content:center;cursor:pointer;'
+    'opacity:0;visibility:hidden;transform:translateY(12px);transition:opacity .25s,transform .25s,visibility .25s}'
+    '.totop.on{opacity:1;visibility:visible;transform:none}.totop:hover{background:#1E2A4A;color:#fff}'
+    '.totop:focus-visible{outline:3px solid #D48B3A;outline-offset:2px}.totop svg{width:20px;height:20px}'
+    '@media(max-width:900px){.totop{right:14px;bottom:88px;width:44px;height:44px}}'
+    '@media(prefers-reduced-motion:reduce){.totop{transition:none}}@media print{.totop{display:none}}</style>'
+    '<button type="button" class="totop" id="totop" data-umami-event="nach-oben">'
+    '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7"/></svg></button>'
+    '<script>(function(){var b=document.getElementById("totop");if(!b)return;var L={de:"Nach oben",uk:"Нагору",ru:"Наверх"},l=(document.documentElement.lang||"de").slice(0,2);'
+    'b.setAttribute("aria-label",L[l]||L.de);b.title=L[l]||L.de;var t=false;function u(){t=false;b.classList.toggle("on",window.scrollY>window.innerHeight*1.2)}'
+    'window.addEventListener("scroll",function(){if(!t){t=true;requestAnimationFrame(u)}},{passive:true});u();'
+    'b.addEventListener("click",function(){var r=false;try{r=matchMedia("(prefers-reduced-motion: reduce)").matches}catch(_){}'
+    'window.scrollTo({top:0,behavior:r?"instant":"smooth"});var h=document.querySelector(".brand");if(h)h.focus({preventScroll:true})})})();</script>\n'
+)
+
+
 def footer_html():
-    return '<footer>\n  <div class="wrap foot-inner">\n    <div class="foot-brand"><img src="/images/logo-white-128.webp" width="64" height="64" alt="Olha Polishchuk — Logo" loading="lazy" decoding="async"><div class="foot-copy">© 2026 Olha Polishchuk · Düsseldorf</div></div>\n    <div class="foot-links"><a href="/impressum.html">Impressum</a><a href="/datenschutz.html">Datenschutz</a>%s<a href="%s" target="_blank" rel="noopener">LinkedIn</a></div>\n  </div>\n</footer>\n\n' % (('<a href="%s" target="_blank" rel="noopener" data-umami-event="footer-google-profil">Google-Profil</a>' % GBP_URL) if GBP_URL else "", LINKEDIN)
+    return TOTOP + '<footer>\n  <div class="wrap foot-inner">\n    <div class="foot-brand"><img src="/images/logo-white-128.webp" width="64" height="64" alt="Olha Polishchuk — Logo" loading="lazy" decoding="async"><div class="foot-copy">© 2026 Olha Polishchuk · Düsseldorf</div></div>\n    <div class="foot-links"><a href="/impressum.html">Impressum</a><a href="/datenschutz.html">Datenschutz</a>%s<a href="%s" target="_blank" rel="noopener">LinkedIn</a></div>\n  </div>\n</footer>\n\n' % (('<a href="%s" target="_blank" rel="noopener" data-umami-event="footer-google-profil">Google-Profil</a>' % GBP_URL) if GBP_URL else "", LINKEDIN)
 
 
 # Illustration (dekorativ): so sieht ein gepflegtes Google-Profil mit Webseite auf dem Handy aus.
@@ -1501,28 +1532,29 @@ def render(lang):
     w('<link rel="alternate" hreflang="x-default" href="%s">\n' % SITE)
     w(jsonld(lang, t))
     w('<link rel="preload" href="/fonts/dm-serif-display-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>\n')
-    w('<style>\n/* Schriften lokal gehostet (keine Verbindung zu Google Fonts) */\n' + FONTS + CSS + PZ_CSS + '</style>\n' + analytics_html() + '</head>\n<body>\n\n')
+    w('<style>\n/* Schriften lokal gehostet (keine Verbindung zu Google Fonts) */\n' + FONTS + CSS + PZ_CSS + RDM.CSS + RDM.TALK_CSS + '</style>\n' + analytics_html() + '</head>\n<body>\n\n')
 
-    # header
+    # header (+ плашка языка на DE-странице для браузеров ru/uk)
+    if lang == "de":
+        w(RDM.lang_hint_html())
     w(header_html(lang))
 
     w('<main id="inhalt" tabindex="-1">\n\n')
     # hero
     w('<section class="hero" id="top">\n  <div class="wrap hero-inner">\n    <div class="hero-text">\n')
     w('      <div class="hero-eyebrow">%s</div>\n      <h1>%s</h1>\n      <p class="hero-claim">%s</p>\n      <p class="hero-sub">%s</p>\n' % (esc(t["eyebrow"]), esc(t["h1"]), t["claim"], esc(t["sub"])))
-    w('      <div class="hero-btns">\n        <a href="#contact" class="btn-primary" data-umami-event="hero-cta">%s</a>\n        <a href="#pakete" class="btn-outline">%s</a>\n      </div>\n' % (esc(t["btn1"]), esc(t["btn2"])))
+    w(RDM.hero_buttons(lang, wa))
     # Social Proof direkt unter den Buttons (echte Google-Bewertungen, siehe Kunden-Fälle)
     w('      <div class="hero-proof"><div class="hp-av" aria-hidden="true"><span>J</span><span>K</span></div>'
       '<div class="hp-txt"><div class="hp-stars"><span aria-hidden="true">★★★★★</span>%s</div>'
       '<div class="hp-q"><span lang="de">„%s“</span> — %s</div></div></div>\n    </div>\n'
       % (('<a href="%s" target="_blank" rel="noopener" data-umami-event="hero-reviews">%s ↗</a>' % (GBP_URL, esc(t["proof_link"]))) if GBP_URL else "",
          esc(t["proof_q"]), esc(t["proof_who"])))
-    w('    <div class="hero-photo">\n      <div class="hero-photo-frame">%s</div>\n' % pic("/images/olha-portrait.jpg", 900, 1350, t["photo_alt"], (480, 900), "(max-width:900px) 75vw, (min-width:1200px) 460px, 40vw", 'fetchpriority="high" decoding="async"'))
-    w(PHONE_MOCK)
-    if WS_URL:  # плашка в шапке ведёт в конструктор (раньше: «Nr. 1 in Google»)
-        w('      <a class="hero-badge ws" href="%s?lang=%s" data-umami-event="website-selbst-hero"><span class="hero-badge-tag">%s</span><div class="hero-badge-num">%s</div><div class="hero-badge-lbl">%s <b>%s</b></div></a>\n    </div>\n  </div>\n</section>\n\n' % (WS_URL, lang, esc(t["ws_badge_tag"]), esc(WS_MONAT), esc(t["ws_badge_lbl"]), esc(t["ws_badge_go"])))
-    else:
-        w('      <div class="hero-badge"><div class="hero-badge-num">%s</div><div class="hero-badge-lbl">%s</div></div>\n    </div>\n  </div>\n</section>\n\n' % (esc(t["badge_num"]), esc(t["badge_lbl"])))
+    w('    <div class="hero-photo">\n      <div class="hp-stage"><div class="hero-photo-frame">%s</div>\n' % pic("/images/olha-portrait.jpg", 900, 1350, t["photo_alt"], (480, 900), "(max-width:900px) 75vw, (min-width:1200px) 460px, 40vw", 'fetchpriority="high" decoding="async"'))
+    w(RDM.preview_phone(lang))
+    w('      </div>\n')   # /hp-stage
+    w(RDM.preview_controls(lang))
+    w('    </div>\n  </div>\n</section>\n\n')
 
     # metrics
     w('<div class="metrics">\n  <div class="wrap metrics-inner">\n')
@@ -1547,11 +1579,8 @@ box.querySelectorAll(".quiz-opt").forEach(o=>o.addEventListener("click",e=>{e.pr
 rp.innerHTML=o.dataset.res;ra.textContent=o.dataset.btn;ra.href=o.getAttribute("href");ra.setAttribute("data-umami-event","quiz-weiter-"+o.dataset.n);r.classList.add("on");r.scrollIntoView({behavior:"smooth",block:"nearest"});
 try{window.umami&&umami.track("quiz-"+o.dataset.n)}catch(_){}}))}}</script>\n\n''')
 
-    # why
-    w('<section class="why">\n  <div class="wrap">\n    <div class="sec-label">%s</div>\n    <h2 class="sec-title">%s</h2>\n    <div class="why-grid">\n' % (esc(t["why_label"]), esc(t["why_title"])))
-    for ic, h, p in t["why"]:
-        w('      <div class="svc"><div class="svc-icon">%s</div><h3>%s</h3><p>%s</p></div>\n' % (ICON[ic], esc(h), esc(p)))
-    w('    </div>\n  </div>\n</section>\n\n')
+    # Опыт: 4 плитки умений (17.12)
+    w(RDM.skills_html(lang, GBP_URL))
 
     # Demo-Beispiele (Angebot) — vor Paketen & Preisen: erst das Produkt, dann der Preis
     def case_html(c, extra_cls="", attrs=""):
@@ -1561,7 +1590,10 @@ try{window.umami&&umami.track("quiz-"+o.dataset.n)}catch(_){}}))}}</script>\n\n'
         cls = (" wide" if c.get("wide") else "") + (" has-img" if c.get("img") else " no-img") + extra_cls
         w('      <div class="case%s"%s>\n' % (cls, attrs))
         if c.get("img"):
-            w('        <a class="case-img" href="%s" target="_blank" rel="noopener">%s</a>\n        <div>\n' % (c["link"], pic(c["img"], 1200, 750, c["img_alt"], (600, 1200), "(max-width:900px) 92vw, 560px")))
+            if c["link"].startswith("/demo/"):   # 17.12: витрина «ноутбук + телефон» (скриншоты images/shots/)
+                w(RDM.device_html(c["link"], c["img_alt"]))
+            else:
+                w('        <a class="case-img" href="%s" target="_blank" rel="noopener">%s</a>\n        <div>\n' % (c["link"], pic(c["img"], 1200, 750, c["img_alt"], (600, 1200), "(max-width:900px) 92vw, 560px")))
         w('        <div class="case-tag">%s</div>\n        <h3>%s</h3>\n        <p>%s</p>\n' % (esc(c["tag"]), name, esc(c["text"])))
         if c.get("quote"):
             w('        <blockquote class="case-quote" lang="%s">„%s“<cite lang="%s">%s</cite></blockquote>\n' % (c.get("quote_lang", "de"), esc(c["quote"]), lang, esc(c["cite"])))
@@ -1597,53 +1629,9 @@ try{window.umami&&umami.track("quiz-"+o.dataset.n)}catch(_){}}))}}</script>\n\n'
                  t["dm_prev"], t["dm_next"], "demo-karussell", " car-first")
         w('  </div>\n</section>\n\n')
 
-    # packages
-    w('<section class="pakete" id="pakete">\n  <div class="wrap">\n    <div class="sec-label">%s</div>\n    <h2 class="sec-title">%s</h2>\n    <p class="pk-sep">%s</p>\n    <div class="pkg-grid">\n' % (esc(t["pk_label"]), esc(t["pk_title"]), esc(t["pk_sep"])))
-    for p in t["pk"]:
-        w('      <article class="pkg%s" id="paket-%s">\n' % (" feat" if p.get("feat") else "", _plain(p["name"])[:1].lower()))
-        w('        <div class="pkg-tag">%s</div>\n        <h3>%s</h3>\n        <div class="pkg-price">%s</div>\n' % (esc(p["tag"]), esc(p["name"]), p["price"]))
-        key = _plain(p["name"])[:1].lower()
-        taken = PK_START_VERGEBEN.get(key, 0)
-        seats = ('<span class="seats" role="img" aria-label="%s"><span class="seats-bar">%s</span>%s</span>'
-                 % (esc(t["seats"] % (taken, PK_START_PLAETZE)),
-                    "".join('<i class="on"></i>' if i < taken else '<i></i>' for i in range(PK_START_PLAETZE)),
-                    esc(t["seats"] % (taken, PK_START_PLAETZE)))) if 0 < taken < PK_START_PLAETZE else ""
-        if p.get("start") or seats:
-            w('        <div class="pkg-start">%s%s</div>\n' % (p.get("start", ""), seats))
-        w('        <p class="pkg-desc">%s</p>\n        <ul>\n' % esc(p["desc"]))
-        for it in p["items"]:
-            w('          <li>%s</li>\n' % esc(it))
-        w('        </ul>\n        <p class="pkg-term">%s</p>\n        <a href="#contact" class="pkg-btn" data-umami-event="paket-anfragen" data-umami-event-paket="%s">%s</a>\n      </article>\n' % (esc(p["term"]), esc(_plain(p["name"])[:1]), esc(t["pk_btn"])))
-    w('    </div>\n')
-    if WS_URL:  # карточка тарифа «Website-Abo»
-        first = ('<small>%s</small>' % esc(t["ws_first"] % (WS_PLAETZE, WS_CODE))) if WS_CODE else ''
-        _wp = int(WS_PLAETZE or 0)
-        if WS_CODE and 0 < WS_VERGEBEN < _wp:
-            first += ('<span class="seats dark" role="img" aria-label="%s"><span class="seats-bar">%s</span>%s</span>'
-                      % (esc(t["ws_seats"] % (_wp - WS_VERGEBEN, _wp)),
-                         "".join('<i class="on"></i>' if i < WS_VERGEBEN else '<i></i>' for i in range(_wp)),
-                         esc(t["ws_seats"] % (_wp - WS_VERGEBEN, _wp))))
-        w('    <div class="ws-teaser" id="website-abo">\n      <div><span class="ws-neu">%s</span><h3>%s</h3><p>%s</p>\n        <ul class="ws-incl">%s</ul>\n'
-          % (esc(t["ws_neu"]), esc(t["ws_title"]), esc(t["ws_text"]), "".join('<li>%s</li>' % esc(x) for x in t["ws_incl"])))
-        w('      </div>\n')  # способы оплаты не показываем — их видно уже в Stripe при оплате
-        w('      <div class="ws-price"><b>%s</b> %s<br>+ <b>%s</b> %s<span class="ws-jahr">%s</span>%s<span class="ws-ust">%s</span></div>\n'
-          % (esc(WS_MONAT), esc(t["ws_monat"]), esc(WS_START), esc(t["ws_start"]), esc(t["ws_jahr"] % WS_JAHR), first, esc(t["ws_ust"])))
-        w('      <div class="ws-cta"><a class="ws-btn" href="%s?lang=%s" data-umami-event="website-selbst-teaser">%s</a><p class="ws-after">%s</p><a class="ws-agb" href="%s" data-umami-event="website-abo-agb">%s</a></div>\n    </div>\n'
-          % (WS_URL, lang, esc(t["ws_btn"]), esc(t["ws_after"]), WS_AGB, esc(t["ws_agb"])))
-    w('    <div class="pkg-extras">\n      <div class="pkg-extra">%s</div>\n      <div class="pkg-extra">%s</div>\n    </div>\n' % (t["pk_combo"], t["pk_addon"]))
-    w('    <p class="pkg-note">%s</p>\n  </div>\n</section>\n\n' % esc(t["pk_note"]))
-
-    # steps
-    w('<section class="ablauf" id="ablauf">\n  <div class="wrap">\n    <div class="sec-label">%s</div>\n    <h2 class="sec-title">%s</h2>\n    <ol class="steps" style="list-style:none">\n' % (esc(t["st_label"]), esc(t["st_title"])))
-    for i, (h, p) in enumerate(t["steps"], 1):
-        w('      <li class="step"><div class="step-num" aria-hidden="true">%d</div><h3>%s</h3><p>%s</p></li>\n' % (i, esc(h), esc(p)))
-    w('    </ol>\n  </div>\n</section>\n\n')
-
-    # echte Projekte (Karussell)
-    w('<section class="cases" id="ergebnisse">\n  <div class="wrap">\n    <div class="sec-label">%s</div>\n' % esc(t["cs_label"]))
-    carousel(t["cases"], '<h2 class="sec-title">%s</h2>' % esc(t["cs_title"]), t.get("cs_sub", ""), t["cs_title"],
-             t.get("cs_prev", t["dm_prev"]), t.get("cs_next", t["dm_next"]), "projekte-karussell", " car-first")
-    w('    <p class="also">%s</p>\n  </div>\n</section>\n\n' % t["also"])
+    # Как работаем (3 шага) → Пакеты (3 карточки + «Сайт сама» + «После запуска»)
+    w(RDM.steps_html(lang))
+    w(RDM.packages_html(lang, WS_URL))
 
     # about
     w('<section class="about" id="about">\n  <div class="wrap about-grid">\n    <div class="about-img">\n')
@@ -1658,7 +1646,6 @@ try{window.umami&&umami.track("quiz-"+o.dataset.n)}catch(_){}}))}}</script>\n\n'
     for s in ("Google Maps", "Google SEO", "Search Console", "Shopify", "Instagram", "Telegram", "Pinterest", "Canva", "Analytics", "Copywriting"):
         w('<span class="skill">%s</span>' % s)
     w('</div>\n    </div>\n  </div>\n')
-    w(puzzle_html(lang, t))
     w('</section>\n\n')
 
     # faq
@@ -1666,13 +1653,18 @@ try{window.umami&&umami.track("quiz-"+o.dataset.n)}catch(_){}}))}}</script>\n\n'
     for f in t["faq"]:
         q, a = f[0], f[1]
         more = ' <a class="inl" href="%s">%s</a>' % (f[2], esc(f[3])) if len(f) > 2 else ""
-        w('      <details><summary>%s</summary><p>%s%s</p></details>\n' % (esc(q), esc(a), more))
+        w('      <details class="talk"><summary><span class="tk-q">%s</span></summary><p class="tk-a">%s%s</p></details>\n' % (esc(q), esc(a), more))
     w('    </div>\n')
     w('    <aside class="faq-aside">\n      <div class="fa-top">%s<h3>%s</h3></div>\n      <p>%s</p>\n'
       % (pic("/images/olha-portrait.jpg", 900, 1350, "", (480,), "64px", 'loading="lazy" decoding="async" class="fa-img"'), esc(t["fa_title"]), esc(t["fa_text"])))
-    w('      <a class="fa-wa" href="%s" target="_blank" rel="noopener" data-umami-event="faq-whatsapp">%s%s</a>\n      <a class="fa-check" href="#contact" data-umami-event="faq-google-check">%s</a>\n    </aside>\n'
+    w('      <a class="fa-wa" href="%s" target="_blank" rel="noopener" data-umami-event="faq-whatsapp">%s%s</a>\n      <a class="fa-check" href="#contact" data-umami-event="faq-demo">%s</a>\n    </aside>\n'
       % (esc(wa), ICON["wa"], esc(t["fa_wa"]), esc(t["fa_check"])))
     w('    </div>\n  </div>\n</section>\n\n')
+
+    # пазл — после FAQ (решение Оли 17.12)
+    w('<section class="spiel" id="spiel">\n')
+    w(puzzle_html(lang, t))
+    w('</section>\n\n')
 
     # blog teaser (28.11.2026): последние статьи блога со ссылками — помогает Google найти статьи с главной
     if lang in BLOG_LANGS:
@@ -1682,7 +1674,7 @@ try{window.umami&&umami.track("quiz-"+o.dataset.n)}catch(_){}}))}}</script>\n\n'
     w('<section class="contact" id="contact">\n  <div class="wrap contact-inner">\n    <div>\n')
     w('      <h2>%s</h2>\n      <p class="contact-sub">%s</p>\n      <div class="contact-methods">\n' % (t["ct_title"], esc(t["ct_sub"])))
     w('        <a class="cm wa" href="%s" target="_blank" rel="noopener" data-umami-event="kontakt-whatsapp" title="%s" aria-label="%s"><span class="cm-ic">%s</span></a>\n' % (esc(wa), esc(t["wa_label"]), esc(t["wa_label"]), ICON["wa"]))
-    w('        <a class="cm" href="mailto:%s?subject=%%5BWebsite%%5D%%20Google-Check" data-umami-event="kontakt-email" title="E-Mail" aria-label="E-Mail"><span class="cm-ic">%s</span></a>\n' % (EMAIL, ICON["mail"]))
+    w('        <a class="cm" href="mailto:%s?subject=%%5BWebsite%%5D%%20Demo" data-umami-event="kontakt-email" title="E-Mail" aria-label="E-Mail"><span class="cm-ic">%s</span></a>\n' % (EMAIL, ICON["mail"]))
     w('        <a class="cm" href="%s" target="_blank" rel="noopener" data-umami-event="kontakt-linkedin" title="LinkedIn" aria-label="LinkedIn"><span class="cm-ic">%s</span></a>\n' % (LINKEDIN, ICON["in"]))
     if GBP_URL:
         w('        <a class="cm" href="%s" target="_blank" rel="noopener" data-umami-event="kontakt-google-profil" title="Google-Profil" aria-label="Google-Profil"><span class="cm-ic">%s</span></a>\n' % (GBP_URL, ICON["g"]))
@@ -1693,16 +1685,7 @@ try{window.umami&&umami.track("quiz-"+o.dataset.n)}catch(_){}}))}}</script>\n\n'
     w('        <div class="cal-grid"></div>\n        <div class="cal-times" hidden></div>\n        <div class="cal-legend"><span><i class="lf"></i>%s</span><span><i class="ln"></i>%s</span></div>\n      </div>\n' % (esc(cu["free"]), esc(cu["none"])))
     w('    </div>\n')
     fu = FORM_UI[lang]
-    w('    <form class="contact-form" id="kform" action="%s" method="post" novalidate>\n      <h3>%s</h3>\n' % (FORM_ENDPOINT, esc(t["f_title"])))
-    w('      <div class="form-row"><label for="f-name">%s</label><input id="f-name" name="name" type="text" autocomplete="name" required maxlength="100" placeholder="%s"></div>\n' % (esc(t["f_name"]), esc(t["f_ph_name"])))
-    w('      <div class="form-row"><label for="f-mail">%s</label><input id="f-mail" name="email" type="email" autocomplete="email" required maxlength="200" placeholder="name@email.de"></div>\n' % esc(t["f_mail"]))
-    w('      <div class="form-row"><label for="f-msg">%s</label><textarea id="f-msg" name="message" maxlength="3000" placeholder="%s"></textarea></div>\n' % (esc(t["f_msg"]), esc(t["f_ph_msg"])))
-    w('      <input type="hidden" name="termin" value="">\n')
-    w('      <div class="form-termin" id="kform-termin" hidden><span><b>%s</b> <span class="ft-val"></span><em>%s</em></span><button type="button" aria-label="%s">&times;</button></div>\n' % (esc(cu["chip"]), esc(cu["note"]), esc(cu["remove"])))
-    # ловушка для ботов: человек это поле не видит и не заполняет
-    w('      <div class="hp" aria-hidden="true"><label for="f-web">Website</label><input id="f-web" name="website" type="text" tabindex="-1" autocomplete="off"></div>\n')
-    w('      <button type="submit" class="form-submit">%s</button>\n      <p class="form-note">%s <a href="/datenschutz.html">Datenschutz</a></p>\n' % (esc(t["f_btn"]), esc(t["f_note"])))
-    w('      <div class="form-status" id="kform-status" role="status" aria-live="polite"></div>\n    </form>\n')
+    w(RDM.form_html(lang, FORM_ENDPOINT, cu))
     w('    <div class="form-ok" id="kform-ok" tabindex="-1" hidden><div class="form-ok-ic" aria-hidden="true">✓</div><h3>%s</h3><p>%s</p></div>\n  </div>\n</section>\n\n' % (esc(fu["ok_t"]), esc(fu["ok"])))
 
     w('</main>\n\n')
@@ -1710,14 +1693,49 @@ try{window.umami&&umami.track("quiz-"+o.dataset.n)}catch(_){}}))}}</script>\n\n'
     w(footer_html())
 
     # script
-    w(FORM_JS % dict(alert=json.dumps(t["f_alert"], ensure_ascii=False), lang=json.dumps(lang),
+    w(RDM.FORM_JS % dict(alert=json.dumps(t["f_alert"], ensure_ascii=False), lang=json.dumps(lang),
                      sending=json.dumps(fu["sending"], ensure_ascii=False), err=json.dumps(fu["err"], ensure_ascii=False),
                      wa=json.dumps(wa), mail=json.dumps(EMAIL), label=json.dumps(LABELS[lang])))
     cu = CAL_UI[lang]
     w(CAL_JS % dict(cal=json.dumps(dict(loc=cu["loc"], wd=cu["wd"], btn=cu["btn"]), ensure_ascii=False),
                     slots=json.dumps({str(k): v for k, v in CAL_SLOTS.items()})))
-    w(wa_float(lang) + BURGER_JS + DEMO_JS + '</body>\n</html>\n')
+    w(wa_float(lang) + RDM.mbar_html(lang, wa) + BURGER_JS + DEMO_JS + RDM.PREVIEW_JS + RDM.GBA_JS + RDM.DEV_JS + RDM.COUNT_JS + (RDM.VIDEO_JS if lang in ("ru", "uk") else "") + RDM.LANG_SAVE_JS + '</body>\n</html>\n')
     # неразрывный пробел перед €, чтобы цена не разрывалась
+    return "".join(out).replace(" €", "\u00a0€")
+
+
+# ---- Закрытая страница проектов /projekte/ (17.12.2026): noindex, не в меню и не в sitemap ----
+PJ_PATHS = {"de": "projekte/", "uk": "uk/projekte/", "ru": "ru/projekte/"}
+
+
+def case_card(c, lang):
+    name = esc(c["name"])
+    if c.get("link"):
+        name = '<a href="%s" target="_blank" rel="noopener">%s</a>' % (c["link"], name)
+    o = ['      <div class="case%s">\n' % (" has-img" if c.get("img") else " no-img")]
+    if c.get("img"):
+        o.append('        <a class="case-img" href="%s" target="_blank" rel="noopener">%s</a>\n        <div>\n'
+                 % (c["link"], pic(c["img"], 1200, 750, c["img_alt"], (600, 1200), "(max-width:900px) 92vw, 540px")))
+    o.append('        <div class="case-tag">%s</div>\n        <h3>%s</h3>\n        <p>%s</p>\n' % (esc(c["tag"]), name, esc(c["text"])))
+    if c.get("quote"):
+        o.append('        <blockquote class="case-quote" lang="%s">„%s“<cite lang="%s">%s</cite></blockquote>\n' % (c.get("quote_lang", "de"), esc(c["quote"]), lang, esc(c["cite"])))
+    if c.get("res"):
+        o.append('        <div class="case-result">%s</div>\n' % "".join('<div class="result-item"><div class="r-num">%s</div><div class="r-lbl">%s</div></div>' % (esc(a), esc(b)) for a, b in c["res"]))
+    o.append(('        </div>\n' if c.get("img") else '') + '      </div>\n')
+    return "".join(o)
+
+
+def render_projekte(lang):
+    t = T[lang]
+    r = RDM.RD[lang]
+    alt = {l2: "/" + PJ_PATHS[l2] for l2 in ("de", "uk", "ru")}
+    out = ['<!DOCTYPE html>\n<html lang="%s">\n<head>\n<meta charset="UTF-8">\n<meta name="viewport" content="width=device-width, initial-scale=1.0">\n' % lang,
+           '<meta name="robots" content="noindex, nofollow">\n<link rel="icon" href="/favicon.ico" sizes="48x48">\n',
+           '<title>%s · Olha Polishchuk</title>\n' % esc(r["pj_title"]),
+           '<style>\n' + FONTS + CSS + RDM.CSS + '</style>\n' + analytics_html() + '</head>\n<body>\n\n',
+           header_html(lang, home=False, alt_paths=alt),
+           RDM.projekte_html(lang, t["cases"], lambda c: case_card(c, lang)),
+           footer_html(), BURGER_JS, RDM.LANG_SAVE_JS, '</body>\n</html>\n']
     return "".join(out).replace(" €", "\u00a0€")
 
 
@@ -1729,6 +1747,11 @@ def main():
         with open(os.path.join(d, "index.html"), "w", encoding="utf-8", newline="\n") as f:
             f.write(render(lang))
         print("ok", lang, os.path.join(d, "index.html"))
+        d2 = os.path.join(root, PJ_PATHS[lang])
+        os.makedirs(d2, exist_ok=True)
+        with open(os.path.join(d2, "index.html"), "w", encoding="utf-8", newline="\n") as f:
+            f.write(render_projekte(lang))
+        print("ok", lang, os.path.join(d2, "index.html"))
 
 
 if __name__ == "__main__":
