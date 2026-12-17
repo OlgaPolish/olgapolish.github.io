@@ -231,6 +231,14 @@
     },
     {
      "@type": "Question",
+     "name": "Чи можна подарувати сайт?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Так. Сертифікат на 100 € — це Сайт-старт для подруги: одна сторінка з її роботами, послугами й контактами, перший місяць розміщення включено. Діє 3 роки, його можна передати."
+     }
+    },
+    {
+     "@type": "Question",
      "name": "Демо справді безкоштовне?",
      "acceptedAnswer": {
       "@type": "Answer",
@@ -1039,11 +1047,104 @@ article.post a.inl{color:#9A6424;text-decoration:underline;text-underline-offset
 .faq details.talk p.tk-a{display:block;width:fit-content;max-width:82%;margin:8px 40px 4px auto;background:var(--ink);color:rgba(255,255,255,.9);border-radius:18px 18px 4px 18px;padding:12px 18px;font-size:15px;line-height:1.6}
 .faq details.talk p.tk-a a.inl{color:var(--amber-light);border-color:rgba(232,168,79,.6)}
 @media(max-width:560px){.tk-q{max-width:100%}.faq details.talk p.tk-a{max-width:92%;margin-right:0}}
+
+/* GESCHENK — сертификат 100 € (17.12.2026) */
+.gbar{background:var(--ink);color:#fff;font-size:14px}
+.gbar .wrap{display:flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding-top:4px;padding-bottom:4px}
+.gbar a{color:#fff;text-align:center;line-height:1.35;padding:6px 0;min-height:40px;display:inline-flex;align-items:center;flex-wrap:wrap;justify-content:center;gap:0 6px}
+.gbar .gb-go{color:var(--amber-light);font-weight:700;white-space:nowrap}
+.gbar a:hover .gb-t{text-decoration:underline;text-underline-offset:3px}
+.gbar button{flex-shrink:0;border:0;background:none;color:rgba(255,255,255,.7);font-size:22px;line-height:1;width:40px;height:40px;cursor:pointer}
+.gbar button:hover{color:#fff}
+.gs-strip{margin-top:12px;border-color:rgba(212,139,58,.55);background:var(--amber-pale)}
+.geschenk{padding:88px 0}
+.gs-box{background:linear-gradient(160deg,#FDF6EC 0%,#FBEBD9 100%);border:1px solid rgba(212,139,58,.25);border-radius:22px;padding:48px}
+.gs-top{display:grid;grid-template-columns:1.1fr .9fr;grid-template-areas:"head vis" "card vis";gap:8px 48px;align-items:start}
+.gs-head{grid-area:head}.gs-vis{grid-area:vis;align-self:center}.gs-card{grid-area:card}
+.geschenk .sec-title{margin-bottom:14px;max-width:22ch}
+.geschenk .sec-title em{font-style:italic;color:#B4572F}
+.gs-sub{color:var(--ink-soft);font-size:17px;max-width:46ch;margin-bottom:24px}
+.gs-card{background:#fff;border-radius:16px;padding:26px 28px;box-shadow:0 10px 30px rgba(30,42,74,.07)}
+.gs-card-h{display:flex;justify-content:space-between;align-items:baseline;gap:12px;border-bottom:1px solid var(--line);padding-bottom:12px;margin-bottom:14px}
+.gs-card-h span{font-size:11.5px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:#B4572F}
+.gs-card-h b{font-family:'DM Serif Display',serif;font-weight:400;font-size:2.2rem;line-height:1;color:var(--ink)}
+.gs-card-t{font-weight:700;margin:4px 0 8px}
+.gs-card ul{list-style:none;padding:0;margin:0 0 16px}
+.gs-card li{position:relative;padding-left:22px;margin:6px 0;color:var(--ink-soft);font-size:15px;line-height:1.5}
+.gs-inc li::before{content:"";position:absolute;left:4px;top:.6em;width:7px;height:7px;border-radius:50%;background:var(--amber)}
+.gs-then li::before{content:"→";position:absolute;left:0;top:0;color:#B4572F;font-weight:700}
+.gs-noabo{font-size:14px;color:var(--ink);background:var(--amber-pale);border-radius:10px;padding:10px 14px;margin:0}
+.gs-how{font-family:'DM Serif Display',serif;font-weight:400;font-size:clamp(1.4rem,2.2vw,1.8rem);margin:44px 0 18px}
+.gs-steps{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.gs-steps li{display:flex;gap:12px;align-items:flex-start;background:rgba(255,255,255,.7);border-radius:14px;padding:16px;font-size:14.5px;line-height:1.5;color:var(--ink-soft)}
+.gs-steps b{display:block;color:var(--ink);font-size:15.5px;margin-bottom:2px}
+.gs-n{flex-shrink:0;width:34px;height:34px;border-radius:50%;background:var(--ink);color:#fff;display:flex;align-items:center;justify-content:center;font-family:'DM Serif Display',serif;font-size:17px}
+.gs-acts{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
+.gs-acts a{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:50px;padding:12px 22px;border-radius:var(--r);font-weight:700;font-size:15px;transition:all .2s}
+.gs-acts svg{width:20px;height:20px;flex-shrink:0}
+.gs-pay{background:var(--amber);color:#fff;box-shadow:0 10px 26px rgba(212,139,58,.32)}
+.gs-pay:hover{background:var(--amber-light)}
+.gs-wa{background:#25D366;color:#fff}
+.gs-wa:hover{filter:brightness(1.06);transform:translateY(-1px)}
+.gs-wa svg{fill:currentColor}
+.gs-dm{border:1.5px solid var(--ink);color:var(--ink);background:#fff}
+.gs-dm:hover{background:var(--ink);color:#fff}
+.gs-fine{margin-top:18px;font-size:12.5px;color:var(--ink-soft);max-width:80ch}
+
+/* конверт → сертификат */
+.genv{position:relative;width:min(380px,100%);aspect-ratio:1/.86;container-type:inline-size;margin:0 auto}
+.genv-btn{position:absolute;left:0;right:0;bottom:0;width:100%;aspect-ratio:1.56;padding:0;border:0;background:none;cursor:pointer;perspective:900px;-webkit-tap-highlight-color:transparent;transition:transform .25s ease}
+.genv-btn:hover{transform:translateY(-3px)}
+.genv-btn:focus-visible{outline:3px solid var(--amber);outline-offset:6px;border-radius:10px}
+.genv-btn>span{position:absolute;display:block}
+.genv-back{inset:0;background:#E6D2BA;border-radius:8px;z-index:1;box-shadow:0 14px 30px rgba(30,42,74,.16)}
+.genv-front{inset:0;z-index:3;border-radius:0 0 8px 8px;background:#F5E8D8;clip-path:polygon(0 0,50% 56%,100% 0,100% 100%,0 100%)}
+.genv-front::after{content:"";position:absolute;inset:0;background:#EEDDC7;clip-path:polygon(0 100%,50% 50%,100% 100%)}
+.genv-flap{left:0;right:0;top:0;height:60%;z-index:4;background:#EBD8C1;clip-path:polygon(0 0,100% 0,50% 100%);transform-origin:50% 0;transform:rotateX(0);transition:transform .45s ease .62s,z-index 0s .84s}
+.genv-seal{z-index:5;left:50%;top:60%;width:22cqw;height:22cqw;margin:-11cqw 0 0 -11cqw;border-radius:50%;padding:1.1cqw;background:radial-gradient(circle at 35% 30%,#E3A27E,#C9714B 65%,#A9573A);box-shadow:0 3px 8px rgba(120,50,20,.35);transition:opacity .2s ease .9s,transform .2s ease .9s}
+.genv-seal img{display:block;width:100%;height:100%;border-radius:50%}
+.genv-cert{left:6%;width:88%;bottom:5%;height:90%;z-index:2;border-radius:10px;background:var(--ink);color:#fff;text-align:left;padding:5.2cqw 5.6cqw 4cqw;box-shadow:0 10px 26px rgba(30,42,74,.3);overflow:hidden}
+.genv-cert::before{content:"";position:absolute;inset:2.4cqw;border:1px solid rgba(227,162,126,.35);border-radius:6px;pointer-events:none}
+.genv-cert .c-lab{display:block;font-size:2.6cqw;letter-spacing:.2em;text-transform:uppercase;color:#E3A27E;font-weight:600}
+.genv-cert .c-title{display:block;font-family:'DM Serif Display',serif;font-size:6.6cqw;line-height:1.1;margin-top:1.6cqw;padding-right:14cqw}
+.genv-cert .c-title i{color:#E3A27E}
+.genv-cert .c-row{display:flex;justify-content:space-between;align-items:flex-end;margin-top:3cqw;padding-top:3cqw;border-top:1px solid rgba(255,255,255,.15)}
+.genv-cert .c-who{display:block;font-size:2.6cqw;color:rgba(255,255,255,.6);line-height:1.9}
+.genv-cert .c-who b{font-family:'DM Serif Display',serif;font-style:italic;font-weight:400;font-size:4.6cqw;color:#fff;margin-left:1.6cqw}
+.genv-cert .c-sum{font-family:'DM Serif Display',serif;font-size:11cqw;line-height:1;color:#E3A27E;white-space:nowrap}
+.genv-cert .c-foot{display:flex;justify-content:space-between;margin-top:3cqw;font-size:2.5cqw;color:rgba(255,255,255,.55);letter-spacing:.04em}
+.genv-cert .c-stamp{position:absolute;right:5cqw;top:4.6cqw;transform:rotate(-12deg);border:1.5px solid rgba(255,255,255,.55);border-radius:4px;padding:.6cqw 1.6cqw;font-size:2.5cqw;letter-spacing:.18em;text-transform:uppercase;font-weight:600;color:rgba(255,255,255,.75)}
+.genv.is-open .genv-flap{transform:rotateX(180deg);z-index:1;transition:transform .45s ease,z-index 0s .22s}
+.genv.is-open .genv-seal{opacity:0;transform:scale(.6);transition:opacity .15s ease,transform .15s ease}
+.genv.is-open .genv-cert{animation:gCertOut 1s cubic-bezier(.3,.7,.25,1) .35s both}
+.genv.is-closing .genv-cert{animation:gCertIn .7s cubic-bezier(.5,0,.6,1) both}
+@keyframes gCertOut{0%{transform:translateY(0);z-index:2}50%{transform:translateY(-80%) rotate(0);z-index:2}51%{z-index:6}100%{transform:translateY(-36%) rotate(-3deg) scale(1.05);z-index:6;box-shadow:0 22px 40px rgba(30,42,74,.35)}}
+@keyframes gCertIn{0%{transform:translateY(-36%) rotate(-3deg) scale(1.05);z-index:6}45%{transform:translateY(-80%) rotate(0);z-index:6}46%{z-index:2}100%{transform:translateY(0);z-index:2}}
+.genv-hint{text-align:center;font-size:14px;color:var(--ink-soft);margin:10px 0 0;min-height:1.5em}
+.genv-hint::before{content:"✉ ";color:#C9714B}
+
+@media (max-width:980px){.gs-steps{grid-template-columns:repeat(2,1fr)}}
+@media (max-width:860px){
+  .geschenk{padding:56px 0}
+  .gs-box{padding:28px 18px;border-radius:18px}
+  .gs-top{grid-template-columns:1fr;grid-template-areas:"head" "vis" "card";gap:8px}
+  .gs-vis{margin-bottom:18px}
+  .gs-card{padding:20px 18px}
+  .gs-acts a{width:100%}
+}
+@media (max-width:560px){.gs-steps{grid-template-columns:1fr}.gbar{font-size:13.5px}}
+@media (prefers-reduced-motion:reduce){
+  .genv-btn,.genv-flap,.genv-seal,.gs-acts a{transition:none!important}
+  .genv.is-open .genv-cert,.genv.is-closing .genv-cert{animation-duration:.01ms!important;animation-delay:0s!important}
+}
+@media print{.gbar{display:none}}
 </style>
 <script defer src="https://cloud.umami.is/script.js" data-website-id="fe1a89e7-ba92-4d19-99cf-5949bb100cdd" data-domains="olhapolishchuk.de" data-do-not-track="true"></script>
 </head>
 <body>
 
+<div class="gbar" id="gbar" hidden><div class="wrap"><a href="#geschenk" data-umami-event="geschenk-banner"><span class="gb-t">🎁 Подарунковий сертифікат · 100 € — сайт для подруги</span> <span class="gb-go">Детальніше →</span></a><button type="button" id="gbar-x" aria-label="Закрити">&times;</button></div></div>
+<script>(function(){var b=document.getElementById("gbar");if(!b)return;if(Date.now()>=Date.parse("2027-01-07T00:00:00+01:00"))return;try{if(sessionStorage.getItem("gbar-x"))return}catch(_){}b.hidden=false;document.getElementById("gbar-x").addEventListener("click",function(){b.hidden=true;try{sessionStorage.setItem("gbar-x","1")}catch(_){}})})();</script>
 <a class="skip" href="#inhalt">Перейти до змісту</a>
 <header id="hdr">
   <nav class="wrap" aria-label="Navigation">
@@ -1296,6 +1397,7 @@ article.post a.inl{color:#9A6424;text-decoration:underline;text-underline-offset
       </article>
     </div>
     <div class="ws-strip" id="website-abo"><p>Хочете дешевше й готові заповнити самі? <b>Сайт за 19 € на місяць + 79 € налаштування.</b> Під ключ — роблю я; самостійно — ви заповнюєте за шаблоном.</p><a href="/website-selbst/?lang=uk" data-umami-event="website-selbst-teaser">Спробувати →</a></div>
+    <div class="ws-strip gs-strip"><p>🎁 <b>Подарувати сайт?</b> Сертифікат на 100 € — подруга отримує Сайт-старт.</p><a href="#geschenk" data-umami-event="geschenk-paket">Детальніше →</a></div>
     <div class="after" id="nach-dem-start">
       <div class="sec-label">Після запуску</div>
       <h3>Щоб вас знаходили й далі</h3>
@@ -1309,6 +1411,67 @@ article.post a.inl{color:#9A6424;text-decoration:underline;text-underline-offset
   </div>
 </section>
 
+<section class="geschenk" id="geschenk">
+  <div class="wrap">
+  <div class="gs-box">
+    <div class="gs-top">
+      <div class="gs-head">
+        <div class="sec-label">Подарунковий сертифікат</div>
+        <h2 class="sec-title">Що подарувати подрузі, у якої є все? <em>Сайт.</em></h2>
+        <p class="gs-sub">Власного сайту в неї ще немає. А він працює на неї щодня: роботи, послуги й контакти на одній сторінці.</p>
+      </div>
+      <div class="gs-vis">
+        <div class="genv" id="genv">
+          <button class="genv-btn" type="button" aria-expanded="false" aria-label="Відкрити конверт — зразок сертифіката" data-a0="Відкрити конверт — зразок сертифіката" data-a1="Закрити конверт" data-umami-event="geschenk-umschlag">
+            <span class="genv-back" aria-hidden="true"></span>
+            <span class="genv-cert" lang="uk"><span class="c-stamp">Зразок</span><span class="c-lab">Подарунковий сертифікат</span><span class="c-title">Твій сайт <i>уже чекає</i></span><span class="c-row"><span><span class="c-who">для<b>Олена</b></span><span class="c-who">від<b>Ірина</b></span></span><span class="c-sum">100 €</span></span><span class="c-foot"><span>olhapolishchuk.de</span><span>№ WEB-26-0001-K7</span></span></span>
+            <span class="genv-front" aria-hidden="true"></span>
+            <span class="genv-flap" aria-hidden="true"></span>
+            <span class="genv-seal" aria-hidden="true"><img src="/images/logo-navy-96.webp" alt="" width="96" height="96" loading="lazy" decoding="async"></span>
+          </button>
+        </div>
+        <p class="genv-hint" id="genv-hint" aria-live="polite" data-h0="Натисніть на конверт" data-h1="Так виглядає листівка — з номером та іменами">Натисніть на конверт</p>
+      </div>
+      <div class="gs-card">
+        <div class="gs-card-h"><span>Сертифікат на сайт</span><b>100 €</b></div>
+        <p class="gs-card-t">Сайт-старт — готовий одразу:</p>
+        <ul class="gs-inc"><li>одна сторінка за шаблоном</li><li>6–8 фото робіт, 3–5 послуг, контакти</li><li>кнопки Instagram і WhatsApp</li><li>адреса сайту й перший місяць розміщення</li><li>Impressum і Datenschutz (дані для них дає подруга)</li></ul>
+        <p class="gs-card-t">А далі — як вона вирішить:</p>
+        <ul class="gs-then"><li>залишити сайт — 19 €/міс.</li><li>сайт під ключ за 450 € або «Сайт + Google» за 550 € — 100 € уже зараховано</li><li>не потрібен — сертифікат можна передати або використати самій</li></ul>
+        <p class="gs-noabo">Жодних автоматичних списань: після першого місяця я запитаю, чи залишити сайт.</p>
+      </div>
+    </div>
+    <h3 class="gs-how">Як це працює</h3>
+    <ol class="gs-steps">
+      <li><span class="gs-n" aria-hidden="true">1</span><div><b>Напишіть «ПОДАРУНОК»</b> <span>у WhatsApp або Direct — я відповім і все розповім.</span></div></li>
+      <li><span class="gs-n" aria-hidden="true">2</span><div><b>Надішліть її Instagram</b> <span>за ним я зберу її роботи та стиль.</span></div></li>
+      <li><span class="gs-n" aria-hidden="true">3</span><div><b>Оплатіть 100 €</b> <span>спершу покажу превʼю її сайту.</span></div></li>
+      <li><span class="gs-n" aria-hidden="true">4</span><div><b>Вручіть подарунок</b> <span>за 2–3 дні надішлю листівку-сертифікат із номером (картинка і PDF) та посилання на її сайт. Хочете вручити особисто — роздрукую листівку A6.</span></div></li>
+    </ol>
+    <div class="gs-acts">
+      <a class="gs-wa" href="https://wa.me/380666578075?text=%D0%9F%D0%9E%D0%94%D0%90%D0%A0%D0%A3%D0%9D%D0%9E%D0%9A%20%F0%9F%8E%81%20%D0%A5%D0%BE%D1%87%D1%83%20%D0%BF%D0%BE%D0%B4%D0%B0%D1%80%D1%83%D0%B2%D0%B0%D1%82%D0%B8%20%D1%81%D0%B5%D1%80%D1%82%D0%B8%D1%84%D1%96%D0%BA%D0%B0%D1%82%20%D0%BD%D0%B0%20%D1%81%D0%B0%D0%B9%D1%82." target="_blank" rel="noopener" data-umami-event="geschenk-whatsapp"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a9 9 0 0 1-13.4 7.9L3 21l1.2-4.4A9 9 0 1 1 21 12z"/><path d="M9 9.5c.3 2.2 2.3 4.2 4.5 4.5l1-1.2 2 .9c-.3 1.2-1.3 1.8-2.4 1.6A6.5 6.5 0 0 1 8.4 10c-.2-1.1.4-2.1 1.6-2.4l.9 2z"/></svg>Написати «ПОДАРУНОК» у WhatsApp</a>
+      <a class="gs-dm" href="https://ig.me/m/olha.polishchuk.web" target="_blank" rel="noopener" data-umami-event="geschenk-direct"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/></svg>Написати в Direct</a>
+    </div>
+    <p class="gs-fine">Сертифікат діє 3 роки — до 31.12.2029. Його можна передати іншій людині; на гроші не обмінюється. Не поєднується з бонусом 50 € за рекомендацію. Kleinunternehmerin nach § 19 UStG — без ПДВ.</p>
+  </div>
+  </div>
+</section>
+
+<script>
+(function(){
+  var w=document.getElementById('genv'); if(!w) return;
+  var b=w.querySelector('.genv-btn'), h=document.getElementById('genv-hint'), t;
+  b.addEventListener('click',function(){
+    clearTimeout(t);
+    var open=!w.classList.contains('is-open');
+    w.classList.toggle('is-open',open); w.classList.toggle('is-closing',!open);
+    b.setAttribute('aria-expanded',open?'true':'false');
+    b.setAttribute('aria-label',open?b.dataset.a1:b.dataset.a0);
+    h.textContent=open?h.dataset.h1:h.dataset.h0;
+    if(!open) t=setTimeout(function(){w.classList.remove('is-closing')},800);
+  });
+})();
+</script>
 <section class="about" id="about">
   <div class="wrap about-grid">
     <div class="about-img">
@@ -1338,6 +1501,7 @@ article.post a.inl{color:#9A6424;text-decoration:underline;text-underline-offset
       <details class="talk"><summary><span class="tk-q">«Мені нічого показати на сайті»</span></summary><p class="tk-a">Вистачить послуг, цін, адреси та 6–10 фото ваших робіт. Почнемо з цього.</p></details>
       <details class="talk"><summary><span class="tk-q">«Це дорого»</span></summary><p class="tk-a">Сайт із Google-профілем — 550 € один раз, без щомісячної плати за конструктор. Порахуйте, скільки годин на місяць ви витрачаєте на запис і питання в переписці: сайт бере це на себе.</p></details>
       <details class="talk"><summary><span class="tk-q">«А Impressum — це взагалі обов&#x27;язково?»</span></summary><p class="tk-a">Так, у Німеччині це обов&#x27;язково для будь-якого комерційного сайту, навіть маленького. Коротко поясню, що це, і зроблю Impressum і Datenschutz за перевіреним генератором для вашої ситуації, зокрема для Kleinunternehmer. Юридичних консультацій я не даю.</p></details>
+      <details class="talk"><summary><span class="tk-q">Чи можна подарувати сайт?</span></summary><p class="tk-a">Так. Сертифікат на 100 € — це Сайт-старт для подруги: одна сторінка з її роботами, послугами й контактами, перший місяць розміщення включено. Діє 3 роки, його можна передати. <a class="inl" href="#geschenk">Детальніше →</a></p></details>
       <details class="talk"><summary><span class="tk-q">Демо справді безкоштовне?</span></summary><p class="tk-a">Так. Я збираю демо за 2–3 робочі дні. Якщо не сподобається — видаляю, ви нічого не винні. Платите лише за сайт, який замовили, за рахунком після виконання.</p></details>
       <details class="talk"><summary><span class="tk-q">Що потрібно для демо?</span></summary><p class="tk-a">Посилання на ваш Instagram і місто. Фото й послуги я візьму звідти, решту запитаю.</p></details>
       <details class="talk"><summary><span class="tk-q">Скільки коштує створити сайт у Німеччині?</span></summary><p class="tk-a">Сайт-візитка німецькою — 450 €, разом із профілем у Google Картах — 550 €. Термін — 1–2 тижні після ваших матеріалів. Хостинг безкоштовний, ви платите лише за свій домен. <a class="inl" href="/uk/sait-vizytka-dlia-maistra-manikiuru.html">Детально →</a></p></details>

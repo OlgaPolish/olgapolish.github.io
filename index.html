@@ -223,6 +223,14 @@
     },
     {
      "@type": "Question",
+     "name": "Kann man eine Website verschenken?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Ja. Der Gutschein für 100 € ist ein Website-Start für die Freundin: eine Seite mit ihren Arbeiten, Leistungen und Kontakt, der erste Monat Hosting ist inklusive. Gültig 3 Jahre, übertragbar."
+     }
+    },
+    {
+     "@type": "Question",
      "name": "Ist die Demo wirklich kostenlos?",
      "acceptedAnswer": {
       "@type": "Answer",
@@ -1031,6 +1039,97 @@ article.post a.inl{color:#9A6424;text-decoration:underline;text-underline-offset
 .faq details.talk p.tk-a{display:block;width:fit-content;max-width:82%;margin:8px 40px 4px auto;background:var(--ink);color:rgba(255,255,255,.9);border-radius:18px 18px 4px 18px;padding:12px 18px;font-size:15px;line-height:1.6}
 .faq details.talk p.tk-a a.inl{color:var(--amber-light);border-color:rgba(232,168,79,.6)}
 @media(max-width:560px){.tk-q{max-width:100%}.faq details.talk p.tk-a{max-width:92%;margin-right:0}}
+
+/* GESCHENK — сертификат 100 € (17.12.2026) */
+.gbar{background:var(--ink);color:#fff;font-size:14px}
+.gbar .wrap{display:flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding-top:4px;padding-bottom:4px}
+.gbar a{color:#fff;text-align:center;line-height:1.35;padding:6px 0;min-height:40px;display:inline-flex;align-items:center;flex-wrap:wrap;justify-content:center;gap:0 6px}
+.gbar .gb-go{color:var(--amber-light);font-weight:700;white-space:nowrap}
+.gbar a:hover .gb-t{text-decoration:underline;text-underline-offset:3px}
+.gbar button{flex-shrink:0;border:0;background:none;color:rgba(255,255,255,.7);font-size:22px;line-height:1;width:40px;height:40px;cursor:pointer}
+.gbar button:hover{color:#fff}
+.gs-strip{margin-top:12px;border-color:rgba(212,139,58,.55);background:var(--amber-pale)}
+.geschenk{padding:88px 0}
+.gs-box{background:linear-gradient(160deg,#FDF6EC 0%,#FBEBD9 100%);border:1px solid rgba(212,139,58,.25);border-radius:22px;padding:48px}
+.gs-top{display:grid;grid-template-columns:1.1fr .9fr;grid-template-areas:"head vis" "card vis";gap:8px 48px;align-items:start}
+.gs-head{grid-area:head}.gs-vis{grid-area:vis;align-self:center}.gs-card{grid-area:card}
+.geschenk .sec-title{margin-bottom:14px;max-width:22ch}
+.geschenk .sec-title em{font-style:italic;color:#B4572F}
+.gs-sub{color:var(--ink-soft);font-size:17px;max-width:46ch;margin-bottom:24px}
+.gs-card{background:#fff;border-radius:16px;padding:26px 28px;box-shadow:0 10px 30px rgba(30,42,74,.07)}
+.gs-card-h{display:flex;justify-content:space-between;align-items:baseline;gap:12px;border-bottom:1px solid var(--line);padding-bottom:12px;margin-bottom:14px}
+.gs-card-h span{font-size:11.5px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:#B4572F}
+.gs-card-h b{font-family:'DM Serif Display',serif;font-weight:400;font-size:2.2rem;line-height:1;color:var(--ink)}
+.gs-card-t{font-weight:700;margin:4px 0 8px}
+.gs-card ul{list-style:none;padding:0;margin:0 0 16px}
+.gs-card li{position:relative;padding-left:22px;margin:6px 0;color:var(--ink-soft);font-size:15px;line-height:1.5}
+.gs-inc li::before{content:"";position:absolute;left:4px;top:.6em;width:7px;height:7px;border-radius:50%;background:var(--amber)}
+.gs-then li::before{content:"→";position:absolute;left:0;top:0;color:#B4572F;font-weight:700}
+.gs-noabo{font-size:14px;color:var(--ink);background:var(--amber-pale);border-radius:10px;padding:10px 14px;margin:0}
+.gs-how{font-family:'DM Serif Display',serif;font-weight:400;font-size:clamp(1.4rem,2.2vw,1.8rem);margin:44px 0 18px}
+.gs-steps{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.gs-steps li{display:flex;gap:12px;align-items:flex-start;background:rgba(255,255,255,.7);border-radius:14px;padding:16px;font-size:14.5px;line-height:1.5;color:var(--ink-soft)}
+.gs-steps b{display:block;color:var(--ink);font-size:15.5px;margin-bottom:2px}
+.gs-n{flex-shrink:0;width:34px;height:34px;border-radius:50%;background:var(--ink);color:#fff;display:flex;align-items:center;justify-content:center;font-family:'DM Serif Display',serif;font-size:17px}
+.gs-acts{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
+.gs-acts a{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:50px;padding:12px 22px;border-radius:var(--r);font-weight:700;font-size:15px;transition:all .2s}
+.gs-acts svg{width:20px;height:20px;flex-shrink:0}
+.gs-pay{background:var(--amber);color:#fff;box-shadow:0 10px 26px rgba(212,139,58,.32)}
+.gs-pay:hover{background:var(--amber-light)}
+.gs-wa{background:#25D366;color:#fff}
+.gs-wa:hover{filter:brightness(1.06);transform:translateY(-1px)}
+.gs-wa svg{fill:currentColor}
+.gs-dm{border:1.5px solid var(--ink);color:var(--ink);background:#fff}
+.gs-dm:hover{background:var(--ink);color:#fff}
+.gs-fine{margin-top:18px;font-size:12.5px;color:var(--ink-soft);max-width:80ch}
+
+/* конверт → сертификат */
+.genv{position:relative;width:min(380px,100%);aspect-ratio:1/.86;container-type:inline-size;margin:0 auto}
+.genv-btn{position:absolute;left:0;right:0;bottom:0;width:100%;aspect-ratio:1.56;padding:0;border:0;background:none;cursor:pointer;perspective:900px;-webkit-tap-highlight-color:transparent;transition:transform .25s ease}
+.genv-btn:hover{transform:translateY(-3px)}
+.genv-btn:focus-visible{outline:3px solid var(--amber);outline-offset:6px;border-radius:10px}
+.genv-btn>span{position:absolute;display:block}
+.genv-back{inset:0;background:#E6D2BA;border-radius:8px;z-index:1;box-shadow:0 14px 30px rgba(30,42,74,.16)}
+.genv-front{inset:0;z-index:3;border-radius:0 0 8px 8px;background:#F5E8D8;clip-path:polygon(0 0,50% 56%,100% 0,100% 100%,0 100%)}
+.genv-front::after{content:"";position:absolute;inset:0;background:#EEDDC7;clip-path:polygon(0 100%,50% 50%,100% 100%)}
+.genv-flap{left:0;right:0;top:0;height:60%;z-index:4;background:#EBD8C1;clip-path:polygon(0 0,100% 0,50% 100%);transform-origin:50% 0;transform:rotateX(0);transition:transform .45s ease .62s,z-index 0s .84s}
+.genv-seal{z-index:5;left:50%;top:60%;width:22cqw;height:22cqw;margin:-11cqw 0 0 -11cqw;border-radius:50%;padding:1.1cqw;background:radial-gradient(circle at 35% 30%,#E3A27E,#C9714B 65%,#A9573A);box-shadow:0 3px 8px rgba(120,50,20,.35);transition:opacity .2s ease .9s,transform .2s ease .9s}
+.genv-seal img{display:block;width:100%;height:100%;border-radius:50%}
+.genv-cert{left:6%;width:88%;bottom:5%;height:90%;z-index:2;border-radius:10px;background:var(--ink);color:#fff;text-align:left;padding:5.2cqw 5.6cqw 4cqw;box-shadow:0 10px 26px rgba(30,42,74,.3);overflow:hidden}
+.genv-cert::before{content:"";position:absolute;inset:2.4cqw;border:1px solid rgba(227,162,126,.35);border-radius:6px;pointer-events:none}
+.genv-cert .c-lab{display:block;font-size:2.6cqw;letter-spacing:.2em;text-transform:uppercase;color:#E3A27E;font-weight:600}
+.genv-cert .c-title{display:block;font-family:'DM Serif Display',serif;font-size:6.6cqw;line-height:1.1;margin-top:1.6cqw;padding-right:14cqw}
+.genv-cert .c-title i{color:#E3A27E}
+.genv-cert .c-row{display:flex;justify-content:space-between;align-items:flex-end;margin-top:3cqw;padding-top:3cqw;border-top:1px solid rgba(255,255,255,.15)}
+.genv-cert .c-who{display:block;font-size:2.6cqw;color:rgba(255,255,255,.6);line-height:1.9}
+.genv-cert .c-who b{font-family:'DM Serif Display',serif;font-style:italic;font-weight:400;font-size:4.6cqw;color:#fff;margin-left:1.6cqw}
+.genv-cert .c-sum{font-family:'DM Serif Display',serif;font-size:11cqw;line-height:1;color:#E3A27E;white-space:nowrap}
+.genv-cert .c-foot{display:flex;justify-content:space-between;margin-top:3cqw;font-size:2.5cqw;color:rgba(255,255,255,.55);letter-spacing:.04em}
+.genv-cert .c-stamp{position:absolute;right:5cqw;top:4.6cqw;transform:rotate(-12deg);border:1.5px solid rgba(255,255,255,.55);border-radius:4px;padding:.6cqw 1.6cqw;font-size:2.5cqw;letter-spacing:.18em;text-transform:uppercase;font-weight:600;color:rgba(255,255,255,.75)}
+.genv.is-open .genv-flap{transform:rotateX(180deg);z-index:1;transition:transform .45s ease,z-index 0s .22s}
+.genv.is-open .genv-seal{opacity:0;transform:scale(.6);transition:opacity .15s ease,transform .15s ease}
+.genv.is-open .genv-cert{animation:gCertOut 1s cubic-bezier(.3,.7,.25,1) .35s both}
+.genv.is-closing .genv-cert{animation:gCertIn .7s cubic-bezier(.5,0,.6,1) both}
+@keyframes gCertOut{0%{transform:translateY(0);z-index:2}50%{transform:translateY(-80%) rotate(0);z-index:2}51%{z-index:6}100%{transform:translateY(-36%) rotate(-3deg) scale(1.05);z-index:6;box-shadow:0 22px 40px rgba(30,42,74,.35)}}
+@keyframes gCertIn{0%{transform:translateY(-36%) rotate(-3deg) scale(1.05);z-index:6}45%{transform:translateY(-80%) rotate(0);z-index:6}46%{z-index:2}100%{transform:translateY(0);z-index:2}}
+.genv-hint{text-align:center;font-size:14px;color:var(--ink-soft);margin:10px 0 0;min-height:1.5em}
+.genv-hint::before{content:"✉ ";color:#C9714B}
+
+@media (max-width:980px){.gs-steps{grid-template-columns:repeat(2,1fr)}}
+@media (max-width:860px){
+  .geschenk{padding:56px 0}
+  .gs-box{padding:28px 18px;border-radius:18px}
+  .gs-top{grid-template-columns:1fr;grid-template-areas:"head" "vis" "card";gap:8px}
+  .gs-vis{margin-bottom:18px}
+  .gs-card{padding:20px 18px}
+  .gs-acts a{width:100%}
+}
+@media (max-width:560px){.gs-steps{grid-template-columns:1fr}.gbar{font-size:13.5px}}
+@media (prefers-reduced-motion:reduce){
+  .genv-btn,.genv-flap,.genv-seal,.gs-acts a{transition:none!important}
+  .genv.is-open .genv-cert,.genv.is-closing .genv-cert{animation-duration:.01ms!important;animation-delay:0s!important}
+}
+@media print{.gbar{display:none}}
 </style>
 <script defer src="https://cloud.umami.is/script.js" data-website-id="fe1a89e7-ba92-4d19-99cf-5949bb100cdd" data-domains="olhapolishchuk.de" data-do-not-track="true"></script>
 </head>
@@ -1038,6 +1137,8 @@ article.post a.inl{color:#9A6424;text-decoration:underline;text-underline-offset
 
 <div class="lhint" id="lhint" hidden><div class="wrap"><span id="lh-t"></span><a id="lh-a" href="/ru/"></a><button type="button" id="lh-x" aria-label="">&times;</button></div></div>
 <script>(function(){var H={"ru": ["Эта страница есть на русском", "Открыть", "Закрыть"], "uk": ["Ця сторінка є українською", "Відкрити", "Закрити"]},k="lang-choice",s;try{s=localStorage.getItem(k)}catch(_){}if(s)return;var L=(navigator.languages||[navigator.language||""]).map(function(x){return(x||"").slice(0,2).toLowerCase()}),l=null;for(var i=0;i<L.length;i++){if(L[i]==="de")return;if(H[L[i]]){l=L[i];break}}if(!l)return;var b=document.getElementById("lhint");document.getElementById("lh-t").textContent=H[l][0];var a=document.getElementById("lh-a");a.textContent=H[l][1]+" →";a.href="/"+l+"/";a.lang=l;var x=document.getElementById("lh-x");x.setAttribute("aria-label",H[l][2]);b.lang=l;b.hidden=false;function save(v){try{localStorage.setItem(k,v)}catch(_){}}a.addEventListener("click",function(){save(l);try{window.umami&&umami.track("lang-hint",{ziel:l})}catch(_){}});x.addEventListener("click",function(){save("de");b.hidden=true;try{window.umami&&umami.track("lang-hint",{ziel:"close"})}catch(_){}});})();</script>
+<div class="gbar" id="gbar" hidden><div class="wrap"><a href="#geschenk" data-umami-event="geschenk-banner"><span class="gb-t">🎁 Geschenkgutschein · 100 € — Website für die Freundin</span> <span class="gb-go">Mehr →</span></a><button type="button" id="gbar-x" aria-label="Schließen">&times;</button></div></div>
+<script>(function(){var b=document.getElementById("gbar");if(!b)return;if(Date.now()>=Date.parse("2027-01-07T00:00:00+01:00"))return;try{if(sessionStorage.getItem("gbar-x"))return}catch(_){}b.hidden=false;document.getElementById("gbar-x").addEventListener("click",function(){b.hidden=true;try{sessionStorage.setItem("gbar-x","1")}catch(_){}})})();</script>
 <a class="skip" href="#inhalt">Zum Inhalt springen</a>
 <header id="hdr">
   <nav class="wrap" aria-label="Navigation">
@@ -1287,6 +1388,7 @@ article.post a.inl{color:#9A6424;text-decoration:underline;text-underline-offset
       </article>
     </div>
     <div class="ws-strip" id="website-abo"><p>Lieber günstiger und selbst ausfüllen? <b>Webseite für 19 € im Monat + 79 € Einrichtung.</b> Rundum-Paket — ich mache alles; selbst — Sie füllen eine Vorlage aus.</p><a href="/website-selbst/?lang=de" data-umami-event="website-selbst-teaser">Ausprobieren →</a></div>
+    <div class="ws-strip gs-strip"><p>🎁 <b>Eine Website verschenken?</b> Gutschein für 100 € — die Freundin bekommt einen Website-Start.</p><a href="#geschenk" data-umami-event="geschenk-paket">Mehr dazu →</a></div>
     <div class="after" id="nach-dem-start">
       <div class="sec-label">Nach dem Start</div>
       <h3>Damit man Sie weiterhin findet</h3>
@@ -1300,6 +1402,67 @@ article.post a.inl{color:#9A6424;text-decoration:underline;text-underline-offset
   </div>
 </section>
 
+<section class="geschenk" id="geschenk">
+  <div class="wrap">
+  <div class="gs-box">
+    <div class="gs-top">
+      <div class="gs-head">
+        <div class="sec-label">Geschenkgutschein</div>
+        <h2 class="sec-title">Was schenkt man einer Freundin, die schon alles hat? <em>Eine Website.</em></h2>
+        <p class="gs-sub">Eine eigene Website hat sie noch nicht. Dabei arbeitet sie jeden Tag für sie: Arbeiten, Leistungen und Kontakt auf einer Seite.</p>
+      </div>
+      <div class="gs-vis">
+        <div class="genv" id="genv">
+          <button class="genv-btn" type="button" aria-expanded="false" aria-label="Umschlag öffnen — Muster-Gutschein" data-a0="Umschlag öffnen — Muster-Gutschein" data-a1="Umschlag schließen" data-umami-event="geschenk-umschlag">
+            <span class="genv-back" aria-hidden="true"></span>
+            <span class="genv-cert" lang="de"><span class="c-stamp">Muster</span><span class="c-lab">Geschenkgutschein</span><span class="c-title">Deine Website <i>wartet schon</i></span><span class="c-row"><span><span class="c-who">für<b>Elena</b></span><span class="c-who">von<b>Irina</b></span></span><span class="c-sum">100 €</span></span><span class="c-foot"><span>olhapolishchuk.de</span><span>№ WEB-26-0001-K7</span></span></span>
+            <span class="genv-front" aria-hidden="true"></span>
+            <span class="genv-flap" aria-hidden="true"></span>
+            <span class="genv-seal" aria-hidden="true"><img src="/images/logo-navy-96.webp" alt="" width="96" height="96" loading="lazy" decoding="async"></span>
+          </button>
+        </div>
+        <p class="genv-hint" id="genv-hint" aria-live="polite" data-h0="Tippen Sie auf den Umschlag" data-h1="So sieht die Karte aus — mit Nummer und Namen">Tippen Sie auf den Umschlag</p>
+      </div>
+      <div class="gs-card">
+        <div class="gs-card-h"><span>Gutschein für eine Website</span><b>100 €</b></div>
+        <p class="gs-card-t">Website-Start — sofort fertig:</p>
+        <ul class="gs-inc"><li>eine Seite nach Vorlage</li><li>6–8 Fotos ihrer Arbeiten, 3–5 Leistungen, Kontakt</li><li>Buttons für Instagram und WhatsApp</li><li>Webadresse und der erste Monat Hosting</li><li>Impressum und Datenschutz (die Angaben macht die Freundin)</li></ul>
+        <p class="gs-card-t">Danach entscheidet sie selbst:</p>
+        <ul class="gs-then"><li>Website behalten — 19 € im Monat</li><li>Rundum-Website für 450 € oder Website + Google-Profil für 550 € — die 100 € werden angerechnet</li><li>nicht gebraucht — Gutschein weitergeben oder selbst einlösen</li></ul>
+        <p class="gs-noabo">Kein Abo im Hintergrund: Nach dem ersten Monat frage ich nach, ob die Website bleiben soll.</p>
+      </div>
+    </div>
+    <h3 class="gs-how">So funktioniert’s</h3>
+    <ol class="gs-steps">
+      <li><span class="gs-n" aria-hidden="true">1</span><div><b>Schreiben Sie „GESCHENK“</b> <span>per WhatsApp oder Instagram-Direct — ich antworte und erkläre alles.</span></div></li>
+      <li><span class="gs-n" aria-hidden="true">2</span><div><b>Schicken Sie ihren Instagram</b> <span>daraus stelle ich ihre Arbeiten und ihren Stil zusammen.</span></div></li>
+      <li><span class="gs-n" aria-hidden="true">3</span><div><b>Zahlen Sie 100 €</b> <span>vorher zeige ich Ihnen eine Vorschau ihrer Website.</span></div></li>
+      <li><span class="gs-n" aria-hidden="true">4</span><div><b>Überreichen Sie das Geschenk</b> <span>in 2–3 Tagen schicke ich die Gutscheinkarte mit Nummer (Bild und PDF) und den Link zu ihrer Website. Persönlich überreichen? Ich drucke die Karte in A6.</span></div></li>
+    </ol>
+    <div class="gs-acts">
+      <a class="gs-wa" href="https://wa.me/380666578075?text=GESCHENK%20%F0%9F%8E%81%20Ich%20m%C3%B6chte%20einen%20Website-Gutschein%20verschenken." target="_blank" rel="noopener" data-umami-event="geschenk-whatsapp"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a9 9 0 0 1-13.4 7.9L3 21l1.2-4.4A9 9 0 1 1 21 12z"/><path d="M9 9.5c.3 2.2 2.3 4.2 4.5 4.5l1-1.2 2 .9c-.3 1.2-1.3 1.8-2.4 1.6A6.5 6.5 0 0 1 8.4 10c-.2-1.1.4-2.1 1.6-2.4l.9 2z"/></svg>„GESCHENK“ per WhatsApp</a>
+      <a class="gs-dm" href="https://ig.me/m/olha.polishchuk.web" target="_blank" rel="noopener" data-umami-event="geschenk-direct"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/></svg>Per Instagram-Direct</a>
+    </div>
+    <p class="gs-fine">Gültig 3 Jahre — bis 31.12.2029. Übertragbar, keine Barauszahlung. Nicht kombinierbar mit dem Empfehlungsbonus von 50 €. Kleinunternehmerin nach § 19 UStG — ohne Umsatzsteuer.</p>
+  </div>
+  </div>
+</section>
+
+<script>
+(function(){
+  var w=document.getElementById('genv'); if(!w) return;
+  var b=w.querySelector('.genv-btn'), h=document.getElementById('genv-hint'), t;
+  b.addEventListener('click',function(){
+    clearTimeout(t);
+    var open=!w.classList.contains('is-open');
+    w.classList.toggle('is-open',open); w.classList.toggle('is-closing',!open);
+    b.setAttribute('aria-expanded',open?'true':'false');
+    b.setAttribute('aria-label',open?b.dataset.a1:b.dataset.a0);
+    h.textContent=open?h.dataset.h1:h.dataset.h0;
+    if(!open) t=setTimeout(function(){w.classList.remove('is-closing')},800);
+  });
+})();
+</script>
 <section class="about" id="about">
   <div class="wrap about-grid">
     <div class="about-img">
@@ -1328,6 +1491,7 @@ article.post a.inl{color:#9A6424;text-decoration:underline;text-underline-offset
       <details class="talk"><summary><span class="tk-q">„Ich habe nichts zu zeigen“</span></summary><p class="tk-a">Es reichen Leistungen, Preise, Adresse und 6–10 Fotos Ihrer Arbeiten. Damit fangen wir an.</p></details>
       <details class="talk"><summary><span class="tk-q">„Das ist zu teuer“</span></summary><p class="tk-a">Webseite mit Google-Profil kostet einmalig 550 €, ohne monatliche Baukasten-Gebühr. Rechnen Sie nach, wie viele Stunden im Monat Sie mit Terminanfragen und Preisfragen im Chat verbringen — das übernimmt die Webseite.</p></details>
       <details class="talk"><summary><span class="tk-q">„Ist ein Impressum wirklich Pflicht?“</span></summary><p class="tk-a">Ja, in Deutschland ist das für jede geschäftliche Webseite Pflicht, auch für eine kleine. Ich erkläre kurz, was hineingehört, und erstelle Impressum und Datenschutzerklärung mit einem bewährten Generator für Ihre Situation, auch als Kleinunternehmer. Eine Rechtsberatung gebe ich nicht.</p></details>
+      <details class="talk"><summary><span class="tk-q">Kann man eine Website verschenken?</span></summary><p class="tk-a">Ja. Der Gutschein für 100 € ist ein Website-Start für die Freundin: eine Seite mit ihren Arbeiten, Leistungen und Kontakt, der erste Monat Hosting ist inklusive. Gültig 3 Jahre, übertragbar. <a class="inl" href="#geschenk">Mehr dazu →</a></p></details>
       <details class="talk"><summary><span class="tk-q">Ist die Demo wirklich kostenlos?</span></summary><p class="tk-a">Ja. Ich baue die Demo in 2–3 Werktagen. Gefällt sie Ihnen nicht, lösche ich sie — Sie schulden mir nichts. Sie zahlen nur die Webseite, die Sie bestellt haben, per Rechnung nach Fertigstellung.</p></details>
       <details class="talk"><summary><span class="tk-q">Was brauchen Sie für die Demo?</span></summary><p class="tk-a">Den Link zu Ihrem Instagram und Ihre Stadt. Fotos und Leistungen nehme ich von dort, den Rest frage ich nach.</p></details>
       <details class="talk"><summary><span class="tk-q">Was kostet eine Webseite?</span></summary><p class="tk-a">Eine Webseite auf Deutsch kostet 450 €, zusammen mit dem Google-Profil 550 €. Dauer: 1–2 Wochen nach Ihren Unterlagen. Hosting kostenlos, Sie zahlen nur Ihre Domain.</p></details>

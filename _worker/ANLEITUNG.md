@@ -62,6 +62,11 @@ git push
 | `video-play` | запуск ролика в блоке «Опыт» (только RU/UK) |
 | `instagram-portfolio` | «Смотреть все работы в Instagram» |
 | `lang-hint` (+ `ziel`: ru/uk/close) | плашка языка на DE-странице |
+| `geschenk-banner` | 17.12: сезонная плашка сертификата над шапкой (до 06.01.2027) |
+| `geschenk-paket` | строка «Подарить сайт — сертификат 100 €» в блоке «Пакеты» |
+| `geschenk-umschlag` | нажатие на конверт в блоке #geschenk |
+| `geschenk-whatsapp` / `geschenk-direct` | кнопки «Написать „ПОДАРОК“» в WhatsApp / Instagram Direct |
+| `geschenk-cta` | «Оплатить сертификат · 100 €» (появится, когда в `GIFT_LINK` будет ссылка Stripe) |
 
 
 ## Обновление Worker 17.12.2026 — форма «Бесплатное демо»

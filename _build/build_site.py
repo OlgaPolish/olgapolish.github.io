@@ -38,6 +38,9 @@ PK_START_VERGEBEN = {"a": 0, "b": 0, "c": 0}   # 09.12.2026: стартовые 
 # Website-Abo: сколько студий уже оплатили по цене основательницы (из WS_PLAETZE). 0 → полоска скрыта.
 WS_VERGEBEN = 0
 UMAMI_SRC = "https://cloud.umami.is/script.js"
+# Подарочный сертификат 100 € (_build/geschenk.py). GIFT_LINK — Stripe Payment Link «Geschenkgutschein Website».
+# Пусто → кнопки «ПОДАРОК» в WhatsApp и Direct; ссылка есть → сверху появляется «Оплатить сертификат · 100 €».
+GIFT_LINK = ""
 UMAMI_ID = "fe1a89e7-ba92-4d19-99cf-5949bb100cdd"
 
 
@@ -1029,6 +1032,7 @@ for _l, _d in EXTRA.items():
 
 # ---- Редизайн 17.12.2026: новые тексты главной (redesign.py) поверх старых ----
 import redesign as RDM  # noqa: E402
+import geschenk as GS  # noqa: E402
 for _l in ("de", "uk", "ru"):
     _r = RDM.RD[_l]
     T[_l]["faq"] = RDM.resolve_faq(_l, T[_l]["faq"])
@@ -1037,6 +1041,7 @@ for _l in ("de", "uk", "ru"):
         T[_l][_k] = _r[_k]
     T[_l]["quiz"] = None   # мини-тест убран с главной (один главный шаг — демо)
     T[_l]["faq"] = RDM.talk_list(_l, T[_l]["faq"])   # «Мастера часто говорят» (17.12)
+    T[_l]["faq"].insert(len(RDM.TALK[_l]["items"]), GS.faq_item(_l))   # «Можно ли подарить сайт?» (17.12)
     T[_l]["fq_label"], T[_l]["fq_title"] = RDM.TALK[_l]["label"], RDM.TALK[_l]["title"]
 
 PZ_SLUG = "checklist-google-maps.html"
@@ -1532,11 +1537,12 @@ def render(lang):
     w('<link rel="alternate" hreflang="x-default" href="%s">\n' % SITE)
     w(jsonld(lang, t))
     w('<link rel="preload" href="/fonts/dm-serif-display-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>\n')
-    w('<style>\n/* Schriften lokal gehostet (keine Verbindung zu Google Fonts) */\n' + FONTS + CSS + PZ_CSS + RDM.CSS + RDM.TALK_CSS + '</style>\n' + analytics_html() + '</head>\n<body>\n\n')
+    w('<style>\n/* Schriften lokal gehostet (keine Verbindung zu Google Fonts) */\n' + FONTS + CSS + PZ_CSS + RDM.CSS + RDM.TALK_CSS + GS.CSS + '</style>\n' + analytics_html() + '</head>\n<body>\n\n')
 
     # header (+ плашка языка на DE-странице для браузеров ru/uk)
     if lang == "de":
         w(RDM.lang_hint_html())
+    w(GS.bar_html(lang))   # сезонная плашка сертификата (до 06.01.2027)
     w(header_html(lang))
 
     w('<main id="inhalt" tabindex="-1">\n\n')
@@ -1631,7 +1637,9 @@ try{window.umami&&umami.track("quiz-"+o.dataset.n)}catch(_){}}))}}</script>\n\n'
 
     # Как работаем (3 шага) → Пакеты (3 карточки + «Сайт сама» + «После запуска»)
     w(RDM.steps_html(lang))
-    w(RDM.packages_html(lang, WS_URL))
+    w(RDM.packages_html(lang, WS_URL).replace('    <div class="after"', GS.strip_html(lang) + '    <div class="after"', 1))
+    # Подарочный сертификат (17.12.2026)
+    w(GS.section_html(lang, WA_NUM, ICON["wa"], GIFT_LINK))
 
     # about
     w('<section class="about" id="about">\n  <div class="wrap about-grid">\n    <div class="about-img">\n')
