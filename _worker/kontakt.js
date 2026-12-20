@@ -14,6 +14,8 @@
  *
  * 17.12.2026: + заявка «Бесплатное демо» (поле kind = "demo"): Instagram*, город*, контакт* (WhatsApp или e-mail), имя (необяз.).
  * Если контакт — e-mail, «Ответить» в Gmail идёт на него; если телефон — в письме ссылка wa.me.
+ *
+ * 20.12.2026: + поле stil (галерея примеров, кнопка «хочу такой»): slug демо (midna, lila, …) или «eigene».
  */
 
 const ALLOWED_ORIGINS = [
@@ -148,6 +150,7 @@ async function demoAnfrage(data, env, origin) {
   const lang = LANG_LABEL[data.lang] || "DE";
   const page = clean(data.page, 200);
   const termin = parseTermin(data.termin);
+  const stil = /^[a-z-]{2,20}$/.test(String(data.stil || "")) ? String(data.stil) : "";
   const isMail = EMAIL_RE.test(contact);
   const isPhone = !isMail && PHONE_RE.test(contact);
   if (!insta || !city || !(isMail || isPhone)) return json({ ok: false, error: "invalid" }, 422, origin);
@@ -158,6 +161,7 @@ async function demoAnfrage(data, env, origin) {
     `KOSTENLOSE DEMO – neue Anfrage über olhapolishchuk.de (${lang})\n\n` +
     (termin ? `WUNSCHTERMIN: ${termin}\n(noch nicht bestätigt)\n\n` : "") +
     `Instagram: ${insta}\nStadt:     ${city}\nKontakt:   ${contact}${wa ? "  →  " + wa : ""}\nName:      ${name || "—"}\n\n` +
+    (stil ? `GEWÄHLTER STIL: ${stil === "eigene" ? "eigenes Design (Karte «Ihr Studio»)" : stil + "  →  https://olhapolishchuk.de/demo/" + stil + "/"}\n\n` : "") +
     `Seite: ${page || "/"}\nZeit:  ${when}\n\n` +
     (isMail ? `Antworten: einfach auf diese E-Mail antworten (geht direkt an ${contact}).`
             : `Antworten: per WhatsApp (Link oben). Demo versprochen in 2–3 Werktagen.`);
@@ -169,7 +173,7 @@ async function demoAnfrage(data, env, origin) {
       sender: { email: env.FROM_EMAIL, name: "Website olhapolishchuk.de" },
       to: [{ email: env.TO_EMAIL, name: "Olha Polishchuk" }],
       ...(isMail ? { replyTo: { email: contact, name: name || insta } } : {}),
-      subject: `[Website] Demo: ${insta} · ${city} (${lang})`,
+      subject: `[Website] Demo: ${insta} · ${city}${stil ? " · Stil: " + stil : ""} (${lang})`,
       textContent: text,
       tags: ["website-demo"],
     }),

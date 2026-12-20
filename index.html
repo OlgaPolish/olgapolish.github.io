@@ -215,6 +215,14 @@
     },
     {
      "@type": "Question",
+     "name": "„Die KI baut mir eine Webseite in 5 Minuten! Wozu brauche ich Sie?“",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Gel-Lack kann man auch kaufen und sich die Nägel zu Hause machen 😉 KI ist mein Werkzeug, wie der Pinsel für eine Künstlerin. Entscheidend ist, wessen Hände ihn führen."
+     }
+    },
+    {
+     "@type": "Question",
      "name": "„Ist ein Impressum wirklich Pflicht?“",
      "acceptedAnswer": {
       "@type": "Answer",
@@ -1130,6 +1138,51 @@ article.post a.inl{color:#9A6424;text-decoration:underline;text-underline-offset
   .genv.is-open .genv-cert,.genv.is-closing .genv-cert{animation-duration:.01ms!important;animation-delay:0s!important}
 }
 @media print{.gbar{display:none}}
+
+/* ГАЛЕРЕЯ ПРИМЕРОВ (20.12.2026): фильтр, чипы, «хочу такой», последний слайд, «до → после» */
+.g-filter{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 18px}
+.g-filter button{border:1.5px solid var(--line);background:#fff;color:var(--ink);border-radius:999px;padding:8px 15px;min-height:40px;font:inherit;font-size:13.5px;font-weight:500;cursor:pointer;transition:all .2s;white-space:nowrap}
+.g-filter button:hover{border-color:var(--ink)}
+.g-filter button[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:#fff}
+@media(max-width:700px){.g-filter{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin-right:-20px;padding-right:20px}.g-filter::-webkit-scrollbar{display:none}}
+.demo-slide[hidden]{display:none!important}
+.demo-count i{font-style:normal}
+.dev-wrap{position:relative}
+.dev-chip{position:absolute;top:16px;right:44px;z-index:2;background:rgba(255,255,255,.95);color:var(--ink);font-size:12.5px;font-weight:600;padding:7px 13px;border-radius:999px;box-shadow:0 6px 18px rgba(30,42,74,.2);transition:all .2s}
+.dev-chip:hover{background:var(--ink);color:#fff}
+.demo-slide h3{font-family:'DM Serif Display',serif;font-weight:400;font-size:1.7rem;line-height:1.15;margin-bottom:12px}
+.demo-slide h3 a{border:0}
+.g-chips{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 12px}
+.g-chips span{font-size:12px;font-weight:600;padding:5px 11px;border-radius:999px;background:var(--amber-pale);color:#7A4C17;line-height:1.3}
+.g-chips span:first-child{background:var(--ink);color:#fff}
+.g-who{font-size:14.5px;color:var(--ink-soft);line-height:1.6;margin:0 0 18px}
+.g-acts{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.g-wa{display:inline-flex;align-items:center;min-height:48px;padding:12px 20px;border-radius:var(--r);background:#25D366;color:#fff;font-weight:700;font-size:15px;transition:filter .2s}
+.g-wa:hover{filter:brightness(1.06)}
+.dev-empty .dev-scr{position:relative;background:#FBF6EF}
+.dev-empty .dev-lap .dev-scr{aspect-ratio:16/10}
+.g-frame{position:absolute;inset:8px;display:flex;align-items:center;justify-content:center;text-align:center;border:2px dashed rgba(212,139,58,.75);border-radius:4px;color:#9A6424;font-family:'DM Serif Display',serif;font-size:clamp(15px,2vw,22px);line-height:1.2;padding:8px}
+.dev-lap .g-frame{padding-right:26%}
+.dev-ph .g-frame{inset:5px;font-size:9px;border-radius:9px;border-width:1.5px}
+.g-own{background:linear-gradient(150deg,#fff,var(--amber-pale))}
+.g-note{font-size:12.5px;color:var(--ink-soft);margin-top:14px;text-align:center}
+.dev.hold .dev-scr img{animation-play-state:paused!important}
+@media(prefers-reduced-motion:no-preference){.dev.run .dev-scr img{animation-duration:14s}.dev.run .dev-ph .dev-scr img{animation-duration:14s;animation-delay:1s}}
+@media(max-width:600px){.g-will{width:100%;justify-content:center;font-size:14.5px;padding:12px 16px}.g-acts .g-wa{width:100%;justify-content:center}}
+@media(max-width:900px){.demo-slide h3{font-size:1.45rem}.dev-chip{top:12px;right:38px;font-size:12px;padding:6px 11px}.g-who{margin-bottom:14px}}
+.form-stil a{color:#fff;text-decoration:underline;text-underline-offset:3px}
+/* «до → после»: Instagram → сайт */
+.iba-wrap{margin:56px auto 0;text-align:center}
+.iba-cap{font-family:'DM Serif Display',serif;font-size:1.5rem;line-height:1.25;margin:0 auto 20px;max-width:28ch}
+.iba{position:relative;width:min(300px,78vw);margin:0 auto;aspect-ratio:600/1171;border-radius:30px;overflow:hidden;border:7px solid #111522;box-shadow:0 22px 50px rgba(30,42,74,.25);background:#fff;touch-action:pan-y}
+.iba img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 0}
+.iba-b{position:absolute;inset:0;clip-path:inset(0 calc(100% - var(--p)) 0 0)}
+.iba-l{position:absolute;top:12px;left:10px;z-index:2;background:rgba(17,21,34,.78);color:#fff;font-size:11px;font-weight:600;padding:4px 9px;border-radius:999px}
+.iba-l.r{left:auto;right:10px;background:var(--amber)}
+.iba input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:ew-resize;z-index:3}
+.iba-knob{position:absolute;top:0;bottom:0;left:var(--p);width:3px;margin-left:-1.5px;background:#fff;box-shadow:0 0 8px rgba(0,0,0,.35);pointer-events:none;z-index:2}
+.iba-knob::after{content:"\2194";position:absolute;top:50%;left:50%;translate:-50% -50%;width:40px;height:40px;border-radius:50%;background:#fff;color:var(--ink);font-size:18px;display:flex;align-items:center;justify-content:center;box-shadow:0 4px 14px rgba(0,0,0,.3)}
+.iba-who{font-size:12.5px;color:var(--ink-soft);margin-top:14px}
 </style>
 <script defer src="https://cloud.umami.is/script.js" data-website-id="fe1a89e7-ba92-4d19-99cf-5949bb100cdd" data-domains="olhapolishchuk.de" data-do-not-track="true"></script>
 </head>
@@ -1215,6 +1268,120 @@ article.post a.inl{color:#9A6424;text-decoration:underline;text-underline-offset
   </div>
 </div>
 
+<section class="beispiele" id="beispiele">
+  <div class="wrap">
+    <div class="sec-label">Beispiele</div>
+    <div class="demo-car car-first" data-of="von" role="region" aria-roledescription="carousel" aria-label="So kann Ihre Webseite aussehen">
+    <div class="demo-head"><div><h2 class="sec-title">So kann Ihre Webseite aussehen</h2><p>Beispiel-Webseiten für Studios, damit Sie Stil und Aufbau sehen. Ihre Demo baue ich mit Ihren Fotos. Zum Blättern wischen oder die Pfeile nutzen.</p></div><div class="demo-nav"><button type="button" class="demo-btn" data-dir="-1" aria-label="Vorheriges Beispiel" disabled>&#8592;</button><span class="demo-count" aria-live="polite"><b>1</b> / <i>8</i></span><button type="button" class="demo-btn" data-dir="1" aria-label="Nächstes Beispiel" data-umami-event="demo-karussell">&#8594;</button></div></div>
+    <div class="g-filter" role="group" aria-label="Nach Bereich filtern"><button type="button" data-nische="all" aria-pressed="true" data-umami-event="demo-filter" data-umami-event-nische="all">Alle</button><button type="button" data-nische="naegel" aria-pressed="false" data-umami-event="demo-filter" data-umami-event-nische="naegel">Nägel</button><button type="button" data-nische="haare" aria-pressed="false" data-umami-event="demo-filter" data-umami-event-nische="haare">Haare</button><button type="button" data-nische="wimpern" aria-pressed="false" data-umami-event="demo-filter" data-umami-event-nische="wimpern">Wimpern &amp; Brauen</button><button type="button" data-nische="multi" aria-pressed="false" data-umami-event="demo-filter" data-umami-event-nische="multi">Studio mit vielen Leistungen</button></div>
+    <div class="car-view">
+    <div class="demo-track" tabindex="0">
+      <div class="case has-img demo-slide" data-nische="naegel" role="group" aria-roledescription="slide" aria-label="1 von 8">
+        <div class="dev-wrap">
+          <a class="case-img dev" href="/demo/midna/" target="_blank" rel="noopener" data-umami-event="demo-open" data-umami-event-stil="midna"><span class="dev-lap"><span class="dev-scr"><img src="/images/shots/midna-d.webp" width="640" height="2000" alt="Startseite der Konzept-Webseite Midna Nails — Beispiel-Webseite für ein Nagelstudio mit Kursen" loading="lazy" decoding="async"></span></span><span class="dev-base"></span><span class="dev-ph"><span class="dev-scr"><img src="/images/shots/midna-m.webp" width="200" height="2666" alt="" loading="lazy" decoding="async"></span></span></a>
+          <a class="dev-chip" href="/demo/midna/" target="_blank" rel="noopener" data-umami-event="demo-open" data-umami-event-stil="midna">Live-Webseite öffnen ↗</a>
+        </div>
+        <div>
+          <h3><a href="/demo/midna/" target="_blank" rel="noopener" data-umami-event="demo-open" data-umami-event-stil="midna">Midna Nails</a></h3>
+          <div class="g-chips"><span>Nägel</span><span>DE/UA</span><span>Maniküre-Kurse</span></div>
+          <p class="g-who">Für ein Studio, das auch ausbildet: Preise in zwei Stufen, Kursprogramm.</p>
+          <a class="btn-demo g-will" href="#contact" data-stil-pick="midna" data-stil-name="Midna Nails" data-umami-event="demo-will" data-umami-event-stil="midna">So eine – mit meinen Fotos →</a>
+        </div>
+      </div>
+      <div class="case has-img demo-slide" data-nische="haare" role="group" aria-roledescription="slide" aria-label="2 von 8">
+        <div class="dev-wrap">
+          <a class="case-img dev" href="/demo/lila/" target="_blank" rel="noopener" data-umami-event="demo-open" data-umami-event-stil="lila"><span class="dev-lap"><span class="dev-scr"><img src="/images/shots/lila-d.webp" width="640" height="2000" alt="Startseite der Konzept-Webseite Studio Lila — Beispiel-Webseite für eine Friseurin" loading="lazy" decoding="async"></span></span><span class="dev-base"></span><span class="dev-ph"><span class="dev-scr"><img src="/images/shots/lila-m.webp" width="200" height="2666" alt="" loading="lazy" decoding="async"></span></span></a>
+          <a class="dev-chip" href="/demo/lila/" target="_blank" rel="noopener" data-umami-event="demo-open" data-umami-event-stil="lila">Live-Webseite öffnen ↗</a>
+        </div>
+        <div>
+          <h3><a href="/demo/lila/" target="_blank" rel="noopener" data-umami-event="demo-open" data-umami-event-stil="lila">Studio Lila</a></h3>
+          <div class="g-chips"><span>Haare</span><span>DE/UA/RU</span><span>Vorher/Nachher</span></div>
+          <p class="g-who">Für Friseurinnen: Preise nach Haarlänge, Vorher/Nachher-Galerie, Termin per WhatsApp.</p>
+          <a class="btn-demo g-will" href="#contact" data-stil-pick="lila" data-stil-name="Studio Lila" data-umami-event="demo-will" data-umami-event-stil="lila">So eine – mit meinen Fotos →</a>
+        </div>
+      </div>
+      <div class="case has-img demo-slide" data-nische="naegel" role="group" aria-roledescription="slide" aria-label="3 von 8">
+        <div class="dev-wrap">
+          <a class="case-img dev" href="/demo/salbei/" target="_blank" rel="noopener" data-umami-event="demo-open" data-umami-event-stil="salbei"><span class="dev-lap"><span class="dev-scr"><img src="/images/shots/salbei-d.webp" width="640" height="2000" alt="Startseite der Konzept-Webseite SALBEI Studio &amp; Coworking — Beispiel-Webseite für ein Nagelstudio mit Arbeitsplatz-Vermietung" loading="lazy" decoding="async"></span></span><span class="dev-base"></span><span class="dev-ph"><span class="dev-scr"><img src="/images/shots/salbei-m.webp" width="200" height="2666" alt="" loading="lazy" decoding="async"></span></span></a>
+          <a class="dev-chip" href="/demo/salbei/" target="_blank" rel="noopener" data-umami-event="demo-open" data-umami-event-stil="salbei">Live-Webseite öffnen ↗</a>
+        </div>
+        <div>
+          <h3><a href="/demo/salbei/" target="_blank" rel="noopener" data-umami-event="demo-open" data-umami-event-stil="salbei">SALBEI</a></h3>
+          <div class="g-chips"><span>Nägel</span><span>DE/UA</span><span>Platzmiete</span></div>
+          <p class="g-who">Für Studios, die Arbeitsplätze vermieten: Kundinnen buchen, Meisterinnen mieten.</p>
+          <a class="btn-demo g-will" href="#contact" data-stil-pick="salbei" data-stil-name="SALBEI" data-umami-event="demo-will" data-umami-event-stil="salbei">So eine – mit meinen Fotos →</a>
+        </div>
+      </div>
+      <div class="case has-img demo-slide" data-nische="naegel wimpern multi" role="group" aria-roledescription="slide" aria-label="4 von 8">
+        <div class="dev-wrap">
+          <a class="case-img dev" href="/demo/elle/" target="_blank" rel="noopener" data-umami-event="demo-open" data-umami-event-stil="elle"><span class="dev-lap"><span class="dev-scr"><img src="/images/shots/elle-d.webp" width="640" height="2000" alt="Startseite der Portfolio-Webseite Elle&#x27;s Beauty Studio — Beispiel-Webseite für ein Beauty-Studio in Düsseldorf" loading="lazy" decoding="async"></span></span><span class="dev-base"></span><span class="dev-ph"><span class="dev-scr"><img src="/images/shots/elle-m.webp" width="200" height="2666" alt="" loading="lazy" decoding="async"></span></span></a>
+          <a class="dev-chip" href="/demo/elle/" target="_blank" rel="noopener" data-umami-event="demo-open" data-umami-event-stil="elle">Live-Webseite öffnen ↗</a>
+        </div>
+        <div>
+          <h3><a href="/demo/elle/" target="_blank" rel="noopener" data-umami-event="demo-open" data-umami-event-stil="elle">Elle&#x27;s Beauty Studio</a></h3>
+          <div class="g-chips"><span>Mehrere Leistungen</span><span>DE/RU</span><span>Preise nach Stylistin</span></div>
+          <p class="g-who">Für ein Premium-Studio: Preisliste nach Stylistinnen, Absageregeln gut sichtbar.</p>
+          <a class="btn-demo g-will" href="#contact" data-stil-pick="elle" data-stil-name="Elle&#x27;s Beauty Studio" data-umami-event="demo-will" data-umami-event-stil="elle">So eine – mit meinen Fotos →</a>
+        </div>
+      </div>
+      <div class="case has-img demo-slide" data-nische="naegel wimpern" role="group" aria-roledescription="slide" aria-label="5 von 8">
+        <div class="dev-wrap">
+          <a class="case-img dev" href="/demo/rose/" target="_blank" rel="noopener" data-umami-event="demo-open" data-umami-event-stil="rose"><span class="dev-lap"><span class="dev-scr"><img src="/images/shots/rose-d.webp" width="640" height="2000" alt="Startseite der Konzept-Webseite ROSÉ beauty space — Beispiel-Webseite für ein Beauty-Studio in Düsseldorf" loading="lazy" decoding="async"></span></span><span class="dev-base"></span><span class="dev-ph"><span class="dev-scr"><img src="/images/shots/rose-m.webp" width="200" height="2666" alt="" loading="lazy" decoding="async"></span></span></a>
+          <a class="dev-chip" href="/demo/rose/" target="_blank" rel="noopener" data-umami-event="demo-open" data-umami-event-stil="rose">Live-Webseite öffnen ↗</a>
+        </div>
+        <div>
+          <h3><a href="/demo/rose/" target="_blank" rel="noopener" data-umami-event="demo-open" data-umami-event-stil="rose">ROSÉ beauty space</a></h3>
+          <div class="g-chips"><span>Nägel, Wimpern, Brauen</span><span>DE/RU</span><span>Rosenblätter-Animation</span></div>
+          <p class="g-who">Für einen zarten, eleganten Auftritt: Leistungen als Kacheln, ausführliche Preisliste.</p>
+          <a class="btn-demo g-will" href="#contact" data-stil-pick="rose" data-stil-name="ROSÉ beauty space" data-umami-event="demo-will" data-umami-event-stil="rose">So eine – mit meinen Fotos →</a>
+        </div>
+      </div>
+      <div class="case has-img demo-slide" data-nische="multi naegel wimpern" role="group" aria-roledescription="slide" aria-label="6 von 8">
+        <div class="dev-wrap">
+          <a class="case-img dev" href="/demo/makova/" target="_blank" rel="noopener" data-umami-event="demo-open" data-umami-event-stil="makova"><span class="dev-lap"><span class="dev-scr"><img src="/images/shots/makova-d.webp" width="640" height="2000" alt="Startseite der Konzept-Webseite MAKOVA Art &amp; Beauty Studio — Beispiel-Webseite für ein Beauty-Studio" loading="lazy" decoding="async"></span></span><span class="dev-base"></span><span class="dev-ph"><span class="dev-scr"><img src="/images/shots/makova-m.webp" width="200" height="2666" alt="" loading="lazy" decoding="async"></span></span></a>
+          <a class="dev-chip" href="/demo/makova/" target="_blank" rel="noopener" data-umami-event="demo-open" data-umami-event-stil="makova">Live-Webseite öffnen ↗</a>
+        </div>
+        <div>
+          <h3><a href="/demo/makova/" target="_blank" rel="noopener" data-umami-event="demo-open" data-umami-event-stil="makova">MAKOVA</a></h3>
+          <div class="g-chips"><span>Viele Leistungen</span><span>DE/UA</span><span>Eigenes Farbkonzept</span></div>
+          <p class="g-who">Für ein Studio mit allem an einem Ort: Nägel, Massage, Brauen, Make-up, Workshops.</p>
+          <a class="btn-demo g-will" href="#contact" data-stil-pick="makova" data-stil-name="MAKOVA" data-umami-event="demo-will" data-umami-event-stil="makova">So eine – mit meinen Fotos →</a>
+        </div>
+      </div>
+      <div class="case has-img demo-slide" data-nische="naegel" role="group" aria-roledescription="slide" aria-label="7 von 8">
+        <div class="dev-wrap">
+          <a class="case-img dev" href="/demo/feinschliff/" target="_blank" rel="noopener" data-umami-event="demo-open" data-umami-event-stil="feinschliff"><span class="dev-lap"><span class="dev-scr"><img src="/images/shots/feinschliff-d.webp" width="640" height="2000" alt="Startseite der Demo-Webseite Feinschliff — Beispiel-Webseite für ein Nagelstudio" loading="lazy" decoding="async"></span></span><span class="dev-base"></span><span class="dev-ph"><span class="dev-scr"><img src="/images/shots/feinschliff-m.webp" width="200" height="2666" alt="" loading="lazy" decoding="async"></span></span></a>
+          <a class="dev-chip" href="/demo/feinschliff/" target="_blank" rel="noopener" data-umami-event="demo-open" data-umami-event-stil="feinschliff">Live-Webseite öffnen ↗</a>
+        </div>
+        <div>
+          <h3><a href="/demo/feinschliff/" target="_blank" rel="noopener" data-umami-event="demo-open" data-umami-event-stil="feinschliff">Feinschliff</a></h3>
+          <div class="g-chips"><span>Nägel</span><span>DE</span><span>Schlicht und schnell</span></div>
+          <p class="g-who">Für Meisterinnen, die eine klare Webseite brauchen: Leistungen, Preise, Öffnungszeiten, Termin.</p>
+          <a class="btn-demo g-will" href="#contact" data-stil-pick="feinschliff" data-stil-name="Feinschliff" data-umami-event="demo-will" data-umami-event-stil="feinschliff">So eine – mit meinen Fotos →</a>
+        </div>
+      </div>
+      <div class="case has-img demo-slide g-own" data-nische="all" role="group" aria-roledescription="slide" aria-label="8 von 8">
+        <div class="dev-wrap"><div class="case-img dev dev-empty" aria-hidden="true"><span class="dev-lap"><span class="dev-scr"><span class="g-frame">Ihr Studio · Ihre Fotos</span></span></span><span class="dev-base"></span><span class="dev-ph"><span class="dev-scr"><span class="g-frame">Ihr Studio · Ihre Fotos</span></span></span></div></div>
+        <div>
+          <h3>Hier könnte Ihr Studio stehen</h3>
+          <p class="g-who">Kostenloses Demo in 2–3 Tagen – mit Fotos aus Ihrem Instagram. Gefällt es Ihnen, bleibt es. Wenn nicht, schulden Sie nichts.</p>
+          <div class="g-acts"><a class="btn-demo g-will" href="#contact" data-stil-pick="eigene" data-stil-name="Eigenes Design" data-umami-event="demo-will" data-umami-event-stil="eigene">Demo anfragen →</a><a class="g-wa" href="https://wa.me/380666578075?text=Hallo%20Olha%21%20Ich%20m%C3%B6chte%20ein%20kostenloses%20Webseiten-Demo.%20Mein%20Instagram%3A%20" target="_blank" rel="noopener" data-umami-event="demo-whatsapp" data-umami-event-wo="galerie">Per WhatsApp schreiben</a></div>
+        </div>
+      </div>
+    </div>
+    <button type="button" class="car-side car-prev" data-dir="-1" tabindex="-1" aria-hidden="true" hidden>&#8592;</button><button type="button" class="car-side car-next" data-dir="1" tabindex="-1" aria-hidden="true" data-umami-event="demo-karussell" title="Weiter blättern">&#8594;</button>
+    </div>
+    <div class="demo-dots" aria-hidden="true"></div>
+    </div>
+    <p class="g-note">Fotos, Bewertungen und Angaben in den Beispielen sind nur Muster. Ihr Demo baue ich aus Ihren Fotos.</p>
+    <div class="iba-wrap">
+      <p class="iba-cap">Sie schicken den Link zu Ihrem Instagram – ich mache daraus eine Webseite.</p>
+      <div class="iba" style="--p:50%"><img class="iba-a" src="/images/insta/jana-nachher.webp" width="600" height="1171" alt="" loading="lazy" decoding="async"><div class="iba-b"><img src="/images/insta/jana-vorher.webp" width="600" height="1171" alt="" loading="lazy" decoding="async"></div><span class="iba-l">Instagram</span><span class="iba-l r">Webseite</span><input type="range" min="0" max="100" value="50" aria-label="Instagram und Webseite vergleichen"><div class="iba-knob" aria-hidden="true"></div></div>
+      <p class="iba-who">Echtes Beispiel: JANA NAILS &amp; Beauty, Düsseldorf-Benrath</p>
+    </div>
+  </div>
+</section>
+
 <section class="erfahrung" id="erfahrung">
   <div class="wrap">
     <div class="sec-label">Erfahrung</div>
@@ -1248,77 +1415,6 @@ article.post a.inl{color:#9A6424;text-decoration:underline;text-underline-offset
       </article>
     </div>
     <div class="sk-under"><span>Bewertungen meiner Kundinnen — in meinem <a href="https://share.google/Fj5iyprSwlv8rUxlQ" target="_blank" rel="noopener" data-umami-event="erfahrung-google-profil">Google-Profil ↗</a></span><span>Namen und Links zu Projekten schicke ich auf Anfrage — mit Zustimmung der Kunden.</span></div>
-  </div>
-</section>
-
-<section class="beispiele" id="beispiele">
-  <div class="wrap">
-    <div class="sec-label">Beispiele</div>
-    <div class="demo-car car-first" role="region" aria-roledescription="carousel" aria-label="So kann Ihre Webseite aussehen">
-    <div class="demo-head"><div><h2 class="sec-title">So kann Ihre Webseite aussehen</h2><p>Beispiel-Webseiten für Studios, damit Sie Stil und Aufbau sehen. Ihre Demo baue ich mit Ihren Fotos. Zum Blättern wischen oder die Pfeile nutzen.</p></div><div class="demo-nav"><button type="button" class="demo-btn" data-dir="-1" aria-label="Vorheriges Beispiel" disabled>&#8592;</button><span class="demo-count" aria-live="polite"><b>1</b> / 7</span><button type="button" class="demo-btn" data-dir="1" aria-label="Nächstes Beispiel" data-umami-event="demo-karussell">&#8594;</button></div></div>
-    <div class="car-view">
-    <div class="demo-track" tabindex="0">
-      <div class="case has-img demo-slide" role="group" aria-roledescription="slide" aria-label="1 von 7">
-        <a class="case-img dev" href="/demo/midna/" target="_blank" rel="noopener"><span class="dev-lap"><span class="dev-scr"><img src="/images/shots/midna-d.webp" width="640" height="2000" alt="Startseite der Konzept-Webseite Midna Nails — Beispiel-Webseite für ein Nagelstudio mit Kursen" loading="lazy" decoding="async"></span></span><span class="dev-base"></span><span class="dev-ph"><span class="dev-scr"><img src="/images/shots/midna-m.webp" width="200" height="2666" alt="" loading="lazy" decoding="async"></span></span></a>
-        <div>
-        <div class="case-tag">Konzept · Beispiel-Webseite</div>
-        <h3><a href="/demo/midna/" target="_blank" rel="noopener">Midna Nails — Konzept-Webseite für ein Nagelstudio mit Kursen</a></h3>
-        <p>Kupfer und Creme, im Header bewegt der Wind die Haare. Preise in zwei Stufen, Arbeiten, Studio, Team, Maniküre-Kurse mit Programm und häufige Fragen — auf Deutsch und Ukrainisch. Fotos, Zahlen und Angaben dienen nur als Beispiel.</p>
-        </div>
-      </div>
-      <div class="case has-img demo-slide" role="group" aria-roledescription="slide" aria-label="2 von 7">
-        <a class="case-img dev" href="/demo/lila/" target="_blank" rel="noopener"><span class="dev-lap"><span class="dev-scr"><img src="/images/shots/lila-d.webp" width="640" height="2000" alt="Startseite der Konzept-Webseite Studio Lila — Beispiel-Webseite für eine Friseurin" loading="lazy" decoding="async"></span></span><span class="dev-base"></span><span class="dev-ph"><span class="dev-scr"><img src="/images/shots/lila-m.webp" width="200" height="2666" alt="" loading="lazy" decoding="async"></span></span></a>
-        <div>
-        <div class="case-tag">Konzept · Beispiel-Webseite</div>
-        <h3><a href="/demo/lila/" target="_blank" rel="noopener">Studio Lila — Konzept-Webseite für eine Friseurin</a></h3>
-        <p>Preise nach Haarlänge, Vorher/Nachher-Galerie, Termin per WhatsApp. Hell, mit Cormorant und handschriftlicher Allura, Akzent in Weinrot — auf Deutsch, Ukrainisch und Russisch. Fotos, Bewertungen und Angaben dienen nur als Beispiel.</p>
-        </div>
-      </div>
-      <div class="case has-img demo-slide" role="group" aria-roledescription="slide" aria-label="3 von 7">
-        <a class="case-img dev" href="/demo/salbei/" target="_blank" rel="noopener"><span class="dev-lap"><span class="dev-scr"><img src="/images/shots/salbei-d.webp" width="640" height="2000" alt="Startseite der Konzept-Webseite SALBEI Studio &amp; Coworking — Beispiel-Webseite für ein Nagelstudio mit Arbeitsplatz-Vermietung" loading="lazy" decoding="async"></span></span><span class="dev-base"></span><span class="dev-ph"><span class="dev-scr"><img src="/images/shots/salbei-m.webp" width="200" height="2666" alt="" loading="lazy" decoding="async"></span></span></a>
-        <div>
-        <div class="case-tag">Konzept · Beispiel-Webseite</div>
-        <h3><a href="/demo/salbei/" target="_blank" rel="noopener">SALBEI — Nagelstudio mit Arbeitsplatz-Vermietung</a></h3>
-        <p>Zwei Zielgruppen auf einer Seite: Kundinnen buchen Maniküre und Pediküre, Meisterinnen mieten einen Arbeitsplatz — mit Tagespreisen, Inklusivleistungen und Buchungsregeln. Dunkelgrün und Salbei, moderne Schriften Jost und Manrope — auf Deutsch und Ukrainisch. Fotos, Bewertungen und Angaben dienen nur als Beispiel.</p>
-        </div>
-      </div>
-      <div class="case has-img demo-slide" role="group" aria-roledescription="slide" aria-label="4 von 7">
-        <a class="case-img dev" href="/demo/elle/" target="_blank" rel="noopener"><span class="dev-lap"><span class="dev-scr"><img src="/images/shots/elle-d.webp" width="640" height="2000" alt="Startseite der Portfolio-Webseite Elle&#x27;s Beauty Studio — Beispiel-Webseite für ein Beauty-Studio in Düsseldorf" loading="lazy" decoding="async"></span></span><span class="dev-base"></span><span class="dev-ph"><span class="dev-scr"><img src="/images/shots/elle-m.webp" width="200" height="2666" alt="" loading="lazy" decoding="async"></span></span></a>
-        <div>
-        <div class="case-tag">Portfolio-Case · Beispiel-Webseite</div>
-        <h3><a href="/demo/elle/" target="_blank" rel="noopener">Elle&#x27;s Beauty Studio — Webseite für ein Beauty-Studio in der Innenstadt</a></h3>
-        <p>Dunkles Graphit, Gold und Pink mit Federn — ein eleganter Auftritt für ein Studio im gehobenen Segment. Maniküre, Pediküre, Wimpern, Brauen und Permanent Make-up: Preisliste nach Stylistinnen, Terminanfrage per WhatsApp mit vorbereitetem Text, Regeln zu Absage und Verspätung gut sichtbar, Galerie, Bewertungen und Öffnungszeiten — auf Deutsch und Russisch. Fotos, Bewertungen und Angaben dienen nur als Beispiel.</p>
-        </div>
-      </div>
-      <div class="case has-img demo-slide" role="group" aria-roledescription="slide" aria-label="5 von 7">
-        <a class="case-img dev" href="/demo/rose/" target="_blank" rel="noopener"><span class="dev-lap"><span class="dev-scr"><img src="/images/shots/rose-d.webp" width="640" height="2000" alt="Startseite der Konzept-Webseite ROSÉ beauty space — Beispiel-Webseite für ein Beauty-Studio in Düsseldorf" loading="lazy" decoding="async"></span></span><span class="dev-base"></span><span class="dev-ph"><span class="dev-scr"><img src="/images/shots/rose-m.webp" width="200" height="2666" alt="" loading="lazy" decoding="async"></span></span></a>
-        <div>
-        <div class="case-tag">Konzept · Beispiel-Webseite</div>
-        <h3><a href="/demo/rose/" target="_blank" rel="noopener">ROSÉ beauty space — Konzept-Webseite für Nägel, Wimpern &amp; Augenbrauen</a></h3>
-        <p>Ruhiges Taupe und Graphit, elegante Bodoni-Schrift, ein Bogen mit Ranunkel und fallende Rosenblätter. Leistungen als Kacheln, ausführliche Preisliste, Studio, Team, Galerie, Bewertungen und häufige Fragen — auf Deutsch und Russisch. Fotos, Bewertungen und Angaben dienen nur als Beispiel.</p>
-        </div>
-      </div>
-      <div class="case has-img demo-slide" role="group" aria-roledescription="slide" aria-label="6 von 7">
-        <a class="case-img dev" href="/demo/makova/" target="_blank" rel="noopener"><span class="dev-lap"><span class="dev-scr"><img src="/images/shots/makova-d.webp" width="640" height="2000" alt="Startseite der Konzept-Webseite MAKOVA Art &amp; Beauty Studio — Beispiel-Webseite für ein Beauty-Studio" loading="lazy" decoding="async"></span></span><span class="dev-base"></span><span class="dev-ph"><span class="dev-scr"><img src="/images/shots/makova-m.webp" width="200" height="2666" alt="" loading="lazy" decoding="async"></span></span></a>
-        <div>
-        <div class="case-tag">Konzept · Beispiel-Webseite</div>
-        <h3><a href="/demo/makova/" target="_blank" rel="noopener">MAKOVA — Konzept-Webseite für ein Beauty-Studio</a></h3>
-        <p>Ein Studio mit vielen Leistungen auf einer Seite: Nägel, Pediküre, Massage, Brows &amp; Lashes, Make-up und Workshops. Preisliste nach Kategorien, Galerie, Team, Studio und Öffnungszeiten — auf Deutsch und Ukrainisch. Eigenes Farbkonzept: Bordeaux, Creme und Mohnblumen. Fotos, Bewertungen und Angaben dienen nur als Beispiel.</p>
-        </div>
-      </div>
-      <div class="case has-img demo-slide" role="group" aria-roledescription="slide" aria-label="7 von 7">
-        <a class="case-img dev" href="/demo/feinschliff/" target="_blank" rel="noopener"><span class="dev-lap"><span class="dev-scr"><img src="/images/shots/feinschliff-d.webp" width="640" height="2000" alt="Startseite der Demo-Webseite Feinschliff — Beispiel-Webseite für ein Nagelstudio" loading="lazy" decoding="async"></span></span><span class="dev-base"></span><span class="dev-ph"><span class="dev-scr"><img src="/images/shots/feinschliff-m.webp" width="200" height="2666" alt="" loading="lazy" decoding="async"></span></span></a>
-        <div>
-        <div class="case-tag">Demo · Beispiel-Webseite</div>
-        <h3><a href="/demo/feinschliff/" target="_blank" rel="noopener">Feinschliff — Beispiel-Webseite für ein Nagelstudio</a></h3>
-        <p>So kann eine Studio-Webseite aussehen: Leistungen und Preise, Studio, Team, Öffnungszeiten und Terminanfrage, optimiert fürs Smartphone. Fotos, Bewertungen und Angaben dienen nur als Beispiel.</p>
-        </div>
-      </div>
-    </div>
-    <button type="button" class="car-side car-prev" data-dir="-1" tabindex="-1" aria-hidden="true" hidden>&#8592;</button><button type="button" class="car-side car-next" data-dir="1" tabindex="-1" aria-hidden="true" data-umami-event="demo-karussell" title="Weiter blättern">&#8594;</button>
-    </div>
-    <div class="demo-dots" aria-hidden="true"><i class="on"></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
-    </div>
   </div>
 </section>
 
@@ -1490,6 +1586,7 @@ article.post a.inl{color:#9A6424;text-decoration:underline;text-underline-offset
       <details class="talk"><summary><span class="tk-q">„Dafür habe ich keine Zeit“</span></summary><p class="tk-a">Von Ihnen braucht es etwa eine Stunde: ein paar Fragen beantworten und Fotos schicken. Den Rest mache ich.</p></details>
       <details class="talk"><summary><span class="tk-q">„Ich habe nichts zu zeigen“</span></summary><p class="tk-a">Es reichen Leistungen, Preise, Adresse und 6–10 Fotos Ihrer Arbeiten. Damit fangen wir an.</p></details>
       <details class="talk"><summary><span class="tk-q">„Das ist zu teuer“</span></summary><p class="tk-a">Webseite mit Google-Profil kostet einmalig 550 €, ohne monatliche Baukasten-Gebühr. Rechnen Sie nach, wie viele Stunden im Monat Sie mit Terminanfragen und Preisfragen im Chat verbringen — das übernimmt die Webseite.</p></details>
+      <details class="talk"><summary><span class="tk-q">„Die KI baut mir eine Webseite in 5 Minuten! Wozu brauche ich Sie?“</span></summary><p class="tk-a">Gel-Lack kann man auch kaufen und sich die Nägel zu Hause machen 😉 KI ist mein Werkzeug, wie der Pinsel für eine Künstlerin. Entscheidend ist, wessen Hände ihn führen.</p></details>
       <details class="talk"><summary><span class="tk-q">„Ist ein Impressum wirklich Pflicht?“</span></summary><p class="tk-a">Ja, in Deutschland ist das für jede geschäftliche Webseite Pflicht, auch für eine kleine. Ich erkläre kurz, was hineingehört, und erstelle Impressum und Datenschutzerklärung mit einem bewährten Generator für Ihre Situation, auch als Kleinunternehmer. Eine Rechtsberatung gebe ich nicht.</p></details>
       <details class="talk"><summary><span class="tk-q">Kann man eine Website verschenken?</span></summary><p class="tk-a">Ja. Der Gutschein für 100 € ist ein Website-Start für die Freundin: eine Seite mit ihren Arbeiten, Leistungen und Kontakt, der erste Monat Hosting ist inklusive. Gültig 3 Jahre, übertragbar. <a class="inl" href="#geschenk">Mehr dazu →</a></p></details>
       <details class="talk"><summary><span class="tk-q">Ist die Demo wirklich kostenlos?</span></summary><p class="tk-a">Ja. Ich baue die Demo in 2–3 Werktagen. Gefällt sie Ihnen nicht, lösche ich sie — Sie schulden mir nichts. Sie zahlen nur die Webseite, die Sie bestellt haben, per Rechnung nach Fertigstellung.</p></details>
@@ -1622,6 +1719,8 @@ article.post a.inl{color:#9A6424;text-decoration:underline;text-underline-offset
       <div class="form-row"><label for="f-city">Stadt <span class="req" aria-hidden="true">*</span></label><input id="f-city" name="city" type="text" autocomplete="address-level2" required maxlength="200" placeholder="z. B. Düsseldorf-Benrath"></div>
       <div class="form-row"><label for="f-contact">WhatsApp oder E-Mail <span class="req" aria-hidden="true">*</span></label><input id="f-contact" name="contact" type="text" autocomplete="email" required maxlength="200" placeholder="Wohin soll ich die Demo schicken?"></div>
       <div class="form-row"><label for="f-name">Name (optional)</label><input id="f-name" name="name" type="text" autocomplete="name" maxlength="200" placeholder="Ihr Name"></div>
+      <input type="hidden" name="stil" value="">
+      <div class="form-termin form-stil" id="kform-stil" hidden><span><b>Gewählter Stil:</b> <span class="fs-val"></span> · <a href="#beispiele">ändern</a></span><button type="button" aria-label="Stil entfernen">&times;</button></div>
       <input type="hidden" name="termin" value="">
       <div class="form-termin" id="kform-termin" hidden><span><b>Wunschtermin:</b> <span class="ft-val"></span><em>Ich bestätige den Termin per E-Mail.</em></span><button type="button" aria-label="Termin entfernen">&times;</button></div>
       <div class="hp" aria-hidden="true"><label for="f-web">Website</label><input id="f-web" name="website" type="text" tabindex="-1" autocomplete="off"></div>
@@ -1667,12 +1766,12 @@ article.post a.inl{color:#9A6424;text-decoration:underline;text-underline-offset
     if(!ig||!city||!okC){st.className='form-status err';st.textContent="Bitte Instagram, Stadt und WhatsApp oder E-Mail angeben.";(!ig?E['instagram']:!city?E['city']:E['contact']).focus();return;}
     btn.disabled=true;btn.textContent="Wird gesendet …";st.className='form-status';st.textContent='';
     var tr=E['termin']?E['termin'].value:'';
-    var data={kind:'demo',instagram:ig,city:city,contact:c,name:n,termin:tr,website:E['website'].value,lang:"de",page:location.pathname,ms:Date.now()-t0};
+    var data={kind:'demo',instagram:ig,city:city,contact:c,name:n,termin:tr,stil:(E['stil']?E['stil'].value:''),website:E['website'].value,lang:"de",page:location.pathname,ms:Date.now()-t0};
     var ctl=window.AbortController?new AbortController():null, tm=setTimeout(function(){if(ctl)ctl.abort();},15000);
     fetch(f.action,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(data),signal:ctl?ctl.signal:undefined})
       .then(function(r){clearTimeout(tm);return r.json().catch(function(){return {};}).then(function(j){if(!r.ok||!j.ok)throw 0;});})
       .then(function(){f.hidden=true;ok.hidden=false;ok.focus();track('demo-form-gesendet');track('formular-gesendet');})
-      .catch(function(){clearTimeout(tm);fail('Instagram: '+ig+'\nStadt: '+city+'\nKontakt: '+c+(n?'\nName: '+n:'')+(tr?'\nTermin: '+tr:''));});
+      .catch(function(){clearTimeout(tm);fail('Instagram: '+ig+'\nStadt: '+city+'\nKontakt: '+c+(n?'\nName: '+n:'')+(tr?'\nTermin: '+tr:'')+(E['stil']&&E['stil'].value?'\nStil: '+E['stil'].value:''));});
   });
 })();
 </script>
@@ -1769,19 +1868,43 @@ document.addEventListener('keydown',function(e){if(e.key==='Escape')set(false);}
 window.addEventListener('resize',function(){if(window.innerWidth>980)set(false);});})();
 </script>
 <script>
-(function(){document.querySelectorAll('.demo-car').forEach(function(car){
-var tr=car.querySelector('.demo-track'),sl=tr.querySelectorAll('.demo-slide'),bt=car.querySelectorAll('[data-dir]'),
-dots=car.querySelectorAll('.demo-dots i'),cnt=car.querySelector('.demo-count b'),nx=car.querySelector('.car-next');if(sl.length<2)return;
+(function(){
+/* Karussell mit Filter: Zähler und Punkte zählen nur sichtbare Folien */
+document.querySelectorAll('.demo-car').forEach(function(car){
+var tr=car.querySelector('.demo-track');if(!tr)return;
+var bt=car.querySelectorAll('[data-dir]'),dw=car.querySelector('.demo-dots'),cnt=car.querySelector('.demo-count b'),tot=car.querySelector('.demo-count i'),
+nx=car.querySelector('.car-next'),of=car.getAttribute('data-of')||'/',fl=car.querySelector('.g-filter'),sl=[],dots=[];
 function cur(){var x=tr.scrollLeft,b=0,d=1e9;sl.forEach(function(s,i){var v=Math.abs(s.offsetLeft-tr.offsetLeft-x);if(v<d){d=v;b=i;}});
-if(tr.scrollLeft+tr.clientWidth>=tr.scrollWidth-4)b=sl.length-1;return b;}
-function upd(){var i=cur(),last=sl.length-1;bt.forEach(function(b){var f=+b.dataset.dir<0?i===0:i===last;
+if(sl.length&&tr.scrollLeft+tr.clientWidth>=tr.scrollWidth-4)b=sl.length-1;return b;}
+function upd(){if(!sl.length)return;var i=cur(),last=sl.length-1;bt.forEach(function(b){var f=+b.dataset.dir<0?i===0:i===last;
 if(b.classList.contains('car-side'))b.hidden=f;else b.disabled=f;});if(cnt)cnt.textContent=i+1;
-if(i>0&&nx)nx.classList.add('used');dots.forEach(function(d,k){d.classList.toggle('on',k===i);});}
-function go(i){i=Math.max(0,Math.min(sl.length-1,i));tr.scrollTo({left:sl[i].offsetLeft-tr.offsetLeft});}
+if(i>0&&nx)nx.classList.add('used');Array.prototype.forEach.call(dots,function(d,k){d.classList.toggle('on',k===i);});}
+function rebuild(){sl=Array.prototype.filter.call(tr.querySelectorAll('.demo-slide'),function(s){return !s.hidden;});
+if(dw){dw.innerHTML='';sl.forEach(function(){dw.appendChild(document.createElement('i'));});dots=dw.querySelectorAll('i');}
+if(tot)tot.textContent=sl.length;sl.forEach(function(s,k){s.setAttribute('aria-label',(k+1)+' '+of+' '+sl.length);});upd();}
+function go(i){if(!sl.length)return;i=Math.max(0,Math.min(sl.length-1,i));tr.scrollTo({left:sl[i].offsetLeft-tr.offsetLeft});}
 bt.forEach(function(b){b.addEventListener('click',function(){go(cur()+(+b.dataset.dir));});});
 tr.addEventListener('keydown',function(e){if(e.target!==tr)return;if(e.key==='ArrowRight'){e.preventDefault();go(cur()+1);}if(e.key==='ArrowLeft'){e.preventDefault();go(cur()-1);}});
 var t;tr.addEventListener('scroll',function(){clearTimeout(t);t=setTimeout(upd,60);},{passive:true});
-window.addEventListener('resize',upd);upd();});})();
+if(fl)fl.addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;var n=b.dataset.nische;
+fl.querySelectorAll('button').forEach(function(x){x.setAttribute('aria-pressed',x===b?'true':'false');});
+tr.querySelectorAll('.demo-slide').forEach(function(s){var ns=' '+(s.dataset.nische||'')+' ';s.hidden=!(n==='all'||ns===' all '||ns.indexOf(' '+n+' ')>-1);});
+var sv=tr.style.scrollBehavior;tr.style.scrollBehavior='auto';tr.scrollLeft=0;tr.style.scrollBehavior=sv;rebuild();});
+window.addEventListener('resize',upd);rebuild();});
+/* «So eine»: Stil ins Formular */
+var f=document.getElementById('kform'),chip=document.getElementById('kform-stil');
+function setStil(slug,name){if(!f||!f.elements['stil'])return;f.elements['stil'].value=slug||'';
+if(chip){chip.querySelector('.fs-val').textContent=name||'';chip.hidden=!slug;}}
+document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('[data-stil-pick]');if(a)setStil(a.getAttribute('data-stil-pick'),a.getAttribute('data-stil-name'));});
+if(chip)chip.querySelector('button').addEventListener('click',function(){setStil('','');});
+try{var q=new URLSearchParams(location.search),s=(q.get('utm_content')||'').replace(/[^a-z-]/g,'');
+if(q.get('utm_source')==='demo'&&s){var el=document.querySelector('[data-stil-pick="'+s+'"]');if(el)setStil(s,el.getAttribute('data-stil-name'));}}catch(_){}
+/* Live-Bildschirm: Pause beim Antippen */
+document.querySelectorAll('.case-img.dev').forEach(function(d){var h;d.addEventListener('touchstart',function(){d.classList.add('hold');clearTimeout(h);h=setTimeout(function(){d.classList.remove('hold');},4000);},{passive:true});});
+/* Instagram → Webseite */
+document.querySelectorAll('.iba').forEach(function(b){var i=b.querySelector('input'),sent=false;if(!i)return;
+i.addEventListener('input',function(){b.style.setProperty('--p',i.value+'%');if(!sent){sent=true;try{window.umami&&umami.track('insta-vorher-nachher')}catch(_){}}});});
+})();
 </script>
 <script>
 (function(){var p=document.getElementById('pv'),i=document.getElementById('pv-in'),n=document.getElementById('pv-name');if(!p||!i||!n)return;

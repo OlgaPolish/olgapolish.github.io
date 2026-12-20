@@ -354,6 +354,7 @@ TALK = {
         ("«У меня нет времени этим заниматься»", "От вас — около часа: ответить на вопросы и прислать фото. Остальное делаю я."),
         ("«Мне нечего показать на сайте»", "Хватит услуг, цен, адреса и 6–10 фото ваших работ. Начнём с этого."),
         ("«Это дорого»", "Посчитайте, сколько стоит ваша работа после работы: запись в переписке, напоминания, ответы на «сколько стоит?».", "/ru/blog/rabota-posle-raboty.html#raschet", "Посчитать →"),
+        ("«ИИ сделает мне сайт за 5 минут! Зачем мне вы?»", "А гель-лак можно купить и сделать маникюр дома 😉 ИИ — мой инструмент, как кисть у художника. Важно, чьи руки его держат."),
         ("«А Impressum — это вообще обязательно?»", "Да, в Германии это обязательно для любого коммерческого сайта, даже маленького. Коротко объясню, что это, и сделаю Impressum и Datenschutz по проверенному генератору для вашей ситуации, в том числе для Kleinunternehmer. Юридическую консультацию я не даю."),
     ]),
     "uk": dict(label="Питання та сумніви", title="Майстрині часто кажуть", items=[
@@ -362,6 +363,7 @@ TALK = {
         ("«У мене немає часу цим займатися»", "Від вас — близько години: відповісти на запитання й надіслати фото. Решту роблю я."),
         ("«Мені нічого показати на сайті»", "Вистачить послуг, цін, адреси та 6–10 фото ваших робіт. Почнемо з цього."),
         ("«Це дорого»", "Сайт із Google-профілем — 550 € один раз, без щомісячної плати за конструктор. Порахуйте, скільки годин на місяць ви витрачаєте на запис і питання в переписці: сайт бере це на себе."),
+        ("«ШІ зробить мені сайт за 5 хвилин! Навіщо мені ви?»", "А гель-лак можна купити й зробити манікюр удома 😉 ШІ — мій інструмент, як пензель у художника. Важливо, чиї руки його тримають."),
         ("«А Impressum — це взагалі обов'язково?»", "Так, у Німеччині це обов'язково для будь-якого комерційного сайту, навіть маленького. Коротко поясню, що це, і зроблю Impressum і Datenschutz за перевіреним генератором для вашої ситуації, зокрема для Kleinunternehmer. Юридичних консультацій я не даю."),
     ]),
     "de": dict(label="Fragen und Zweifel", title="Das höre ich oft", items=[
@@ -369,6 +371,7 @@ TALK = {
         ("„Dafür habe ich keine Zeit“", "Von Ihnen braucht es etwa eine Stunde: ein paar Fragen beantworten und Fotos schicken. Den Rest mache ich."),
         ("„Ich habe nichts zu zeigen“", "Es reichen Leistungen, Preise, Adresse und 6–10 Fotos Ihrer Arbeiten. Damit fangen wir an."),
         ("„Das ist zu teuer“", "Webseite mit Google-Profil kostet einmalig 550 €, ohne monatliche Baukasten-Gebühr. Rechnen Sie nach, wie viele Stunden im Monat Sie mit Terminanfragen und Preisfragen im Chat verbringen — das übernimmt die Webseite."),
+        ("„Die KI baut mir eine Webseite in 5 Minuten! Wozu brauche ich Sie?“", "Gel-Lack kann man auch kaufen und sich die Nägel zu Hause machen 😉 KI ist mein Werkzeug, wie der Pinsel für eine Künstlerin. Entscheidend ist, wessen Hände ihn führen."),
         ("„Ist ein Impressum wirklich Pflicht?“", "Ja, in Deutschland ist das für jede geschäftliche Webseite Pflicht, auch für eine kleine. Ich erkläre kurz, was hineingehört, und erstelle Impressum und Datenschutzerklärung mit einem bewährten Generator für Ihre Situation, auch als Kleinunternehmer. Eine Rechtsberatung gebe ich nicht."),
     ]),
 }
@@ -907,12 +910,12 @@ FORM_JS = """<script>
     if(!ig||!city||!okC){st.className='form-status err';st.textContent=%(alert)s;(!ig?E['instagram']:!city?E['city']:E['contact']).focus();return;}
     btn.disabled=true;btn.textContent=%(sending)s;st.className='form-status';st.textContent='';
     var tr=E['termin']?E['termin'].value:'';
-    var data={kind:'demo',instagram:ig,city:city,contact:c,name:n,termin:tr,website:E['website'].value,lang:%(lang)s,page:location.pathname,ms:Date.now()-t0};
+    var data={kind:'demo',instagram:ig,city:city,contact:c,name:n,termin:tr,stil:(E['stil']?E['stil'].value:''),website:E['website'].value,lang:%(lang)s,page:location.pathname,ms:Date.now()-t0};
     var ctl=window.AbortController?new AbortController():null, tm=setTimeout(function(){if(ctl)ctl.abort();},15000);
     fetch(f.action,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(data),signal:ctl?ctl.signal:undefined})
       .then(function(r){clearTimeout(tm);return r.json().catch(function(){return {};}).then(function(j){if(!r.ok||!j.ok)throw 0;});})
       .then(function(){f.hidden=true;ok.hidden=false;ok.focus();track('demo-form-gesendet');track('formular-gesendet');})
-      .catch(function(){clearTimeout(tm);fail('Instagram: '+ig+'\\nStadt: '+city+'\\nKontakt: '+c+(n?'\\nName: '+n:'')+(tr?'\\nTermin: '+tr:''));});
+      .catch(function(){clearTimeout(tm);fail('Instagram: '+ig+'\\nStadt: '+city+'\\nKontakt: '+c+(n?'\\nName: '+n:'')+(tr?'\\nTermin: '+tr:'')+(E['stil']&&E['stil'].value?'\\nStil: '+E['stil'].value:''));});
   });
 })();
 </script>

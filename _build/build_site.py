@@ -1033,6 +1033,7 @@ for _l, _d in EXTRA.items():
 # ---- Редизайн 17.12.2026: новые тексты главной (redesign.py) поверх старых ----
 import redesign as RDM  # noqa: E402
 import geschenk as GS  # noqa: E402
+import galerie as G  # noqa: E402  (20.12: галерея примеров «хочу такой же»)
 for _l in ("de", "uk", "ru"):
     _r = RDM.RD[_l]
     T[_l]["faq"] = RDM.resolve_faq(_l, T[_l]["faq"])
@@ -1537,7 +1538,7 @@ def render(lang):
     w('<link rel="alternate" hreflang="x-default" href="%s">\n' % SITE)
     w(jsonld(lang, t))
     w('<link rel="preload" href="/fonts/dm-serif-display-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>\n')
-    w('<style>\n/* Schriften lokal gehostet (keine Verbindung zu Google Fonts) */\n' + FONTS + CSS + PZ_CSS + RDM.CSS + RDM.TALK_CSS + GS.CSS + '</style>\n' + analytics_html() + '</head>\n<body>\n\n')
+    w('<style>\n/* Schriften lokal gehostet (keine Verbindung zu Google Fonts) */\n' + FONTS + CSS + PZ_CSS + RDM.CSS + RDM.TALK_CSS + GS.CSS + G.CSS + '</style>\n' + analytics_html() + '</head>\n<body>\n\n')
 
     # header (+ плашка языка на DE-странице для браузеров ru/uk)
     if lang == "de":
@@ -1567,6 +1568,10 @@ def render(lang):
     for num, lbl in t["metrics"]:
         w('    <div class="metric"><div class="metric-num">%s</div><div class="metric-lbl">%s</div></div>\n' % (esc(num), esc(lbl)))
     w('  </div>\n</div>\n\n')
+
+    # Примеры (20.12.2026): сразу после шапки и цифр — галерея «хочу такой же» (_build/galerie.py)
+    if t.get("demos"):
+        w(G.section_html(lang, t, WA_NUM, _ROOT))
 
     # Mini-Quiz «Was brauchen Sie?» — ведёт в конструктор, пакет B, пакет A или к бесплатному аудиту
     if t.get("quiz"):
@@ -1629,12 +1634,6 @@ try{window.umami&&umami.track("quiz-"+o.dataset.n)}catch(_){}}))}}</script>\n\n'
         if n > 1:
             w('    <div class="demo-dots" aria-hidden="true">%s</div>\n' % "".join('<i%s></i>' % (' class="on"' if i == 0 else '') for i in range(n)))
         w('    </div>\n')
-    if t.get("demos"):
-        w('<section class="beispiele" id="beispiele">\n  <div class="wrap">\n    <div class="sec-label">%s</div>\n' % esc(t.get("dm_label", "")))
-        carousel(t["demos"], '<h2 class="sec-title">%s</h2>' % esc(t["dm_title"]), t["dm_sub"], t["dm_title"],
-                 t["dm_prev"], t["dm_next"], "demo-karussell", " car-first")
-        w('  </div>\n</section>\n\n')
-
     # Как работаем (3 шага) → Пакеты (3 карточки + «Сайт сама» + «После запуска»)
     w(RDM.steps_html(lang))
     w(RDM.packages_html(lang, WS_URL).replace('    <div class="after"', GS.strip_html(lang) + '    <div class="after"', 1))
@@ -1693,7 +1692,7 @@ try{window.umami&&umami.track("quiz-"+o.dataset.n)}catch(_){}}))}}</script>\n\n'
     w('        <div class="cal-grid"></div>\n        <div class="cal-times" hidden></div>\n        <div class="cal-legend"><span><i class="lf"></i>%s</span><span><i class="ln"></i>%s</span></div>\n      </div>\n' % (esc(cu["free"]), esc(cu["none"])))
     w('    </div>\n')
     fu = FORM_UI[lang]
-    w(RDM.form_html(lang, FORM_ENDPOINT, cu))
+    w(RDM.form_html(lang, FORM_ENDPOINT, cu).replace('      <input type="hidden" name="termin" value="">\n', G.form_stil(lang) + '      <input type="hidden" name="termin" value="">\n', 1))
     w('    <div class="form-ok" id="kform-ok" tabindex="-1" hidden><div class="form-ok-ic" aria-hidden="true">✓</div><h3>%s</h3><p>%s</p></div>\n  </div>\n</section>\n\n' % (esc(fu["ok_t"]), esc(fu["ok"])))
 
     w('</main>\n\n')
@@ -1707,7 +1706,7 @@ try{window.umami&&umami.track("quiz-"+o.dataset.n)}catch(_){}}))}}</script>\n\n'
     cu = CAL_UI[lang]
     w(CAL_JS % dict(cal=json.dumps(dict(loc=cu["loc"], wd=cu["wd"], btn=cu["btn"]), ensure_ascii=False),
                     slots=json.dumps({str(k): v for k, v in CAL_SLOTS.items()})))
-    w(wa_float(lang) + RDM.mbar_html(lang, wa) + BURGER_JS + DEMO_JS + RDM.PREVIEW_JS + RDM.GBA_JS + RDM.DEV_JS + RDM.COUNT_JS + (RDM.VIDEO_JS if lang in ("ru", "uk") else "") + RDM.LANG_SAVE_JS + '</body>\n</html>\n')
+    w(wa_float(lang) + RDM.mbar_html(lang, wa) + BURGER_JS + G.JS + RDM.PREVIEW_JS + RDM.GBA_JS + RDM.DEV_JS + RDM.COUNT_JS + (RDM.VIDEO_JS if lang in ("ru", "uk") else "") + RDM.LANG_SAVE_JS + '</body>\n</html>\n')
     # неразрывный пробел перед €, чтобы цена не разрывалась
     return "".join(out).replace(" €", "\u00a0€")
 

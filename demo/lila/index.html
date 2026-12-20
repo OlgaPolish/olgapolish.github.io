@@ -7,7 +7,7 @@
 <title>Studio Lila · Konzept-Website für eine Friseurin · olhapolishchuk.de</title>
 <meta name="description" content="Konzept-Website (Beispiel) für eine Friseurin: Preise nach Haarlänge, Vorher/Nachher-Galerie, Termin per WhatsApp – erstellt von olhapolishchuk.de. Studio, Namen und Adresse sind Beispiele.">
 <!--
-  ПОРТФОЛИО-КЕЙС «Studio Lila» (09.12.2026, olhapolishchuk.de). Вымышленный парикмахер на основе неопубликованного демо (шаблон sajt-beauty).
+  ПОРТФОЛИО-КЕЙС «Studio Lila» (09.12.2026, olhapolishchuk.de). 20.12.2026: + эффекты (буквы в шапке, золотая пыль, параллакс, бегущая строка, до/после с ползунком, появление блоков). Вымышленный парикмахер на основе неопубликованного демо (шаблон sajt-beauty).
   Фото — сгенерированы в Canva AI (без реальных клиенток). Адрес, имя, отзывы — вымышленные. noindex оставить.
 -->
 
@@ -153,10 +153,86 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
 .demo{position:fixed;left:12px;bottom:12px;z-index:20;background:#fff;border:1px solid var(--line);font-size:11px;padding:6px 10px;color:var(--muted)}
 #ig-h,#ig-f,#ig-c{display:none!important}
 .wa{bottom:18px}
+
+/* ===== 20.12.2026: современные эффекты (вариант «а») — тот же контент, больше движения ===== */
+.prog{position:fixed;left:0;top:0;height:2px;width:100%;transform-origin:0 50%;transform:scaleX(var(--sp,0));background:linear-gradient(90deg,var(--goldd),var(--gold));z-index:30}
+header{transition:box-shadow .3s,background .3s}
+header .nav{transition:height .3s}
+header.scrolled{box-shadow:0 8px 30px rgba(42,20,24,.08)}
+header.scrolled .nav{height:60px}
+.hero{isolation:isolate}
+.hero canvas.dust{position:absolute;inset:0;width:100%;height:100%;z-index:0;pointer-events:none}
+.hero .grid{z-index:1}
+.hero .in{transform:translateY(var(--ty,0))}
+.hero .cover{overflow:hidden;padding:0;transform:translateY(calc(-50% + var(--py,0px)))}
+.hero .cover img{width:100%;height:100%;object-fit:cover;display:block}
+.hero .cover::after{content:"";position:absolute;inset:0;background:linear-gradient(105deg,transparent 35%,rgba(255,240,210,.28) 50%,transparent 65%);transform:translateX(-120%);pointer-events:none}
+.h1w{display:inline-block;white-space:nowrap;font-weight:inherit}
+.h1w i{display:inline-block;font-style:normal}
+@media(max-width:900px){.hero .cover{position:relative;top:auto;right:auto;width:min(62vw,340px);height:auto;transform:translateY(var(--py,0px))}}
+/* бегущая строка */
+.marq{background:var(--espresso);color:var(--gold);overflow:hidden;border-top:1px solid rgba(243,223,165,.15);border-bottom:1px solid rgba(243,223,165,.15)}
+.marq div{display:flex;width:max-content;gap:0}
+.marq span{font-family:Allura,cursive;font-size:38px;line-height:1;padding:16px 26px;white-space:nowrap}
+.marq span::after{content:"✦";font-family:Montserrat;font-size:12px;color:var(--goldd);margin-left:52px;vertical-align:middle}
+/* плитки: слой с фото + наклон */
+.tile{background:none!important;transform-style:preserve-3d;transition:transform .25s ease,box-shadow .3s}
+.tile .bg{position:absolute;inset:0;background-size:cover;background-position:center;transition:transform 1.1s cubic-bezier(.2,.7,.2,1)}
+.tile:hover .bg{transform:scale(1.09)}
+.tile:hover{box-shadow:0 24px 50px rgba(42,20,24,.22)}
+.tile::after{z-index:0}
+/* до/после с ползунком */
+.ba{position:relative;max-width:760px;margin:0 auto 34px;aspect-ratio:700/933;max-height:78vh;touch-action:pan-y;user-select:none;box-shadow:0 30px 60px rgba(42,20,24,.18);outline:1px solid var(--line);outline-offset:12px}
+.ba .im{position:absolute;inset:0;background-image:url(img/vorher-nachher.webp);background-size:200% 100%;background-repeat:no-repeat}
+.ba .af{background-position:100% 0}
+.ba .bf{background-position:0 0;clip-path:inset(0 calc(100% - var(--p,50%)) 0 0)}
+.ba .ln{position:absolute;top:0;bottom:0;left:var(--p,50%);width:2px;margin-left:-1px;background:var(--gold);pointer-events:none}
+.ba .ln::after{content:"‹ ›";position:absolute;top:50%;left:50%;translate:-50% -50%;width:52px;height:52px;border-radius:50%;background:var(--espresso);color:var(--gold);border:1px solid var(--gold);display:grid;place-items:center;font:600 18px/1 Montserrat,sans-serif;letter-spacing:.1em;box-shadow:0 8px 24px rgba(0,0,0,.3)}
+.ba .lb{position:absolute;top:16px;font-size:10px;letter-spacing:.26em;text-transform:uppercase;padding:6px 11px;background:rgba(33,24,20,.78);color:var(--gold)}
+.ba .lb.l{left:16px}.ba .lb.r{right:16px;background:var(--wine)}
+.ba input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:ew-resize;margin:0}
+.ba-hint{text-align:center;color:var(--muted);font-size:12px;letter-spacing:.2em;text-transform:uppercase;margin:-14px 0 30px}
+.gal{grid-template-columns:repeat(4,1fr)}
+.gal figure{overflow:hidden}
+.gal figure img{transition:transform 1s cubic-bezier(.2,.7,.2,1)}
+.gal figure:hover img{transform:scale(1.07)}
+/* прайс и отзывы */
+.row{transition:background .25s,padding .25s}
+.row:hover{background:rgba(243,223,165,.06);padding-left:8px;padding-right:8px}
+.rev{transition:transform .35s,box-shadow .35s}
+.rev:hover{transform:translateY(-6px);box-shadow:0 22px 44px rgba(42,20,24,.1)}
+/* блик на кнопках */
+.btn{position:relative;overflow:hidden}
+.btn::before{content:"";position:absolute;inset:0;background:linear-gradient(110deg,transparent 30%,rgba(255,255,255,.35) 50%,transparent 70%);transform:translateX(-120%);transition:transform .7s}
+.btn:hover::before{transform:translateX(120%)}
+/* портрет: рамка «дышит» */
+#portrait{transition:outline-offset .6s}
+#portrait:hover{outline-offset:20px}
+@media(prefers-reduced-motion:no-preference){
+ .h1w i{opacity:0;transform:translateY(55%) rotate(6deg);filter:blur(6px);animation:lrise 1s cubic-bezier(.2,.7,.2,1) forwards;animation-delay:calc(.25s + var(--i)*.07s)}
+ @keyframes lrise{to{opacity:1;transform:none;filter:none}}
+ .hero h1 span,.hero .eyebrow,.hero p.tag,.hero .btn,.hero .meta{opacity:0;animation:fup .9s cubic-bezier(.2,.7,.2,1) forwards}
+ .hero .eyebrow{animation-delay:.1s}.hero h1 span{animation-delay:1.05s}.hero p.tag{animation-delay:1.2s}.hero .btn{animation-delay:1.35s}.hero .meta{animation-delay:1.5s}
+ @keyframes fup{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
+ .hero .cover{animation:unveil 1.5s cubic-bezier(.7,0,.2,1) .2s backwards}
+ @keyframes unveil{from{clip-path:inset(100% 0 0 0)}to{clip-path:inset(0 0 0 0)}}
+ .hero .cover img{animation:kb 14s ease-in-out 1.6s infinite alternate}
+ @keyframes kb{from{transform:scale(1.02)}to{transform:scale(1.12) translate(-1.5%,-1%)}}
+ .hero .cover::after{animation:sheen 7s ease-in-out 2.2s infinite}
+ @keyframes sheen{0%{transform:translateX(-120%)}35%,100%{transform:translateX(120%)}}
+ .marq div{animation:mq 36s linear infinite}
+ .marq:hover div{animation-play-state:paused}
+ @keyframes mq{to{transform:translateX(-50%)}}
+ .rv{opacity:0;transform:translateY(34px);transition:opacity .9s cubic-bezier(.2,.7,.2,1),transform .9s cubic-bezier(.2,.7,.2,1);transition-delay:var(--d,0s)}
+ .rv.in{opacity:1;transform:none}
+ .tile.rv.in{transition:opacity .9s,transform .25s ease}
+}
 </style>
+<!-- op-umami --><script defer src="https://cloud.umami.is/script.js" data-website-id="fe1a89e7-ba92-4d19-99cf-5949bb100cdd" data-domains="olhapolishchuk.de" data-do-not-track="true"></script><!-- /op-umami -->
 </head>
 <body>
 
+<div class="prog" aria-hidden="true"></div>
 <div class="bar" id="bar"></div>
 
 <header><div class="wrap nav">
@@ -173,8 +249,10 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
     <a class="btn" id="h-btn" target="_blank" rel="noopener"></a>
     <div class="meta" id="h-meta"></div>
   </div>
-  <img class="cover" id="h-cover" src="img/hero.webp" alt="Lange glänzende Haare im hellen Salon – Studio Lila (Beispiel)"></div>
+  <div class="cover" id="h-cover"><img src="img/hero.webp" alt="Lange glänzende Haare im hellen Salon – Studio Lila (Beispiel)" fetchpriority="high"></div></div>
+<canvas class="dust" aria-hidden="true"></canvas>
 </div>
+<div class="marq" aria-hidden="true"><div id="marq"></div></div>
 
 <section id="leistungen"><div class="wrap">
   <div class="head"><div class="eyebrow" id="s-eyebrow"></div><h2 class="serif" id="s-title"></h2></div>
@@ -183,6 +261,8 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
 
 <section class="price" id="studio"><div class="wrap">
   <div class="head"><div class="eyebrow" id="g-eyebrow"></div><h2 class="serif" id="g-title"></h2></div>
+  <div class="ba" id="ba"><div class="im af"></div><div class="im bf"></div><div class="ln"></div><span class="lb l" id="ba-l"></span><span class="lb r" id="ba-r"></span><input type="range" min="0" max="100" value="50" id="ba-in"></div>
+  <p class="ba-hint" id="ba-hint"></p>
   <div class="gal" id="gal"></div>
 </div></section>
 
@@ -239,7 +319,7 @@ const SITE = {
   map: "", instagram: "#kontakt",
   /* фото — сгенерированы в Canva AI 09.12.2026 */
   images: { portrait: "img/bob.webp", tiles: ["img/schnitt.webp","img/bob.webp","img/locken.webp","img/straehnen.webp","img/hero.webp"],
-    gallery: [["img/vorher-nachher.webp","before"],["img/schnitt.webp"],["img/straehnen.webp"],["img/locken.webp"],["img/bob.webp"]] },
+    gallery: [["img/schnitt.webp"],["img/straehnen.webp"],["img/locken.webp"],["img/bob.webp"]] },
   hours: [["Di – Fr","10–19"],["Sa","9–15"],["So, Mo","—"]],
   /* Цены вымышленные — для примера структуры «по длине волос» */
   price: [
@@ -271,7 +351,8 @@ const T = {
   btn:"Termin per WhatsApp →", meta:"Beispielstraße 12 · Termine nach Vereinbarung",
   sEyebrow:"Leistungen", sTitle:"Schnitt, Form & Farbe",
   tiles:["Damenhaarschnitt","Bob & Kurzhaar","Locken","Strähnen & Farbe","Föhnen & Styling"],
-  gEyebrow:"Portfolio", gTitle:"Vorher · Nachher und Arbeiten", before:"Vorher · Nachher",
+  gEyebrow:"Portfolio", gTitle:"Vorher · Nachher und Arbeiten", before:"Vorher · Nachher", ba:["Vorher","Nachher","Regler ziehen"],
+  marq:["Damenhaarschnitt","Balayage","Bob","Locken","Strähnen","Föhnen & Styling","Beratung auf Deutsch, Ukrainisch, Russisch"],
   pEyebrow:"Preisliste", pTitle:"Preise nach Haarlänge", todo:"auf Anfrage",
   pNote:"Preise in Euro. Der genaue Preis hängt von Länge und Dichte ab — schicken Sie gern vorab ein Foto Ihrer Haare per WhatsApp.",
   tBadge:"Konzept · Beispiel", tEyebrow:"Über mich", tTitle:"Lila",
@@ -295,7 +376,8 @@ const T = {
   btn:"Записатися у WhatsApp →", meta:"Beispielstraße 12 · за попереднім записом",
   sEyebrow:"Послуги", sTitle:"Стрижка, форма і колір",
   tiles:["Жіноча стрижка","Боб і коротке","Локони","Пасма і колір","Укладка"],
-  gEyebrow:"Портфоліо", gTitle:"До · після і роботи", before:"До · Після",
+  gEyebrow:"Портфоліо", gTitle:"До · після і роботи", before:"До · Після", ba:["До","Після","Потягніть повзунок"],
+  marq:["Жіноча стрижка","Балаяж","Боб","Локони","Пасма","Укладка","Консультація німецькою, українською, російською"],
   pEyebrow:"Прайс", pTitle:"Ціни за довжиною волосся", todo:"за запитом",
   pNote:"Ціни в євро. Точна вартість залежить від довжини й густоти — надішліть фото волосся у WhatsApp.",
   tBadge:"Концепт · приклад", tEyebrow:"Про мене", tTitle:"Ліла",
@@ -319,7 +401,8 @@ const T = {
   btn:"Записаться в WhatsApp →", meta:"Beispielstraße 12 · по предварительной записи",
   sEyebrow:"Услуги", sTitle:"Стрижка, форма и цвет",
   tiles:["Женская стрижка","Боб и короткие","Локоны","Мелирование и цвет","Укладка"],
-  gEyebrow:"Портфолио", gTitle:"До · после и работы", before:"До · После",
+  gEyebrow:"Портфолио", gTitle:"До · после и работы", before:"До · После", ba:["До","После","Потяните ползунок"],
+  marq:["Женская стрижка","Балаяж","Боб","Локоны","Мелирование","Укладка","Консультация на немецком, украинском, русском"],
   pEyebrow:"Прайс", pTitle:"Цены по длине волос", todo:"по запросу",
   pNote:"Цены в евро. Точная стоимость зависит от длины и густоты — пришлите фото волос в WhatsApp.",
   tBadge:"Концепт · пример", tEyebrow:"Обо мне", tTitle:"Лила",
@@ -348,11 +431,14 @@ function render(l){
   $('bar').innerHTML=t.bar;
   $('logo').innerHTML=`<span class="lg">${SITE.mono}</span><span>${SITE.name}<small>${SITE.sub}</small></span>`;
   $('menu').innerHTML=t.menu.map(([h,x])=>`<a href="${h}">${x}</a>`).join('');
-  $('h-eyebrow').textContent=t.hEyebrow; $('h-title').innerHTML=`Studio<span>LILA</span>`;
+  $('h-eyebrow').textContent=t.hEyebrow; $('h-title').innerHTML=`<b class="h1w" aria-label="Studio">${[...'Studio'].map((c,i)=>`<i aria-hidden="true" style="--i:${i}">${c}</i>`).join('')}</b><span>LILA</span>`;
   $('h-tag').textContent=t.hTag; $('h-btn').textContent=t.btn; $('h-btn').href=book; $('h-meta').textContent=t.meta;
   $('s-eyebrow').textContent=t.sEyebrow; $('s-title').textContent=t.sTitle;
   $('tiles').innerHTML=t.tiles.map((x,i)=>{const im=SITE.images.tiles[i];
-    return `<a class="tile" href="#preise" style="background:${im?`url(${im}) center/cover`:tileBg[i]}"><span>${x}<i>→</i></span></a>`}).join('');
+    return `<a class="tile" href="#preise"><span class="bg" style="background:${im?`url(${im}) center/cover`:tileBg[i]}"></span><span>${x}<i>→</i></span></a>`}).join('');
+  $('marq').innerHTML=[...t.marq,...t.marq].map(x=>`<span>${x}</span>`).join('');
+  $('ba-l').textContent=t.ba[0]; $('ba-r').textContent=t.ba[1]; $('ba-hint').textContent='⟷ '+t.ba[2]; $('ba-in').setAttribute('aria-label',t.before);
+  if(window.__fx)window.__fx();
   $('g-eyebrow').textContent=t.gEyebrow; $('g-title').textContent=t.gTitle;
   $('gal').innerHTML=SITE.images.gallery.map(([g,c])=>`<figure><img src="${g}" alt="Beispielfoto Haarschnitt – Studio Lila (Beispiel)" loading="lazy">${c?`<figcaption>${t[c]}</figcaption>`:''}</figure>`).join('');
   $('p-eyebrow').textContent=t.pEyebrow; $('p-title').textContent=t.pTitle; $('p-note').textContent=t.pNote;
@@ -377,5 +463,56 @@ function render(l){
 document.querySelectorAll('.lang button').forEach(b=>b.onclick=()=>render(b.dataset.l));
 render('de');
 </script>
+<script>
+/* 20.12.2026: эффекты — прогресс, шапка, параллакс, золотая пыль, появление блоков, наклон плиток, до/после */
+(function(){
+var RM=false;try{RM=matchMedia('(prefers-reduced-motion: reduce)').matches}catch(_){}
+var prog=document.querySelector('.prog'),hdr=document.querySelector('header'),hero=document.getElementById('top'),
+cov=document.getElementById('h-cover'),hin=hero.querySelector('.in'),tk=false;
+function onScroll(){tk=false;var y=scrollY,h=document.documentElement.scrollHeight-innerHeight;
+prog.style.setProperty('--sp',h>0?(y/h).toFixed(4):0);hdr.classList.toggle('scrolled',y>40);
+if(!RM&&y<innerHeight*1.2){cov.style.setProperty('--py',(y*.18).toFixed(1)+'px');hin.style.setProperty('--ty',(y*-.08).toFixed(1)+'px');}}
+addEventListener('scroll',function(){if(!tk){tk=true;requestAnimationFrame(onScroll)}},{passive:true});onScroll();
+/* до/после */
+var ba=document.getElementById('ba'),bi=document.getElementById('ba-in');
+bi.addEventListener('input',function(){ba.style.setProperty('--p',bi.value+'%')});
+/* золотая пыль в шапке */
+var cv=hero.querySelector('canvas.dust');
+if(cv&&cv.getContext&&!RM){var cx=cv.getContext('2d'),P=[],W,H,vis=true,dpr=Math.min(devicePixelRatio||1,2);
+function sz(){W=cv.clientWidth;H=cv.clientHeight;cv.width=W*dpr;cv.height=H*dpr;cx.setTransform(dpr,0,0,dpr,0,0)}sz();addEventListener('resize',sz);
+for(var i=0;i<(innerWidth<700?26:48);i++)P.push({x:Math.random(),y:Math.random(),r:.6+Math.random()*1.8,v:.00012+Math.random()*.00035,w:Math.random()*6.28,a:.15+Math.random()*.45});
+if('IntersectionObserver'in window)new IntersectionObserver(function(e){vis=e[0].isIntersecting;if(vis)requestAnimationFrame(fr)}).observe(hero);
+function fr(t){if(!vis)return;cx.clearRect(0,0,W,H);P.forEach(function(p){p.y-=p.v*16;if(p.y<-.02){p.y=1.02;p.x=Math.random()}
+var x=(p.x+Math.sin(t/2600+p.w)*.012)*W,y=p.y*H,a=p.a*(.6+.4*Math.sin(t/900+p.w));
+cx.beginPath();cx.arc(x,y,p.r,0,6.283);cx.fillStyle='rgba(243,223,165,'+a.toFixed(3)+')';cx.shadowColor='rgba(243,223,165,.8)';cx.shadowBlur=p.r*4;cx.fill();});requestAnimationFrame(fr)}
+requestAnimationFrame(fr);}
+/* появление блоков (повторно после смены языка) */
+var io=('IntersectionObserver'in window&&!RM)?new IntersectionObserver(function(e){e.forEach(function(x){if(x.isIntersecting){x.target.classList.add('in');io.unobserve(x.target)}})},{rootMargin:'0px 0px -8% 0px',threshold:.12}):null;
+function reveal(){if(!io)return;['.head','.tile','.ba','.gal figure','.cat','.split>*','.rev','details','.cgrid>div','.note','.gscore'].forEach(function(sel){
+var k=0,last=null;document.querySelectorAll(sel).forEach(function(el){if(el.classList.contains('in'))return;
+if(el.parentElement!==last){k=0;last=el.parentElement}el.style.setProperty('--d',(Math.min(k++,6)*.09)+'s');el.classList.add('rv');io.observe(el);});});}
+/* наклон плиток (только мышь) */
+function tilt(){if(RM||!matchMedia('(hover:hover)').matches)return;document.querySelectorAll('.tile').forEach(function(t){
+t.onmousemove=function(e){var r=t.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;
+t.style.transform='perspective(800px) rotateY('+(x*8).toFixed(2)+'deg) rotateX('+(-y*8).toFixed(2)+'deg) translateY(-4px)'};
+t.onmouseleave=function(){t.style.transform=''};});}
+window.__fx=function(){reveal();tilt()};window.__fx();
+})();
+</script>
+
+<!-- op-demo-bar --><style>
+#op-demo-bar{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:12px 18px;background:#1E2A4A;color:#fff;font:15px/1.4 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;padding:22px 16px 72px;text-align:center}
+#op-demo-bar a{color:#fff}
+#op-demo-bar .op-l{text-decoration:underline;text-underline-offset:3px}
+#op-demo-bar .op-b{display:inline-flex;align-items:center;min-height:46px;padding:11px 22px;border-radius:8px;background:#D48B3A;font-weight:700;text-decoration:none}
+#op-demo-bar .op-b:hover{background:#E0A05A}
+</style>
+<div id="op-demo-bar" data-stil="lila"><span><span class="op-t"></span> <a class="op-l" href="/"></a></span><a class="op-b" href="/" data-umami-event="demo-page-will" data-umami-event-stil="lila"></a></div>
+<script>(function(){var b=document.getElementById('op-demo-bar');if(!b)return;var s=b.getAttribute('data-stil'),
+T={de:['Entwurf · Demo von','So eine Webseite möchte ich →','/'],ru:['Черновик · демо от','Хочу такой же сайт →','/ru/'],uk:['Чернетка · демо від','Хочу такий самий сайт →','/uk/']};
+function ap(){var l=(document.documentElement.lang||'de').slice(0,2).toLowerCase();if(l==='ua')l='uk';var x=T[l]||T.de,
+q='?utm_source=demo&utm_medium=demo-bar&utm_content='+s+'#contact';b.querySelector('.op-t').textContent=x[0];
+var a=b.querySelector('.op-l');a.textContent='olhapolishchuk.de';a.href=x[2]+q;var c=b.querySelector('.op-b');c.textContent=x[1];c.href=x[2]+q;}
+ap();if(window.MutationObserver)new MutationObserver(ap).observe(document.documentElement,{attributes:true,attributeFilter:['lang']});})();</script><!-- /op-demo-bar -->
 </body>
 </html>

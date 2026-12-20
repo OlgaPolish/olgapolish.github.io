@@ -223,6 +223,14 @@
     },
     {
      "@type": "Question",
+     "name": "«ШІ зробить мені сайт за 5 хвилин! Навіщо мені ви?»",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "А гель-лак можна купити й зробити манікюр удома 😉 ШІ — мій інструмент, як пензель у художника. Важливо, чиї руки його тримають."
+     }
+    },
+    {
+     "@type": "Question",
      "name": "«А Impressum — це взагалі обов'язково?»",
      "acceptedAnswer": {
       "@type": "Answer",
@@ -1138,6 +1146,51 @@ article.post a.inl{color:#9A6424;text-decoration:underline;text-underline-offset
   .genv.is-open .genv-cert,.genv.is-closing .genv-cert{animation-duration:.01ms!important;animation-delay:0s!important}
 }
 @media print{.gbar{display:none}}
+
+/* ГАЛЕРЕЯ ПРИМЕРОВ (20.12.2026): фильтр, чипы, «хочу такой», последний слайд, «до → после» */
+.g-filter{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 18px}
+.g-filter button{border:1.5px solid var(--line);background:#fff;color:var(--ink);border-radius:999px;padding:8px 15px;min-height:40px;font:inherit;font-size:13.5px;font-weight:500;cursor:pointer;transition:all .2s;white-space:nowrap}
+.g-filter button:hover{border-color:var(--ink)}
+.g-filter button[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:#fff}
+@media(max-width:700px){.g-filter{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin-right:-20px;padding-right:20px}.g-filter::-webkit-scrollbar{display:none}}
+.demo-slide[hidden]{display:none!important}
+.demo-count i{font-style:normal}
+.dev-wrap{position:relative}
+.dev-chip{position:absolute;top:16px;right:44px;z-index:2;background:rgba(255,255,255,.95);color:var(--ink);font-size:12.5px;font-weight:600;padding:7px 13px;border-radius:999px;box-shadow:0 6px 18px rgba(30,42,74,.2);transition:all .2s}
+.dev-chip:hover{background:var(--ink);color:#fff}
+.demo-slide h3{font-family:'DM Serif Display',serif;font-weight:400;font-size:1.7rem;line-height:1.15;margin-bottom:12px}
+.demo-slide h3 a{border:0}
+.g-chips{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 12px}
+.g-chips span{font-size:12px;font-weight:600;padding:5px 11px;border-radius:999px;background:var(--amber-pale);color:#7A4C17;line-height:1.3}
+.g-chips span:first-child{background:var(--ink);color:#fff}
+.g-who{font-size:14.5px;color:var(--ink-soft);line-height:1.6;margin:0 0 18px}
+.g-acts{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.g-wa{display:inline-flex;align-items:center;min-height:48px;padding:12px 20px;border-radius:var(--r);background:#25D366;color:#fff;font-weight:700;font-size:15px;transition:filter .2s}
+.g-wa:hover{filter:brightness(1.06)}
+.dev-empty .dev-scr{position:relative;background:#FBF6EF}
+.dev-empty .dev-lap .dev-scr{aspect-ratio:16/10}
+.g-frame{position:absolute;inset:8px;display:flex;align-items:center;justify-content:center;text-align:center;border:2px dashed rgba(212,139,58,.75);border-radius:4px;color:#9A6424;font-family:'DM Serif Display',serif;font-size:clamp(15px,2vw,22px);line-height:1.2;padding:8px}
+.dev-lap .g-frame{padding-right:26%}
+.dev-ph .g-frame{inset:5px;font-size:9px;border-radius:9px;border-width:1.5px}
+.g-own{background:linear-gradient(150deg,#fff,var(--amber-pale))}
+.g-note{font-size:12.5px;color:var(--ink-soft);margin-top:14px;text-align:center}
+.dev.hold .dev-scr img{animation-play-state:paused!important}
+@media(prefers-reduced-motion:no-preference){.dev.run .dev-scr img{animation-duration:14s}.dev.run .dev-ph .dev-scr img{animation-duration:14s;animation-delay:1s}}
+@media(max-width:600px){.g-will{width:100%;justify-content:center;font-size:14.5px;padding:12px 16px}.g-acts .g-wa{width:100%;justify-content:center}}
+@media(max-width:900px){.demo-slide h3{font-size:1.45rem}.dev-chip{top:12px;right:38px;font-size:12px;padding:6px 11px}.g-who{margin-bottom:14px}}
+.form-stil a{color:#fff;text-decoration:underline;text-underline-offset:3px}
+/* «до → после»: Instagram → сайт */
+.iba-wrap{margin:56px auto 0;text-align:center}
+.iba-cap{font-family:'DM Serif Display',serif;font-size:1.5rem;line-height:1.25;margin:0 auto 20px;max-width:28ch}
+.iba{position:relative;width:min(300px,78vw);margin:0 auto;aspect-ratio:600/1171;border-radius:30px;overflow:hidden;border:7px solid #111522;box-shadow:0 22px 50px rgba(30,42,74,.25);background:#fff;touch-action:pan-y}
+.iba img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 0}
+.iba-b{position:absolute;inset:0;clip-path:inset(0 calc(100% - var(--p)) 0 0)}
+.iba-l{position:absolute;top:12px;left:10px;z-index:2;background:rgba(17,21,34,.78);color:#fff;font-size:11px;font-weight:600;padding:4px 9px;border-radius:999px}
+.iba-l.r{left:auto;right:10px;background:var(--amber)}
+.iba input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:ew-resize;z-index:3}
+.iba-knob{position:absolute;top:0;bottom:0;left:var(--p);width:3px;margin-left:-1.5px;background:#fff;box-shadow:0 0 8px rgba(0,0,0,.35);pointer-events:none;z-index:2}
+.iba-knob::after{content:"\2194";position:absolute;top:50%;left:50%;translate:-50% -50%;width:40px;height:40px;border-radius:50%;background:#fff;color:var(--ink);font-size:18px;display:flex;align-items:center;justify-content:center;box-shadow:0 4px 14px rgba(0,0,0,.3)}
+.iba-who{font-size:12.5px;color:var(--ink-soft);margin-top:14px}
 </style>
 <script defer src="https://cloud.umami.is/script.js" data-website-id="fe1a89e7-ba92-4d19-99cf-5949bb100cdd" data-domains="olhapolishchuk.de" data-do-not-track="true"></script>
 </head>
@@ -1221,6 +1274,120 @@ article.post a.inl{color:#9A6424;text-decoration:underline;text-underline-offset
   </div>
 </div>
 
+<section class="beispiele" id="beispiele">
+  <div class="wrap">
+    <div class="sec-label">Приклади</div>
+    <div class="demo-car car-first" data-of="з" role="region" aria-roledescription="carousel" aria-label="Так може виглядати ваш сайт">
+    <div class="demo-head"><div><h2 class="sec-title">Так може виглядати ваш сайт</h2><p>Приклади сайтів для студій — щоб ви побачили стиль і структуру. Ваше демо я зберу з вашими фото. Гортайте пальцем або стрілками.</p></div><div class="demo-nav"><button type="button" class="demo-btn" data-dir="-1" aria-label="Попередній приклад" disabled>&#8592;</button><span class="demo-count" aria-live="polite"><b>1</b> / <i>8</i></span><button type="button" class="demo-btn" data-dir="1" aria-label="Наступний приклад" data-umami-event="demo-karussell">&#8594;</button></div></div>
+    <div class="g-filter" role="group" aria-label="Фільтр за напрямом"><button type="button" data-nische="all" aria-pressed="true" data-umami-event="demo-filter" data-umami-event-nische="all">Усі</button><button type="button" data-nische="naegel" aria-pressed="false" data-umami-event="demo-filter" data-umami-event-nische="naegel">Нігті</button><button type="button" data-nische="haare" aria-pressed="false" data-umami-event="demo-filter" data-umami-event-nische="haare">Волосся</button><button type="button" data-nische="wimpern" aria-pressed="false" data-umami-event="demo-filter" data-umami-event-nische="wimpern">Вії та брови</button><button type="button" data-nische="multi" aria-pressed="false" data-umami-event="demo-filter" data-umami-event-nische="multi">Студія з багатьма послугами</button></div>
+    <div class="car-view">
+    <div class="demo-track" tabindex="0">
+      <div class="case has-img demo-slide" data-nische="naegel" role="group" aria-roledescription="slide" aria-label="1 з 8">
+        <div class="dev-wrap">
+          <a class="case-img dev" href="/demo/midna/" target="_blank" rel="noopener" data-umami-event="demo-open" data-umami-event-stil="midna"><span class="dev-lap"><span class="dev-scr"><img src="/images/shots/midna-d.webp" width="640" height="2000" alt="Головна сторінка концепт-сайту Midna Nails — приклад сайту для нейл-студії з курсами" loading="lazy" decoding="async"></span></span><span class="dev-base"></span><span class="dev-ph"><span class="dev-scr"><img src="/images/shots/midna-m.webp" width="200" height="2666" alt="" loading="lazy" decoding="async"></span></span></a>
+          <a class="dev-chip" href="/demo/midna/" target="_blank" rel="noopener" data-umami-event="demo-open" data-umami-event-stil="midna">Відкрити живий сайт ↗</a>
+        </div>
+        <div>
+          <h3><a href="/demo/midna/" target="_blank" rel="noopener" data-umami-event="demo-open" data-umami-event-stil="midna">Midna Nails</a></h3>
+          <div class="g-chips"><span>Нігті</span><span>DE/UA</span><span>Курси манікюру</span></div>
+          <p class="g-who">Для студії, яка ще й навчає: ціни у два рівні, програма курсів.</p>
+          <a class="btn-demo g-will" href="#contact" data-stil-pick="midna" data-stil-name="Midna Nails" data-umami-event="demo-will" data-umami-event-stil="midna">Хочу такий — з моїми фото →</a>
+        </div>
+      </div>
+      <div class="case has-img demo-slide" data-nische="haare" role="group" aria-roledescription="slide" aria-label="2 з 8">
+        <div class="dev-wrap">
+          <a class="case-img dev" href="/demo/lila/" target="_blank" rel="noopener" data-umami-event="demo-open" data-umami-event-stil="lila"><span class="dev-lap"><span class="dev-scr"><img src="/images/shots/lila-d.webp" width="640" height="2000" alt="Головна сторінка концепт-сайту Studio Lila — приклад сайту для перукарки" loading="lazy" decoding="async"></span></span><span class="dev-base"></span><span class="dev-ph"><span class="dev-scr"><img src="/images/shots/lila-m.webp" width="200" height="2666" alt="" loading="lazy" decoding="async"></span></span></a>
+          <a class="dev-chip" href="/demo/lila/" target="_blank" rel="noopener" data-umami-event="demo-open" data-umami-event-stil="lila">Відкрити живий сайт ↗</a>
+        </div>
+        <div>
+          <h3><a href="/demo/lila/" target="_blank" rel="noopener" data-umami-event="demo-open" data-umami-event-stil="lila">Studio Lila</a></h3>
+          <div class="g-chips"><span>Волосся</span><span>DE/UA/RU</span><span>До/після</span></div>
+          <p class="g-who">Для перукаря: ціни за довжиною волосся, галерея до/після, запис у WhatsApp.</p>
+          <a class="btn-demo g-will" href="#contact" data-stil-pick="lila" data-stil-name="Studio Lila" data-umami-event="demo-will" data-umami-event-stil="lila">Хочу такий — з моїми фото →</a>
+        </div>
+      </div>
+      <div class="case has-img demo-slide" data-nische="naegel" role="group" aria-roledescription="slide" aria-label="3 з 8">
+        <div class="dev-wrap">
+          <a class="case-img dev" href="/demo/salbei/" target="_blank" rel="noopener" data-umami-event="demo-open" data-umami-event-stil="salbei"><span class="dev-lap"><span class="dev-scr"><img src="/images/shots/salbei-d.webp" width="640" height="2000" alt="Головна сторінка концепт-сайту SALBEI Studio &amp; Coworking — приклад сайту для студії з орендою робочих місць" loading="lazy" decoding="async"></span></span><span class="dev-base"></span><span class="dev-ph"><span class="dev-scr"><img src="/images/shots/salbei-m.webp" width="200" height="2666" alt="" loading="lazy" decoding="async"></span></span></a>
+          <a class="dev-chip" href="/demo/salbei/" target="_blank" rel="noopener" data-umami-event="demo-open" data-umami-event-stil="salbei">Відкрити живий сайт ↗</a>
+        </div>
+        <div>
+          <h3><a href="/demo/salbei/" target="_blank" rel="noopener" data-umami-event="demo-open" data-umami-event-stil="salbei">SALBEI</a></h3>
+          <div class="g-chips"><span>Нігті</span><span>DE/UA</span><span>Оренда місця</span></div>
+          <p class="g-who">Для студії, яка здає робочі місця: клієнткам — запис, майстриням — оренда.</p>
+          <a class="btn-demo g-will" href="#contact" data-stil-pick="salbei" data-stil-name="SALBEI" data-umami-event="demo-will" data-umami-event-stil="salbei">Хочу такий — з моїми фото →</a>
+        </div>
+      </div>
+      <div class="case has-img demo-slide" data-nische="naegel wimpern multi" role="group" aria-roledescription="slide" aria-label="4 з 8">
+        <div class="dev-wrap">
+          <a class="case-img dev" href="/demo/elle/" target="_blank" rel="noopener" data-umami-event="demo-open" data-umami-event-stil="elle"><span class="dev-lap"><span class="dev-scr"><img src="/images/shots/elle-d.webp" width="640" height="2000" alt="Головна сторінка сайту-портфоліо Elle&#x27;s Beauty Studio — приклад сайту для б’юті-студії в Дюссельдорфі" loading="lazy" decoding="async"></span></span><span class="dev-base"></span><span class="dev-ph"><span class="dev-scr"><img src="/images/shots/elle-m.webp" width="200" height="2666" alt="" loading="lazy" decoding="async"></span></span></a>
+          <a class="dev-chip" href="/demo/elle/" target="_blank" rel="noopener" data-umami-event="demo-open" data-umami-event-stil="elle">Відкрити живий сайт ↗</a>
+        </div>
+        <div>
+          <h3><a href="/demo/elle/" target="_blank" rel="noopener" data-umami-event="demo-open" data-umami-event-stil="elle">Elle&#x27;s Beauty Studio</a></h3>
+          <div class="g-chips"><span>Кілька послуг</span><span>DE/RU</span><span>Ціни за майстрами</span></div>
+          <p class="g-who">Для студії преміум-класу: прайс за стилістами, правила скасування на видноті.</p>
+          <a class="btn-demo g-will" href="#contact" data-stil-pick="elle" data-stil-name="Elle&#x27;s Beauty Studio" data-umami-event="demo-will" data-umami-event-stil="elle">Хочу такий — з моїми фото →</a>
+        </div>
+      </div>
+      <div class="case has-img demo-slide" data-nische="naegel wimpern" role="group" aria-roledescription="slide" aria-label="5 з 8">
+        <div class="dev-wrap">
+          <a class="case-img dev" href="/demo/rose/" target="_blank" rel="noopener" data-umami-event="demo-open" data-umami-event-stil="rose"><span class="dev-lap"><span class="dev-scr"><img src="/images/shots/rose-d.webp" width="640" height="2000" alt="Головна сторінка концепт-сайту ROSÉ beauty space — приклад сайту для б’юті-студії в Дюссельдорфі" loading="lazy" decoding="async"></span></span><span class="dev-base"></span><span class="dev-ph"><span class="dev-scr"><img src="/images/shots/rose-m.webp" width="200" height="2666" alt="" loading="lazy" decoding="async"></span></span></a>
+          <a class="dev-chip" href="/demo/rose/" target="_blank" rel="noopener" data-umami-event="demo-open" data-umami-event-stil="rose">Відкрити живий сайт ↗</a>
+        </div>
+        <div>
+          <h3><a href="/demo/rose/" target="_blank" rel="noopener" data-umami-event="demo-open" data-umami-event-stil="rose">ROSÉ beauty space</a></h3>
+          <div class="g-chips"><span>Нігті, вії, брови</span><span>DE/RU</span><span>Анімація пелюсток</span></div>
+          <p class="g-who">Для ніжного, елегантного образу: послуги плитками, докладний прайс.</p>
+          <a class="btn-demo g-will" href="#contact" data-stil-pick="rose" data-stil-name="ROSÉ beauty space" data-umami-event="demo-will" data-umami-event-stil="rose">Хочу такий — з моїми фото →</a>
+        </div>
+      </div>
+      <div class="case has-img demo-slide" data-nische="multi naegel wimpern" role="group" aria-roledescription="slide" aria-label="6 з 8">
+        <div class="dev-wrap">
+          <a class="case-img dev" href="/demo/makova/" target="_blank" rel="noopener" data-umami-event="demo-open" data-umami-event-stil="makova"><span class="dev-lap"><span class="dev-scr"><img src="/images/shots/makova-d.webp" width="640" height="2000" alt="Головна сторінка концепт-сайту MAKOVA Art &amp; Beauty Studio — приклад сайту для б’юті-студії" loading="lazy" decoding="async"></span></span><span class="dev-base"></span><span class="dev-ph"><span class="dev-scr"><img src="/images/shots/makova-m.webp" width="200" height="2666" alt="" loading="lazy" decoding="async"></span></span></a>
+          <a class="dev-chip" href="/demo/makova/" target="_blank" rel="noopener" data-umami-event="demo-open" data-umami-event-stil="makova">Відкрити живий сайт ↗</a>
+        </div>
+        <div>
+          <h3><a href="/demo/makova/" target="_blank" rel="noopener" data-umami-event="demo-open" data-umami-event-stil="makova">MAKOVA</a></h3>
+          <div class="g-chips"><span>Багато послуг</span><span>DE/UA</span><span>Власний колірний стиль</span></div>
+          <p class="g-who">Для студії, де все в одному місці: нігті, масаж, брови, макіяж, майстер-класи.</p>
+          <a class="btn-demo g-will" href="#contact" data-stil-pick="makova" data-stil-name="MAKOVA" data-umami-event="demo-will" data-umami-event-stil="makova">Хочу такий — з моїми фото →</a>
+        </div>
+      </div>
+      <div class="case has-img demo-slide" data-nische="naegel" role="group" aria-roledescription="slide" aria-label="7 з 8">
+        <div class="dev-wrap">
+          <a class="case-img dev" href="/demo/feinschliff/" target="_blank" rel="noopener" data-umami-event="demo-open" data-umami-event-stil="feinschliff"><span class="dev-lap"><span class="dev-scr"><img src="/images/shots/feinschliff-d.webp" width="640" height="2000" alt="Головна сторінка демо-сайту Feinschliff — приклад сайту для нейл-студії" loading="lazy" decoding="async"></span></span><span class="dev-base"></span><span class="dev-ph"><span class="dev-scr"><img src="/images/shots/feinschliff-m.webp" width="200" height="2666" alt="" loading="lazy" decoding="async"></span></span></a>
+          <a class="dev-chip" href="/demo/feinschliff/" target="_blank" rel="noopener" data-umami-event="demo-open" data-umami-event-stil="feinschliff">Відкрити живий сайт ↗</a>
+        </div>
+        <div>
+          <h3><a href="/demo/feinschliff/" target="_blank" rel="noopener" data-umami-event="demo-open" data-umami-event-stil="feinschliff">Feinschliff</a></h3>
+          <div class="g-chips"><span>Нігті</span><span>DE</span><span>Просто й швидко</span></div>
+          <p class="g-who">Для майстрині, якій потрібен зрозумілий сайт: послуги, ціни, години роботи, запис.</p>
+          <a class="btn-demo g-will" href="#contact" data-stil-pick="feinschliff" data-stil-name="Feinschliff" data-umami-event="demo-will" data-umami-event-stil="feinschliff">Хочу такий — з моїми фото →</a>
+        </div>
+      </div>
+      <div class="case has-img demo-slide g-own" data-nische="all" role="group" aria-roledescription="slide" aria-label="8 з 8">
+        <div class="dev-wrap"><div class="case-img dev dev-empty" aria-hidden="true"><span class="dev-lap"><span class="dev-scr"><span class="g-frame">Ваша студія · ваші фото</span></span></span><span class="dev-base"></span><span class="dev-ph"><span class="dev-scr"><span class="g-frame">Ваша студія · ваші фото</span></span></span></div></div>
+        <div>
+          <h3>Тут може бути ваша студія</h3>
+          <p class="g-who">Безкоштовне демо за 2–3 дні — з фото з вашого Instagram. Сподобається — залишимо, ні — нічого не винні.</p>
+          <div class="g-acts"><a class="btn-demo g-will" href="#contact" data-stil-pick="eigene" data-stil-name="Власний дизайн" data-umami-event="demo-will" data-umami-event-stil="eigene">Замовити демо →</a><a class="g-wa" href="https://wa.me/380666578075?text=%D0%92%D1%96%D1%82%D0%B0%D1%8E%2C%20%D0%9E%D0%BB%D1%8E%21%20%D0%A5%D0%BE%D1%87%D1%83%20%D0%B1%D0%B5%D0%B7%D0%BA%D0%BE%D1%88%D1%82%D0%BE%D0%B2%D0%BD%D0%B5%20%D0%B4%D0%B5%D0%BC%D0%BE%20%D1%81%D0%B0%D0%B9%D1%82%D1%83.%20%D0%9C%D1%96%D0%B9%20Instagram%3A%20" target="_blank" rel="noopener" data-umami-event="demo-whatsapp" data-umami-event-wo="galerie">Написати в WhatsApp</a></div>
+        </div>
+      </div>
+    </div>
+    <button type="button" class="car-side car-prev" data-dir="-1" tabindex="-1" aria-hidden="true" hidden>&#8592;</button><button type="button" class="car-side car-next" data-dir="1" tabindex="-1" aria-hidden="true" data-umami-event="demo-karussell" title="Гортайте далі">&#8594;</button>
+    </div>
+    <div class="demo-dots" aria-hidden="true"></div>
+    </div>
+    <p class="g-note">Фото, відгуки й дані в прикладах — лише для зразка. Ваше демо я зберу з ваших фото.</p>
+    <div class="iba-wrap">
+      <p class="iba-cap">Ви надсилаєте посилання на Instagram — я роблю з нього сайт.</p>
+      <div class="iba" style="--p:50%"><img class="iba-a" src="/images/insta/jana-nachher.webp" width="600" height="1171" alt="" loading="lazy" decoding="async"><div class="iba-b"><img src="/images/insta/jana-vorher.webp" width="600" height="1171" alt="" loading="lazy" decoding="async"></div><span class="iba-l">Instagram</span><span class="iba-l r">Сайт</span><input type="range" min="0" max="100" value="50" aria-label="Порівняти Instagram і сайт"><div class="iba-knob" aria-hidden="true"></div></div>
+      <p class="iba-who">Справжній приклад: JANA NAILS &amp; Beauty, Дюссельдорф-Бенрат</p>
+    </div>
+  </div>
+</section>
+
 <section class="erfahrung" id="erfahrung">
   <div class="wrap">
     <div class="sec-label">Досвід</div>
@@ -1257,77 +1424,6 @@ article.post a.inl{color:#9A6424;text-decoration:underline;text-underline-offset
       </article>
     </div>
     <div class="sk-under"><span>Відгуки клієнтів — у моєму <a href="https://share.google/Fj5iyprSwlv8rUxlQ" target="_blank" rel="noopener" data-umami-event="erfahrung-google-profil">Google-профілі ↗</a></span><span>Назви та посилання на проєкти надсилаю на запит — за згодою клієнтів.</span></div>
-  </div>
-</section>
-
-<section class="beispiele" id="beispiele">
-  <div class="wrap">
-    <div class="sec-label">Приклади</div>
-    <div class="demo-car car-first" role="region" aria-roledescription="carousel" aria-label="Так може виглядати ваш сайт">
-    <div class="demo-head"><div><h2 class="sec-title">Так може виглядати ваш сайт</h2><p>Приклади сайтів для студій — щоб ви побачили стиль і структуру. Ваше демо я зберу з вашими фото. Гортайте пальцем або стрілками.</p></div><div class="demo-nav"><button type="button" class="demo-btn" data-dir="-1" aria-label="Попередній приклад" disabled>&#8592;</button><span class="demo-count" aria-live="polite"><b>1</b> / 7</span><button type="button" class="demo-btn" data-dir="1" aria-label="Наступний приклад" data-umami-event="demo-karussell">&#8594;</button></div></div>
-    <div class="car-view">
-    <div class="demo-track" tabindex="0">
-      <div class="case has-img demo-slide" role="group" aria-roledescription="slide" aria-label="1 з 7">
-        <a class="case-img dev" href="/demo/midna/" target="_blank" rel="noopener"><span class="dev-lap"><span class="dev-scr"><img src="/images/shots/midna-d.webp" width="640" height="2000" alt="Головна сторінка концепт-сайту Midna Nails — приклад сайту для нейл-студії з курсами" loading="lazy" decoding="async"></span></span><span class="dev-base"></span><span class="dev-ph"><span class="dev-scr"><img src="/images/shots/midna-m.webp" width="200" height="2666" alt="" loading="lazy" decoding="async"></span></span></a>
-        <div>
-        <div class="case-tag">Концепт · приклад сайту</div>
-        <h3><a href="/demo/midna/" target="_blank" rel="noopener">Midna Nails — концепт-сайт для нейл-студії з курсами</a></h3>
-        <p>Мідь і крем, у шапці вітер ворушить волосся. Ціни у два рівні, роботи, студія, команда, курси манікюру з програмою й часті запитання — німецькою та українською. Фото, цифри й дані — лише для прикладу.</p>
-        </div>
-      </div>
-      <div class="case has-img demo-slide" role="group" aria-roledescription="slide" aria-label="2 з 7">
-        <a class="case-img dev" href="/demo/lila/" target="_blank" rel="noopener"><span class="dev-lap"><span class="dev-scr"><img src="/images/shots/lila-d.webp" width="640" height="2000" alt="Головна сторінка концепт-сайту Studio Lila — приклад сайту для перукарки" loading="lazy" decoding="async"></span></span><span class="dev-base"></span><span class="dev-ph"><span class="dev-scr"><img src="/images/shots/lila-m.webp" width="200" height="2666" alt="" loading="lazy" decoding="async"></span></span></a>
-        <div>
-        <div class="case-tag">Концепт · приклад сайту</div>
-        <h3><a href="/demo/lila/" target="_blank" rel="noopener">Studio Lila — концепт-сайт для перукаря</a></h3>
-        <p>Ціни за довжиною волосся, галерея «до/після», запис у WhatsApp. Світлий дизайн, шрифти Cormorant і рукописний Allura, винний акцент — німецькою, українською та російською. Фото, відгуки й дані — лише для прикладу.</p>
-        </div>
-      </div>
-      <div class="case has-img demo-slide" role="group" aria-roledescription="slide" aria-label="3 з 7">
-        <a class="case-img dev" href="/demo/salbei/" target="_blank" rel="noopener"><span class="dev-lap"><span class="dev-scr"><img src="/images/shots/salbei-d.webp" width="640" height="2000" alt="Головна сторінка концепт-сайту SALBEI Studio &amp; Coworking — приклад сайту для студії з орендою робочих місць" loading="lazy" decoding="async"></span></span><span class="dev-base"></span><span class="dev-ph"><span class="dev-scr"><img src="/images/shots/salbei-m.webp" width="200" height="2666" alt="" loading="lazy" decoding="async"></span></span></a>
-        <div>
-        <div class="case-tag">Концепт · приклад сайту</div>
-        <h3><a href="/demo/salbei/" target="_blank" rel="noopener">SALBEI — студія манікюру з орендою робочих місць</a></h3>
-        <p>Дві аудиторії на одному сайті: клієнтки записуються на манікюр і педикюр, майстри орендують робоче місце — з цінами за день, тим, що входить, і правилами бронювання. Темно-зелений і шавлія, сучасні шрифти Jost і Manrope — німецькою та українською. Фото, відгуки й дані — лише для прикладу.</p>
-        </div>
-      </div>
-      <div class="case has-img demo-slide" role="group" aria-roledescription="slide" aria-label="4 з 7">
-        <a class="case-img dev" href="/demo/elle/" target="_blank" rel="noopener"><span class="dev-lap"><span class="dev-scr"><img src="/images/shots/elle-d.webp" width="640" height="2000" alt="Головна сторінка сайту-портфоліо Elle&#x27;s Beauty Studio — приклад сайту для б’юті-студії в Дюссельдорфі" loading="lazy" decoding="async"></span></span><span class="dev-base"></span><span class="dev-ph"><span class="dev-scr"><img src="/images/shots/elle-m.webp" width="200" height="2666" alt="" loading="lazy" decoding="async"></span></span></a>
-        <div>
-        <div class="case-tag">Кейс портфоліо · приклад сайту</div>
-        <h3><a href="/demo/elle/" target="_blank" rel="noopener">Elle&#x27;s Beauty Studio — сайт для б’юті-студії в центрі міста</a></h3>
-        <p>Темний графіт, золото й рожевий із пір’ям — образ студії преміум-класу. Манікюр, педикюр, вії, брови й перманент: прайс за майстринями, запис у WhatsApp із готовим текстом, правила скасування й запізнень на видноті, галерея робіт, відгуки та години роботи — німецькою й російською. Фото, відгуки й дані — лише для прикладу.</p>
-        </div>
-      </div>
-      <div class="case has-img demo-slide" role="group" aria-roledescription="slide" aria-label="5 з 7">
-        <a class="case-img dev" href="/demo/rose/" target="_blank" rel="noopener"><span class="dev-lap"><span class="dev-scr"><img src="/images/shots/rose-d.webp" width="640" height="2000" alt="Головна сторінка концепт-сайту ROSÉ beauty space — приклад сайту для б’юті-студії в Дюссельдорфі" loading="lazy" decoding="async"></span></span><span class="dev-base"></span><span class="dev-ph"><span class="dev-scr"><img src="/images/shots/rose-m.webp" width="200" height="2666" alt="" loading="lazy" decoding="async"></span></span></a>
-        <div>
-        <div class="case-tag">Концепт · приклад сайту</div>
-        <h3><a href="/demo/rose/" target="_blank" rel="noopener">ROSÉ beauty space — концепт-сайт для нігтів, вій і брів</a></h3>
-        <p>Спокійний тауп і графіт, елегантний шрифт Bodoni, арка з ранункулюсом і пелюстки, що падають. Послуги плитками, детальний прайс, студія, команда, галерея, відгуки й часті запитання — німецькою та російською. Фото, відгуки й дані — лише для прикладу.</p>
-        </div>
-      </div>
-      <div class="case has-img demo-slide" role="group" aria-roledescription="slide" aria-label="6 з 7">
-        <a class="case-img dev" href="/demo/makova/" target="_blank" rel="noopener"><span class="dev-lap"><span class="dev-scr"><img src="/images/shots/makova-d.webp" width="640" height="2000" alt="Головна сторінка концепт-сайту MAKOVA Art &amp; Beauty Studio — приклад сайту для б’юті-студії" loading="lazy" decoding="async"></span></span><span class="dev-base"></span><span class="dev-ph"><span class="dev-scr"><img src="/images/shots/makova-m.webp" width="200" height="2666" alt="" loading="lazy" decoding="async"></span></span></a>
-        <div>
-        <div class="case-tag">Концепт · приклад сайту</div>
-        <h3><a href="/demo/makova/" target="_blank" rel="noopener">MAKOVA — концепт-сайт для б’юті-студії</a></h3>
-        <p>Студія з багатьма послугами на одній сторінці: нігті, педикюр, масаж, брови й вії, макіяж і майстер-класи. Прайс за категоріями, галерея, команда, студія та години роботи — німецькою й українською. Власна кольорова концепція: бордо, крем і маки. Фото, відгуки й дані — лише для прикладу.</p>
-        </div>
-      </div>
-      <div class="case has-img demo-slide" role="group" aria-roledescription="slide" aria-label="7 з 7">
-        <a class="case-img dev" href="/demo/feinschliff/" target="_blank" rel="noopener"><span class="dev-lap"><span class="dev-scr"><img src="/images/shots/feinschliff-d.webp" width="640" height="2000" alt="Головна сторінка демо-сайту Feinschliff — приклад сайту для нейл-студії" loading="lazy" decoding="async"></span></span><span class="dev-base"></span><span class="dev-ph"><span class="dev-scr"><img src="/images/shots/feinschliff-m.webp" width="200" height="2666" alt="" loading="lazy" decoding="async"></span></span></a>
-        <div>
-        <div class="case-tag">Демо · приклад сайту</div>
-        <h3><a href="/demo/feinschliff/" target="_blank" rel="noopener">Feinschliff — приклад сайту для нейл-студії</a></h3>
-        <p>Так може виглядати сайт студії: послуги й ціни, студія, команда, години роботи та запис, зручно на смартфоні. Фото, відгуки й дані — лише для прикладу.</p>
-        </div>
-      </div>
-    </div>
-    <button type="button" class="car-side car-prev" data-dir="-1" tabindex="-1" aria-hidden="true" hidden>&#8592;</button><button type="button" class="car-side car-next" data-dir="1" tabindex="-1" aria-hidden="true" data-umami-event="demo-karussell" title="Гортайте далі">&#8594;</button>
-    </div>
-    <div class="demo-dots" aria-hidden="true"><i class="on"></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
-    </div>
   </div>
 </section>
 
@@ -1500,6 +1596,7 @@ article.post a.inl{color:#9A6424;text-decoration:underline;text-underline-offset
       <details class="talk"><summary><span class="tk-q">«У мене немає часу цим займатися»</span></summary><p class="tk-a">Від вас — близько години: відповісти на запитання й надіслати фото. Решту роблю я.</p></details>
       <details class="talk"><summary><span class="tk-q">«Мені нічого показати на сайті»</span></summary><p class="tk-a">Вистачить послуг, цін, адреси та 6–10 фото ваших робіт. Почнемо з цього.</p></details>
       <details class="talk"><summary><span class="tk-q">«Це дорого»</span></summary><p class="tk-a">Сайт із Google-профілем — 550 € один раз, без щомісячної плати за конструктор. Порахуйте, скільки годин на місяць ви витрачаєте на запис і питання в переписці: сайт бере це на себе.</p></details>
+      <details class="talk"><summary><span class="tk-q">«ШІ зробить мені сайт за 5 хвилин! Навіщо мені ви?»</span></summary><p class="tk-a">А гель-лак можна купити й зробити манікюр удома 😉 ШІ — мій інструмент, як пензель у художника. Важливо, чиї руки його тримають.</p></details>
       <details class="talk"><summary><span class="tk-q">«А Impressum — це взагалі обов&#x27;язково?»</span></summary><p class="tk-a">Так, у Німеччині це обов&#x27;язково для будь-якого комерційного сайту, навіть маленького. Коротко поясню, що це, і зроблю Impressum і Datenschutz за перевіреним генератором для вашої ситуації, зокрема для Kleinunternehmer. Юридичних консультацій я не даю.</p></details>
       <details class="talk"><summary><span class="tk-q">Чи можна подарувати сайт?</span></summary><p class="tk-a">Так. Сертифікат на 100 € — це Сайт-старт для подруги: одна сторінка з її роботами, послугами й контактами, перший місяць розміщення включено. Діє 3 роки, його можна передати. <a class="inl" href="#geschenk">Детальніше →</a></p></details>
       <details class="talk"><summary><span class="tk-q">Демо справді безкоштовне?</span></summary><p class="tk-a">Так. Я збираю демо за 2–3 робочі дні. Якщо не сподобається — видаляю, ви нічого не винні. Платите лише за сайт, який замовили, за рахунком після виконання.</p></details>
@@ -1632,6 +1729,8 @@ article.post a.inl{color:#9A6424;text-decoration:underline;text-underline-offset
       <div class="form-row"><label for="f-city">Місто <span class="req" aria-hidden="true">*</span></label><input id="f-city" name="city" type="text" autocomplete="address-level2" required maxlength="200" placeholder="Наприклад: Düsseldorf-Benrath"></div>
       <div class="form-row"><label for="f-contact">WhatsApp або e-mail <span class="req" aria-hidden="true">*</span></label><input id="f-contact" name="contact" type="text" autocomplete="email" required maxlength="200" placeholder="Куди надіслати демо"></div>
       <div class="form-row"><label for="f-name">Ім&#x27;я (необов&#x27;язково)</label><input id="f-name" name="name" type="text" autocomplete="name" maxlength="200" placeholder="Ваше ім&#x27;я"></div>
+      <input type="hidden" name="stil" value="">
+      <div class="form-termin form-stil" id="kform-stil" hidden><span><b>Обраний стиль:</b> <span class="fs-val"></span> · <a href="#beispiele">змінити</a></span><button type="button" aria-label="Прибрати стиль">&times;</button></div>
       <input type="hidden" name="termin" value="">
       <div class="form-termin" id="kform-termin" hidden><span><b>Бажаний час:</b> <span class="ft-val"></span><em>Я підтверджу зустріч на e-mail.</em></span><button type="button" aria-label="Скасувати вибір">&times;</button></div>
       <div class="hp" aria-hidden="true"><label for="f-web">Website</label><input id="f-web" name="website" type="text" tabindex="-1" autocomplete="off"></div>
@@ -1677,12 +1776,12 @@ article.post a.inl{color:#9A6424;text-decoration:underline;text-underline-offset
     if(!ig||!city||!okC){st.className='form-status err';st.textContent="Будь ласка, вкажіть Instagram, місто та WhatsApp або e-mail.";(!ig?E['instagram']:!city?E['city']:E['contact']).focus();return;}
     btn.disabled=true;btn.textContent="Надсилаю…";st.className='form-status';st.textContent='';
     var tr=E['termin']?E['termin'].value:'';
-    var data={kind:'demo',instagram:ig,city:city,contact:c,name:n,termin:tr,website:E['website'].value,lang:"uk",page:location.pathname,ms:Date.now()-t0};
+    var data={kind:'demo',instagram:ig,city:city,contact:c,name:n,termin:tr,stil:(E['stil']?E['stil'].value:''),website:E['website'].value,lang:"uk",page:location.pathname,ms:Date.now()-t0};
     var ctl=window.AbortController?new AbortController():null, tm=setTimeout(function(){if(ctl)ctl.abort();},15000);
     fetch(f.action,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(data),signal:ctl?ctl.signal:undefined})
       .then(function(r){clearTimeout(tm);return r.json().catch(function(){return {};}).then(function(j){if(!r.ok||!j.ok)throw 0;});})
       .then(function(){f.hidden=true;ok.hidden=false;ok.focus();track('demo-form-gesendet');track('formular-gesendet');})
-      .catch(function(){clearTimeout(tm);fail('Instagram: '+ig+'\nStadt: '+city+'\nKontakt: '+c+(n?'\nName: '+n:'')+(tr?'\nTermin: '+tr:''));});
+      .catch(function(){clearTimeout(tm);fail('Instagram: '+ig+'\nStadt: '+city+'\nKontakt: '+c+(n?'\nName: '+n:'')+(tr?'\nTermin: '+tr:'')+(E['stil']&&E['stil'].value?'\nStil: '+E['stil'].value:''));});
   });
 })();
 </script>
@@ -1779,19 +1878,43 @@ document.addEventListener('keydown',function(e){if(e.key==='Escape')set(false);}
 window.addEventListener('resize',function(){if(window.innerWidth>980)set(false);});})();
 </script>
 <script>
-(function(){document.querySelectorAll('.demo-car').forEach(function(car){
-var tr=car.querySelector('.demo-track'),sl=tr.querySelectorAll('.demo-slide'),bt=car.querySelectorAll('[data-dir]'),
-dots=car.querySelectorAll('.demo-dots i'),cnt=car.querySelector('.demo-count b'),nx=car.querySelector('.car-next');if(sl.length<2)return;
+(function(){
+/* Karussell mit Filter: Zähler und Punkte zählen nur sichtbare Folien */
+document.querySelectorAll('.demo-car').forEach(function(car){
+var tr=car.querySelector('.demo-track');if(!tr)return;
+var bt=car.querySelectorAll('[data-dir]'),dw=car.querySelector('.demo-dots'),cnt=car.querySelector('.demo-count b'),tot=car.querySelector('.demo-count i'),
+nx=car.querySelector('.car-next'),of=car.getAttribute('data-of')||'/',fl=car.querySelector('.g-filter'),sl=[],dots=[];
 function cur(){var x=tr.scrollLeft,b=0,d=1e9;sl.forEach(function(s,i){var v=Math.abs(s.offsetLeft-tr.offsetLeft-x);if(v<d){d=v;b=i;}});
-if(tr.scrollLeft+tr.clientWidth>=tr.scrollWidth-4)b=sl.length-1;return b;}
-function upd(){var i=cur(),last=sl.length-1;bt.forEach(function(b){var f=+b.dataset.dir<0?i===0:i===last;
+if(sl.length&&tr.scrollLeft+tr.clientWidth>=tr.scrollWidth-4)b=sl.length-1;return b;}
+function upd(){if(!sl.length)return;var i=cur(),last=sl.length-1;bt.forEach(function(b){var f=+b.dataset.dir<0?i===0:i===last;
 if(b.classList.contains('car-side'))b.hidden=f;else b.disabled=f;});if(cnt)cnt.textContent=i+1;
-if(i>0&&nx)nx.classList.add('used');dots.forEach(function(d,k){d.classList.toggle('on',k===i);});}
-function go(i){i=Math.max(0,Math.min(sl.length-1,i));tr.scrollTo({left:sl[i].offsetLeft-tr.offsetLeft});}
+if(i>0&&nx)nx.classList.add('used');Array.prototype.forEach.call(dots,function(d,k){d.classList.toggle('on',k===i);});}
+function rebuild(){sl=Array.prototype.filter.call(tr.querySelectorAll('.demo-slide'),function(s){return !s.hidden;});
+if(dw){dw.innerHTML='';sl.forEach(function(){dw.appendChild(document.createElement('i'));});dots=dw.querySelectorAll('i');}
+if(tot)tot.textContent=sl.length;sl.forEach(function(s,k){s.setAttribute('aria-label',(k+1)+' '+of+' '+sl.length);});upd();}
+function go(i){if(!sl.length)return;i=Math.max(0,Math.min(sl.length-1,i));tr.scrollTo({left:sl[i].offsetLeft-tr.offsetLeft});}
 bt.forEach(function(b){b.addEventListener('click',function(){go(cur()+(+b.dataset.dir));});});
 tr.addEventListener('keydown',function(e){if(e.target!==tr)return;if(e.key==='ArrowRight'){e.preventDefault();go(cur()+1);}if(e.key==='ArrowLeft'){e.preventDefault();go(cur()-1);}});
 var t;tr.addEventListener('scroll',function(){clearTimeout(t);t=setTimeout(upd,60);},{passive:true});
-window.addEventListener('resize',upd);upd();});})();
+if(fl)fl.addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;var n=b.dataset.nische;
+fl.querySelectorAll('button').forEach(function(x){x.setAttribute('aria-pressed',x===b?'true':'false');});
+tr.querySelectorAll('.demo-slide').forEach(function(s){var ns=' '+(s.dataset.nische||'')+' ';s.hidden=!(n==='all'||ns===' all '||ns.indexOf(' '+n+' ')>-1);});
+var sv=tr.style.scrollBehavior;tr.style.scrollBehavior='auto';tr.scrollLeft=0;tr.style.scrollBehavior=sv;rebuild();});
+window.addEventListener('resize',upd);rebuild();});
+/* «So eine»: Stil ins Formular */
+var f=document.getElementById('kform'),chip=document.getElementById('kform-stil');
+function setStil(slug,name){if(!f||!f.elements['stil'])return;f.elements['stil'].value=slug||'';
+if(chip){chip.querySelector('.fs-val').textContent=name||'';chip.hidden=!slug;}}
+document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('[data-stil-pick]');if(a)setStil(a.getAttribute('data-stil-pick'),a.getAttribute('data-stil-name'));});
+if(chip)chip.querySelector('button').addEventListener('click',function(){setStil('','');});
+try{var q=new URLSearchParams(location.search),s=(q.get('utm_content')||'').replace(/[^a-z-]/g,'');
+if(q.get('utm_source')==='demo'&&s){var el=document.querySelector('[data-stil-pick="'+s+'"]');if(el)setStil(s,el.getAttribute('data-stil-name'));}}catch(_){}
+/* Live-Bildschirm: Pause beim Antippen */
+document.querySelectorAll('.case-img.dev').forEach(function(d){var h;d.addEventListener('touchstart',function(){d.classList.add('hold');clearTimeout(h);h=setTimeout(function(){d.classList.remove('hold');},4000);},{passive:true});});
+/* Instagram → Webseite */
+document.querySelectorAll('.iba').forEach(function(b){var i=b.querySelector('input'),sent=false;if(!i)return;
+i.addEventListener('input',function(){b.style.setProperty('--p',i.value+'%');if(!sent){sent=true;try{window.umami&&umami.track('insta-vorher-nachher')}catch(_){}}});});
+})();
 </script>
 <script>
 (function(){var p=document.getElementById('pv'),i=document.getElementById('pv-in'),n=document.getElementById('pv-name');if(!p||!i||!n)return;

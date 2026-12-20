@@ -67,6 +67,13 @@ git push
 | `geschenk-umschlag` | нажатие на конверт в блоке #geschenk |
 | `geschenk-whatsapp` / `geschenk-direct` | кнопки «Написать „ПОДАРОК“» в WhatsApp / Instagram Direct |
 | `geschenk-cta` | «Оплатить сертификат · 100 €» (появится, когда в `GIFT_LINK` будет ссылка Stripe) |
+| `demo-karussell` | стрелка карусели примеров (#beispiele) |
+| `demo-open` (+ `stil`) | 20.12: открыли живое демо из галереи (картинка, название или чип «Открыть живой сайт») |
+| `demo-will` (+ `stil`) | 20.12: «Хочу такой — с моими фото» в слайде; `stil=eigene` — «Заказать демо» на последнем слайде |
+| `demo-filter` (+ `nische`: all/naegel/haare/wimpern/multi) | 20.12: фильтр по нише над каруселью |
+| `demo-whatsapp` (+ `wo=galerie`) | 20.12: «Написать в WhatsApp» на последнем слайде галереи |
+| `demo-page-will` (+ `stil`) | 20.12: кнопка «So eine Webseite möchte ich →» в плашке внизу страницы /demo/… |
+| `insta-vorher-nachher` | 20.12: подвинули ползунок «Instagram → сайт» (раз за визит) |
 
 
 ## Обновление Worker 17.12.2026 — форма «Бесплатное демо»
@@ -75,3 +82,9 @@ git push
 2. Выделить весь код (Ctrl+A) → вставить содержимое `_worker/kontakt.js` → **Deploy**.
 3. Переменные (BREVO_API_KEY, TO_EMAIL, FROM_EMAIL) не трогать.
 4. Проверка после публикации сайта: заявка демо с телефона → письмо «[Website] Demo: …» в Gmail.
+
+
+## Обновление Worker 20.12.2026 — стиль из галереи
+В заявку демо добавлено поле `stil` (какой пример выбрала клиентка). В письме строка «GEWÄHLTER STIL: midna → ссылка на демо», в теме «· Stil: midna».
+1. Cloudflare → Workers & Pages → `kontakt` → **Edit code** → вставить весь `_worker/kontakt.js` → **Deploy** (до push сайта или сразу после — старый Worker поле просто игнорирует).
+2. Проверка: на сайте нажать «Хочу такой» у любого примера → отправить форму → в письме есть строка со стилем.

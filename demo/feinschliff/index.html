@@ -16,6 +16,7 @@
 <link rel="preload" as="font" type="font/woff2" href="fonts/fraunces-latin.woff2" crossorigin>
 <link rel="stylesheet" href="css/fonts.css">
 <link rel="stylesheet" href="css/style.css">
+<!-- op-umami --><script defer src="https://cloud.umami.is/script.js" data-website-id="fe1a89e7-ba92-4d19-99cf-5949bb100cdd" data-domains="olhapolishchuk.de" data-do-not-track="true"></script><!-- /op-umami -->
 </head>
 <body>
 <div class="demo-bar">Demo-Entwurf · Beispiel-Webseite · Namen, Preise &amp; Kontakt sind Platzhalter</div>
@@ -55,5 +56,19 @@ form.addEventListener('submit', e => {
 });
 document.getElementById('termin-again').addEventListener('click', () => { done.hidden = true; form.hidden = false; });
 </script>
+<!-- op-demo-bar --><style>
+#op-demo-bar{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:12px 18px;background:#1E2A4A;color:#fff;font:15px/1.4 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;padding:22px 16px 72px;text-align:center}
+#op-demo-bar a{color:#fff}
+#op-demo-bar .op-l{text-decoration:underline;text-underline-offset:3px}
+#op-demo-bar .op-b{display:inline-flex;align-items:center;min-height:46px;padding:11px 22px;border-radius:8px;background:#D48B3A;font-weight:700;text-decoration:none}
+#op-demo-bar .op-b:hover{background:#E0A05A}
+</style>
+<div id="op-demo-bar" data-stil="feinschliff"><span><span class="op-t"></span> <a class="op-l" href="/"></a></span><a class="op-b" href="/" data-umami-event="demo-page-will" data-umami-event-stil="feinschliff"></a></div>
+<script>(function(){var b=document.getElementById('op-demo-bar');if(!b)return;var s=b.getAttribute('data-stil'),
+T={de:['Entwurf · Demo von','So eine Webseite möchte ich →','/'],ru:['Черновик · демо от','Хочу такой же сайт →','/ru/'],uk:['Чернетка · демо від','Хочу такий самий сайт →','/uk/']};
+function ap(){var l=(document.documentElement.lang||'de').slice(0,2).toLowerCase();if(l==='ua')l='uk';var x=T[l]||T.de,
+q='?utm_source=demo&utm_medium=demo-bar&utm_content='+s+'#contact';b.querySelector('.op-t').textContent=x[0];
+var a=b.querySelector('.op-l');a.textContent='olhapolishchuk.de';a.href=x[2]+q;var c=b.querySelector('.op-b');c.textContent=x[1];c.href=x[2]+q;}
+ap();if(window.MutationObserver)new MutationObserver(ap).observe(document.documentElement,{attributes:true,attributeFilter:['lang']});})();</script><!-- /op-demo-bar -->
 </body>
 </html>
