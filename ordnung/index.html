@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ordnung — учёт для самозанятых</title>
+<meta name="description" content="Приложение на русском для самозанятых в Германии: доходы, чеки, Rechnung и цифры для отчёта EKS в Jobcenter. Запишитесь, чтобы попробовать первой.">
+<meta name="robots" content="noindex">
+<style>
+@font-face{font-family:'Inter';font-style:normal;font-weight:400;font-display:swap;src:url(/fonts/inter-latin-400-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:'Inter';font-style:normal;font-weight:400;font-display:swap;src:url(/fonts/inter-cyrillic-400-normal.woff2) format('woff2');unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}
+@font-face{font-family:'Inter';font-style:normal;font-weight:500;font-display:swap;src:url(/fonts/inter-latin-500-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:'Inter';font-style:normal;font-weight:500;font-display:swap;src:url(/fonts/inter-cyrillic-500-normal.woff2) format('woff2');unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}
+@font-face{font-family:'Inter';font-style:normal;font-weight:600;font-display:swap;src:url(/fonts/inter-latin-600-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:'Inter';font-style:normal;font-weight:600;font-display:swap;src:url(/fonts/inter-cyrillic-600-normal.woff2) format('woff2');unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}
+@font-face{font-family:'Inter Tight';font-style:normal;font-weight:600;font-display:swap;src:url(/fonts/inter-tight-latin-600-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:'Inter Tight';font-style:normal;font-weight:600;font-display:swap;src:url(/fonts/inter-tight-cyrillic-600-normal.woff2) format('woff2');unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}
+@font-face{font-family:'Inter Tight';font-style:normal;font-weight:700;font-display:swap;src:url(/fonts/inter-tight-latin-700-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:'Inter Tight';font-style:normal;font-weight:700;font-display:swap;src:url(/fonts/inter-tight-cyrillic-700-normal.woff2) format('woff2');unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0c1714);--ink:light-dark(#0f1f1b,#e8efe9);--soft:light-dark(#4a5d57,#a9bab3);--deep:#00463c;--deep2:light-dark(#00463c,#0a2e27);--lime:#e6f5c8;--coral:#ff6f59;--line:light-dark(#dce6e1,#22332d);--card:light-dark(#f4f8f5,#13231f)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:24px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.55 Inter,system-ui,-apple-system,"Segoe UI",sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Inter Tight",Inter,system-ui,sans-serif;line-height:1.08;margin:0}
+h2{font-size:clamp(28px,4vw,40px);margin-bottom:18px}
+.band{padding-block:clamp(36px,5vw,72px);padding-inline:max(5vw,16px)}
+.wrap{max-width:1180px;margin:0 auto}
+a{color:inherit}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 24px;border-radius:12px;background:var(--lime);color:#00332b;font-weight:600;text-decoration:none;border:0;font-size:16px;cursor:pointer}
+.btn:focus-visible,input:focus-visible,label:focus-within{outline:3px solid var(--coral);outline-offset:2px}
+.small{font-size:14px;color:var(--soft)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+<script defer src="https://cloud.umami.is/script.js" data-website-id="fe1a89e7-ba92-4d19-99cf-5949bb100cdd" data-domains="olhapolishchuk.de" data-do-not-track="true"></script>
+</head>
+<body>
+
+<style>
+.hero{background:var(--deep2);color:#f2f8f1}
+.top{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:clamp(28px,5vw,56px)}
+.logo{font-family:"Inter Tight",sans-serif;font-weight:700;font-size:24px;display:flex;align-items:center;gap:10px}
+.logo i{width:28px;height:28px;border-radius:8px;background:var(--lime);display:inline-grid;place-items:center;font-style:normal;color:#00463c;font-size:17px}
+.top span{font-size:14px;opacity:.8}
+.hgrid{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:clamp(24px,5vw,64px);align-items:center}
+.hero h1{font-size:clamp(34px,5.2vw,54px);margin-bottom:20px}
+.hero p.lead{font-size:clamp(17px,1.8vw,19px);max-width:34em;color:#d5e6dc;margin:0 0 28px}
+.hero .note{margin-top:16px;font-size:14px;color:#bcd3c7;max-width:30em}
+.phone{justify-self:center;width:min(310px,100%);aspect-ratio:9/18.5;border-radius:40px;background:#0b0f0e;padding:12px;box-shadow:0 30px 60px rgba(0,0,0,.35),inset 0 0 0 2px #2b3532}
+.scr{height:100%;border-radius:30px;background:#fbfdfb;color:#10201c;padding:22px 16px 16px;display:flex;flex-direction:column;gap:12px;overflow:hidden;font-size:13px}
+.scr .bar{display:flex;justify-content:space-between;font-weight:600;font-size:13px}
+.sum{background:#00463c;color:#fff;border-radius:18px;padding:14px}
+.sum b{display:block;font:700 26px/1.1 "Inter Tight",sans-serif;margin:4px 0}
+.sum div{display:flex;justify-content:space-between;font-size:12.5px;color:#cfe5d8}
+.limit{height:6px;border-radius:9px;background:#2f6a5f;margin-top:8px;overflow:hidden}.limit i{display:block;height:100%;width:38%;background:var(--lime)}
+.row{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:9px 0;border-bottom:1px solid #e3ebe6}
+.row small{display:block;color:#62746e;font-size:11.5px}
+.plus{color:#00865f;font-weight:600}.minus{color:#c2412d;font-weight:600}
+.eks{margin-top:auto;background:var(--lime);color:#00332b;border-radius:14px;text-align:center;padding:12px;font-weight:600}
+.cap{text-align:center;font-size:13px;color:#bcd3c7;margin-top:10px}
+@media(max-width:760px){.hgrid{grid-template-columns:1fr}.phone{width:min(280px,80%)}}
+</style>
+<header class="band hero">
+  <div class="wrap">
+    <div class="top"><div class="logo"><i>✓</i>Ordnung</div><span>приложение в разработке · от Ольги Полищук</span></div>
+    <div class="hgrid">
+      <div>
+        <h1>Чеки, счета и отчёт для Jobcenter — в одном телефоне</h1>
+        <p class="lead">Простой учёт на русском для тех, кто открыл Gewerbe в Германии. Сфотографировали чек — он уже в нужной строке. Цифры для EKS готовы, когда Jobcenter их просит.</p>
+        <a class="btn" href="#zapis">Хочу попробовать бесплатно</a>
+        <p class="note">Сейчас я собираю список тех, кому это нужно. Если желающих наберётся достаточно, первые 25 получат бесплатный доступ на 3 месяца.</p>
+      </div>
+      <div>
+        <div class="phone" aria-label="Пример экрана приложения">
+          <div class="scr">
+            <div class="bar"><span>Декабрь 2026</span><span>RU</span></div>
+            <div class="sum">Остаётся после расходов
+              <b>1 054,60 €</b>
+              <div><span>Доход 1 240,00 €</span><span>Расходы 185,40 €</span></div>
+              <div class="limit" title="Лимит Kleinunternehmer"><i></i></div>
+              <div><span>Лимит § 19 UStG</span><span>9 480 из 25 000 €</span></div>
+            </div>
+            <div class="row"><span>Маникюр, 3 клиентки<small>Доход · наличные</small></span><span class="plus">+105,00</span></div>
+            <div class="row"><span>Гель-лаки<small>Чек · материалы</small></span><span class="minus">−42,90</span></div>
+            <div class="row"><span>Rechnung № 2026-014<small>Счёт отправлен · оплачен</small></span><span class="plus">+250,00</span></div>
+            <div class="row"><span>Реклама Instagram<small>Чек · реклама</small></span><span class="minus">−20,00</span></div>
+            <div class="eks">Показать цифры для EKS</div>
+          </div>
+        </div>
+        <p class="cap">Пример экрана, цифры выдуманы</p>
+      </div>
+    </div>
+  </div>
+</header>
+
+<style>
+.pain{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px}
+.pain div{background:var(--card);border-radius:16px;padding:20px;border-left:4px solid var(--coral)}
+.pain b{display:block;font:600 18px/1.3 "Inter Tight",sans-serif;margin-bottom:6px}
+.pain p{margin:0;color:var(--soft);font-size:15.5px}
+</style>
+<section class="band">
+  <div class="wrap">
+    <h2>Знакомо?</h2>
+    <div class="pain">
+      <div><b>Коробка чеков</b><p>Чеки копятся в сумке и на кухне. Какой куда относится, вспоминаешь через полгода.</p></div>
+      <div><b>Rechnung на немецком</b><p>Каждый раз ищешь старый файл, меняешь номер и боишься что-то забыть.</p></div>
+      <div><b>Отчёт EKS для Jobcenter</b><p>Десятки строк, непонятные формулировки и сроки, которые нельзя пропустить.</p></div>
+      <div><b>Лимит Kleinunternehmer</b><p>Сколько уже заработано за год и когда пора к Steuerberater — неизвестно.</p></div>
+    </div>
+  </div>
+</section>
+
+<style>
+.how{background:var(--deep2);color:#f2f8f1}
+.steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin:8px 0 30px}
+.steps div{border-top:3px solid var(--lime);padding-top:14px}
+.steps b{display:block;font:700 34px/1 "Inter Tight",sans-serif;color:var(--lime);margin-bottom:8px}
+.steps p{margin:0;color:#d5e6dc}
+.feat{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:10px 28px;padding:0;margin:0;list-style:none}
+.feat li{padding-left:28px;position:relative;color:#e4efe7}
+.feat li::before{content:"✓";position:absolute;left:0;color:var(--lime);font-weight:700}
+@media(max-width:700px){.steps{grid-template-columns:1fr}}
+</style>
+<section class="band how">
+  <div class="wrap">
+    <h2>Как это будет работать</h2>
+    <div class="steps">
+      <div><b>1</b><p>Фотографируете чек или вносите доход — 10 секунд, прямо после клиентки.</p></div>
+      <div><b>2</b><p>Приложение относит запись к нужной категории: материалы, реклама, телефон, поездки.</p></div>
+      <div><b>3</b><p>Когда нужен отчёт, суммы уже разложены по строкам EKS и для годовой декларации.</p></div>
+    </div>
+    <ul class="feat">
+      <li>Интерфейс на русском и украинском</li>
+      <li>Rechnung на немецком в один клик, с пометкой о § 19 UStG</li>
+      <li>Счётчик лимита Kleinunternehmer за год</li>
+      <li>Напоминания о сроках отчётов</li>
+      <li>Работает в телефоне, ставится прямо из браузера</li>
+      <li>Выгрузка для Steuerberater</li>
+    </ul>
+  </div>
+</section>
+
+<style>
+.who{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(20px,4vw,56px)}
+.who p{margin:0 0 12px;max-width:36em}
+.disc{background:var(--card);border-radius:16px;padding:20px;font-size:15px;color:var(--soft);align-self:start}
+@media(max-width:700px){.who{grid-template-columns:1fr}}
+</style>
+<section class="band">
+  <div class="wrap who">
+    <div>
+      <h2>Кто это делает</h2>
+      <p>Меня зовут Оля. Я программист по образованию, с 2022 года живу в Дюссельдорфе и сама работаю как Kleinunternehmerin.</p>
+      <p>Учёт для Jobcenter я веду сама и знаю, сколько вечеров уходит на чеки и строки EKS. Поэтому хочу сделать инструмент, которого мне самой не хватало.</p>
+    </div>
+    <p class="disc">Ordnung — инструмент для учёта, а не налоговая или юридическая консультация. Он помогает собрать цифры, а за советом по налогам по-прежнему стоит обращаться к Steuerberater или в Jobcenter.</p>
+  </div>
+</section>
+
+<style>
+.form{background:var(--deep2);color:#f2f8f1}
+.fgrid{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(24px,5vw,64px)}
+.form .intro p{color:#d5e6dc;margin:0 0 12px}
+form{background:var(--bg);color:var(--ink);border-radius:20px;padding:clamp(18px,3vw,30px);display:grid;gap:18px}
+fieldset{border:0;padding:0;margin:0;display:grid;gap:8px}
+legend,.lab{font-weight:600;margin-bottom:6px;padding:0}
+.opts{display:flex;flex-wrap:wrap;gap:8px}
+.opts label{display:flex;align-items:center;gap:8px;min-height:44px;padding:8px 14px;border:1px solid var(--line);border-radius:12px;cursor:pointer;font-size:15.5px}
+.opts input{width:18px;height:18px;accent-color:#00865f;margin:0}
+.opts label:has(input:checked){border-color:#00865f;background:var(--card)}
+input[type=text],input[type=email]{width:100%;min-height:48px;padding:10px 14px;font:16px Inter,system-ui,sans-serif;border:1px solid var(--line);border-radius:12px;background:var(--bg);color:var(--ink)}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px}
+.agree{display:flex;gap:10px;align-items:flex-start;font-size:14.5px;color:var(--soft)}
+.agree input{width:20px;height:20px;margin-top:2px;accent-color:#00865f;flex:none}
+form .btn{background:#00463c;color:#fff;width:100%}
+.hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+#msg{margin:0;font-weight:500}
+#msg.ok{color:#00865f}#msg.err{color:#c2412d}
+@media(max-width:760px){.fgrid,.two{grid-template-columns:1fr}}
+</style>
+<section class="band form" id="zapis">
+  <div class="wrap fgrid">
+    <div class="intro">
+      <h2>Записаться в лист ожидания</h2>
+      <p>Четыре коротких вопроса — меньше минуты. Ваши ответы помогут решить, делать ли приложение и с чего начать.</p>
+      <p>Я напишу вам один раз, когда будет готова первая версия. Без рассылок и рекламы.</p>
+    </div>
+    <form id="f" novalidate>
+      <fieldset>
+        <legend>Что для вас сложнее всего?</legend>
+        <div class="opts" id="pain">
+          <label><input type="checkbox" id="p1" value="чеки"> Чеки и расходы</label>
+          <label><input type="checkbox" id="p2" value="rechnung"> Rechnung</label>
+          <label><input type="checkbox" id="p3" value="eks"> Отчёт EKS</label>
+          <label><input type="checkbox" id="p4" value="limit"> Лимит § 19</label>
+          <label><input type="checkbox" id="p5" value="deklaration"> Годовая декларация</label>
+        </div>
+      </fieldset>
+      <fieldset>
+        <legend>Ваша ситуация</legend>
+        <div class="opts">
+          <label><input type="radio" name="status" id="s1" value="gewerbe+jobcenter"> Gewerbe и Bürgergeld</label>
+          <label><input type="radio" name="status" id="s2" value="gewerbe"> Только Gewerbe</label>
+          <label><input type="radio" name="status" id="s3" value="plane"> Собираюсь открыть</label>
+        </div>
+      </fieldset>
+      <fieldset>
+        <legend>Сколько вы готовы платить в месяц?</legend>
+        <div class="opts">
+          <label><input type="radio" name="preis" id="r1" value="0"> Только бесплатно</label>
+          <label><input type="radio" name="preis" id="r2" value="bis5"> До 5 €</label>
+          <label><input type="radio" name="preis" id="r3" value="5-10"> 5–10 €</label>
+          <label><input type="radio" name="preis" id="r4" value="10plus"> Больше 10 €, если сэкономит время</label>
+        </div>
+      </fieldset>
+      <div class="two">
+        <div><label class="lab" for="contact">E-mail, Telegram или WhatsApp *</label><input type="text" id="contact" autocomplete="email" placeholder="anna@mail.de или @anna"></div>
+        <div><label class="lab" for="name">Имя (необязательно)</label><input type="text" id="name" autocomplete="given-name"></div>
+      </div>
+      <div class="hp" aria-hidden="true"><label for="website">Website</label><input type="text" id="website" tabindex="-1" autocomplete="off"></div>
+      <label class="agree"><input type="checkbox" id="ok"> <span>Даю согласие, что Ольга Полищук сохранит мои ответы и контакт, чтобы написать мне о запуске. Подробнее — в <a href="https://olhapolishchuk.de/datenschutz.html">Datenschutz</a>.</span></label>
+      <button class="btn" type="submit" id="send">Записаться</button>
+      <p id="msg" role="status" aria-live="polite"></p>
+    </form>
+  </div>
+</section>
+
+<style>
+footer{padding:24px max(5vw,16px);font-size:14px;color:var(--soft);display:flex;gap:18px;flex-wrap:wrap;justify-content:space-between}
+</style>
+<footer>
+  <span>© 2026 Olha Polishchuk · Düsseldorf</span>
+  <span><a href="https://olhapolishchuk.de/impressum.html">Impressum</a> · <a href="https://olhapolishchuk.de/datenschutz.html">Datenschutz</a> · <a href="https://olhapolishchuk.de/">olhapolishchuk.de</a></span>
+</footer>
+
+<script>
+{
+  const ENDPOINT = "https://kontakt.olha-polishchuk-web.workers.dev";
+  const t0 = Date.now();
+  const f = document.getElementById("f"), msg = document.getElementById("msg"), btn = document.getElementById("send");
+  const say = (text, cls) => { msg.textContent = text; msg.className = cls || ""; };
+  f.addEventListener("submit", async (e) => {
+    e.preventDefault();
+    const contact = document.getElementById("contact").value.trim();
+    if (contact.length < 4) { say("Пожалуйста, укажите e-mail, Telegram или номер WhatsApp.", "err"); document.getElementById("contact").focus(); return; }
+    if (!document.getElementById("ok").checked) { say("Пожалуйста, отметьте согласие внизу формы.", "err"); return; }
+    const pick = n => (document.querySelector('input[name="' + n + '"]:checked') || {}).value || "";
+    const data = {
+      kind: "warteliste", produkt: "ordnung", lang: "ru",
+      contact, name: document.getElementById("name").value.trim(),
+      schmerz: [...document.querySelectorAll("#pain input:checked")].map(i => i.value),
+      status: pick("status"), preis: pick("preis"),
+      page: location.pathname, website: document.getElementById("website").value, ms: Date.now() - t0
+    };
+    btn.disabled = true; say("Отправляю…");
+    try {
+      const r = await fetch(ENDPOINT, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(data) });
+      const j = await r.json().catch(() => ({}));
+      if (!r.ok || !j.ok) throw new Error("send");
+      f.reset(); window.umami?.track("warteliste-ordnung"); say("Спасибо! Вы в списке. Я напишу, когда первая версия будет готова.", "ok");
+    } catch {
+      say("Не получилось отправить. Напишите мне, пожалуйста, на hello@olhapolishchuk.de — слово «Ordnung» и ваш контакт.", "err");
+    } finally { btn.disabled = false; }
+  });
+}
+</script>
+</body>
+</html>
