@@ -44,7 +44,7 @@ def pre_html(lang):
             'var rm=false;try{rm=matchMedia("(prefers-reduced-motion: reduce)").matches}catch(e){}'
             'if(s||rm||/[?&]nopre/.test(location.search)){p.remove();return}p.classList.add("on");'
             'var n=p.querySelector(".pre-n"),b=p.querySelector(".pre-bar"),t0=performance.now(),D=%d,done=false;'
-            'function end(){if(done)return;done=true;p.classList.add("go");setTimeout(function(){p.remove()},1100)}'
+            'function end(){if(done)return;done=true;p.classList.add("go");document.dispatchEvent(new Event("pre-done"));setTimeout(function(){p.remove()},1100)}'
             'p.addEventListener("click",end);'
             '(function f(t){if(done)return;var v=Math.min(100,Math.round((t-t0)/D*100));n.textContent=v;b.style.width=v+"%%";if(v<100)requestAnimationFrame(f);else end()})(t0)})();</script>\n'
             % (esc(PRE_SUB[lang]), PRE_MS))
@@ -189,9 +189,11 @@ STEPS_CSS = r"""
 @media(prefers-reduced-motion:reduce){.js-rv .rv{opacity:1;transform:none;transition:none}}
 """
 
-RV_JS = """<script>
+RV_JS_T = """<script>
 (function(){if(!('IntersectionObserver' in window))return;document.documentElement.classList.add('js-rv');
 var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{threshold:.15});
+var vh=innerHeight;document.querySelectorAll('%s').forEach(function(el){if(el.closest('.hero,.bm,#hdr,.pre,.demo-slide,.demo-track'))return;
+ if(el.getBoundingClientRect().top<vh*.9)return;el.classList.add('rv');var s=el.previousElementSibling;if(s&&s.classList.contains('rv')&&!el.classList.contains('d1')&&!el.classList.contains('d2'))el.classList.add(s.classList.contains('d1')?'d2':'d1')});
 document.querySelectorAll('.rv').forEach(function(el){io.observe(el)});})();
 </script>
 """
@@ -207,4 +209,36 @@ def steps_list(steps):
 
 
 MENU_CSS = MENU_CSS.replace("<style>", "<style>" + BTN_CSS + ".bm .btn-demo{min-height:52px;padding:12px 14px 12px 24px;font-weight:700;font-size:15px;text-decoration:none}\n", 1)
-CSS = PRE_CSS + STEPS_CSS
+
+# ------------------------------------------------------------------ 5. Заголовок первого экрана выезжает по строкам
+H1_CSS = r"""
+.hw{display:inline-block;overflow:hidden;vertical-align:top;padding-bottom:.1em;margin-bottom:-.1em}
+.hw>span{display:inline-block;transform:translateY(110%);transition:transform 1.1s cubic-bezier(.2,.8,.2,1)}
+.h1-in .hw>span{transform:none}
+"""
+
+H1_JS = r"""<script>(function(){var c=document.currentScript.previousElementSibling,h=document.querySelector(".hero h1");
+try{if(matchMedia("(prefers-reduced-motion: reduce)").matches)return}catch(e){}
+var k=0;function wrap(el){[].slice.call(el.childNodes).forEach(function(n){if(n.nodeType===3){var f=document.createDocumentFragment();
+ n.textContent.split(/(\s+)/).forEach(function(w){if(!w)return;if(/^\s+$/.test(w)){f.appendChild(document.createTextNode(" "));return}
+ var o=document.createElement("span"),i=document.createElement("span");o.className="hw";i.textContent=w;i.style.transitionDelay=(k++*0.04).toFixed(2)+"s";o.appendChild(i);f.appendChild(o)});
+ n.parentNode.replaceChild(f,n)}else if(n.nodeType===1)wrap(n)})}
+var els=[h,c].filter(function(x){return x});els.forEach(wrap);
+function go(){requestAnimationFrame(function(){requestAnimationFrame(function(){els.forEach(function(x){x.classList.add("h1-in")})})})}
+var p=document.getElementById("pre");if(p&&p.classList.contains("on")){document.addEventListener("pre-done",function(){setTimeout(go,250)},{once:true})}else go();})();</script>"""
+
+
+def hero_h1(html_text):
+    """Скрипт после .hero-claim: слова h1 и большого заголовка первого экрана выезжают снизу по очереди."""
+    i = html_text.find('<p class="hero-claim">')
+    j = html_text.find("</p>", i) if i >= 0 else -1
+    return html_text if j < 0 else html_text[:j + 4] + H1_JS + html_text[j + 4:]
+
+
+# ------------------------------------------------------------------ 1. Плавное появление блоков при прокрутке
+RV_SEL = (".sec-label,.sec-title,.sec-sub,.svc,.pkg,.calc,.pr-common,.pr-vs,.pr-full-h,.ws-strip,.after,.af,.case,.demo-car,.also,"
+          ".about-img,.about-text,.faq details,.contact-inner>*,.gs-box,.pkg-note")
+RV_OFF_CSS = ".js-rv :is(%s){animation:none!important}\n" % RV_SEL
+
+RV_JS = RV_JS_T.replace('%s', RV_SEL)
+CSS = PRE_CSS + STEPS_CSS + H1_CSS + RV_OFF_CSS

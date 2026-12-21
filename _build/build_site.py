@@ -30,7 +30,7 @@ FORM_ENDPOINT = "https://kontakt.olha-polishchuk-web.workers.dev"
 # WS_CODE — цена старта по коду (Stripe Promotion Code) для первых WS_PLAETZE клиенток. Акция закончилась → WS_CODE = "" (строка пропадёт).
 WS_URL = "/website-selbst/"
 WS_AGB = "/vertragsbedingungen-website-abo.html"
-WS_START, WS_CODE, WS_MONAT, WS_JAHR, WS_PLAETZE = "79 €", "", "19 €", "190 €", "5"
+WS_START, WS_CODE, WS_MONAT, WS_JAHR, WS_PLAETZE = "", "", "19 €", "228 €", "5"   # 21.12: без стартового взноса, год 228 €
 # Счётчики стартовых мест — ТОЛЬКО правда (UWG § 5 «irreführende Werbung»): вписывать после реальной оплаты.
 # Полоска «1 von 3 Startplätzen vergeben» видна у пакета, если число > 0.
 PK_START_PLAETZE = 3
@@ -1745,7 +1745,7 @@ def main():
         d = os.path.join(root, PATHS[lang])
         os.makedirs(d, exist_ok=True)
         with open(os.path.join(d, "index.html"), "w", encoding="utf-8", newline="\n") as f:
-            f.write(FX.buttons(render(lang)))
+            f.write(FX.buttons(FX.hero_h1(render(lang))))
         print("ok", lang, os.path.join(d, "index.html"))
         d2 = os.path.join(root, PJ_PATHS[lang])
         os.makedirs(d2, exist_ok=True)

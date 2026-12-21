@@ -672,6 +672,8 @@ document.addEventListener('keydown',function(e){if(e.key==='Escape'&&m.classList
 <script>
 (function(){if(!('IntersectionObserver' in window))return;document.documentElement.classList.add('js-rv');
 var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{threshold:.15});
+var vh=innerHeight;document.querySelectorAll('.sec-label,.sec-title,.sec-sub,.svc,.pkg,.calc,.pr-common,.pr-vs,.pr-full-h,.ws-strip,.after,.af,.case,.demo-car,.also,.about-img,.about-text,.faq details,.contact-inner>*,.gs-box,.pkg-note').forEach(function(el){if(el.closest('.hero,.bm,#hdr,.pre,.demo-slide,.demo-track'))return;
+ if(el.getBoundingClientRect().top<vh*.9)return;el.classList.add('rv');var s=el.previousElementSibling;if(s&&s.classList.contains('rv')&&!el.classList.contains('d1')&&!el.classList.contains('d2'))el.classList.add(s.classList.contains('d1')?'d2':'d1')});
 document.querySelectorAll('.rv').forEach(function(el){io.observe(el)});})();
 </script>
 </body>
