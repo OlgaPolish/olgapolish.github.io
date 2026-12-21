@@ -799,11 +799,11 @@ if(b)b.addEventListener('click',function(){v.muted=!v.muted;if(!v.muted)play();b
 
 def steps_html(lang):
     r = RD[lang]
-    o = ['<section class="ablauf" id="ablauf">\n  <div class="wrap">\n    <div class="sec-label">%s</div>\n    <h2 class="sec-title">%s</h2>\n    <ol class="steps3">\n'
+    import fx as FX   # 21.12: карточки 01/02/03 вместо линии с кружками
+    o = ['<section class="ablauf" id="ablauf">\n  <div class="wrap">\n    <div class="sec-label">%s</div>\n    <h2 class="sec-title">%s</h2>\n'
          % (esc(r["st_label"]), esc(r["st_title"]))]
-    for i, (h, p) in enumerate(r["steps"], 1):
-        o.append('      <li class="step"><div class="step-num" aria-hidden="true">%d</div><h3>%s</h3><p>%s</p></li>\n' % (i, esc(h), esc(p)))
-    o.append('    </ol>\n    <div class="st-cta"><a href="#contact" class="btn-demo" data-umami-event="demo-cta-hero" data-umami-event-wo="ablauf">%s</a></div>\n  </div>\n</section>\n\n'
+    o.append(FX.steps_list(r["steps"]))
+    o.append('    <div class="st-cta"><a href="#contact" class="btn-demo" data-umami-event="demo-cta-hero" data-umami-event-wo="ablauf">%s</a></div>\n  </div>\n</section>\n\n'
              % esc(r["st_btn"]))
     return "".join(o)
 

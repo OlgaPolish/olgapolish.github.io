@@ -546,17 +546,78 @@ article.post tbody th{font-weight:600;color:var(--ink);width:26%}
       <button class="burger" type="button" aria-label="Меню" aria-expanded="false" aria-controls="mnav"><span></span></button>
     </div>
   </nav>
-  <div class="mnav" id="mnav">
-    <div class="wrap">
-      <a class="ml" href="/ru/#ablauf">Демо</a>
-      <a class="ml" href="/ru/#pakete">Пакеты</a>
-      <a class="ml" href="/ru/#beispiele">Примеры</a>
-      <a class="ml" href="/ru/#about">Обо мне</a>
-      <a class="ml" href="/ru/blog/">Блог</a>
-      <a class="cta-m" href="/ru/#contact">Бесплатное демо</a>
+</header>
+<style>
+.fxb{position:relative;overflow:hidden;isolation:isolate;display:inline-flex;align-items:center;justify-content:center;gap:12px;border-radius:999px!important;transition:color .45s cubic-bezier(.2,.8,.2,1),box-shadow .3s}
+.fxb::before{content:"";position:absolute;inset:0;z-index:-1;border-radius:inherit;background:#1E2A4A;transform:translateY(101%);transition:transform .55s cubic-bezier(.2,.8,.2,1)}
+.fxb:hover::before,.fxb:active::before,.fxb:focus-visible::before{transform:none}
+.fxb:hover,.fxb:active{transform:none!important}
+.fxb .ar{width:26px;height:26px;flex:0 0 26px;border-radius:50%;display:grid;place-items:center;background:rgba(255,255,255,.2);font-size:14px;line-height:1;transition:transform .45s cubic-bezier(.2,.8,.2,1)}
+.fxb:hover .ar,.fxb:active .ar{transform:rotate(-45deg)}
+.pkg-btn.fxb{padding-left:22px;padding-right:12px;justify-content:space-between}
+.pkg-btn.fxb::before{background:var(--amber)}.pkg.feat .pkg-btn.fxb::before,.ctotal .pkg-btn.fxb::before{background:#1E2A4A}
+@media(prefers-reduced-motion:reduce){.fxb::before,.fxb .ar{transition:none}}
+.bm .btn-demo{min-height:52px;padding:12px 14px 12px 24px;font-weight:700;font-size:15px;text-decoration:none}
+
+.burger{display:inline-flex!important}
+.bm{position:fixed;inset:0;z-index:900;background:#1E2A4A;color:#fff;display:flex;flex-direction:column;padding:14px clamp(20px,5vw,72px) 24px;overflow:auto;
+ clip-path:circle(0% at calc(100% - 44px) 34px);visibility:hidden;transition:clip-path .9s cubic-bezier(.76,0,.24,1),visibility 0s .9s}
+.bm.open{clip-path:circle(150% at calc(100% - 44px) 34px);visibility:visible;transition:clip-path .9s cubic-bezier(.76,0,.24,1),visibility 0s}
+.bm-top{display:flex;align-items:center;justify-content:space-between;max-width:1300px;width:100%;margin:0 auto;min-height:50px}
+.bm-brand{display:flex;align-items:center;gap:10px;font-weight:600;font-size:15px;color:#fff}
+.bm-brand img{width:36px;height:36px}
+.bm-x{width:46px;height:46px;border-radius:50%;border:0;background:#fff;color:#1E2A4A;cursor:pointer;display:grid;place-items:center}
+.bm-x svg{width:20px;height:20px}.bm-x:focus-visible,.bm a:focus-visible{outline:2px solid #E8A84F;outline-offset:3px}
+.bm-grid{flex:1;display:grid;grid-template-columns:1.4fr 1fr;gap:40px;align-items:center;max-width:1300px;width:100%;margin:24px auto 0}
+.bm-list{list-style:none;counter-reset:m;margin:0;padding:0}
+.bm-list li{counter-increment:m;overflow:hidden}
+.bm-list a{display:flex;align-items:baseline;gap:18px;font-family:'DM Serif Display',Georgia,serif;font-size:clamp(38px,min(6.2vw,9vh),92px);line-height:1.15;white-space:nowrap;letter-spacing:-.01em;color:#fff;transform:translateY(110%);transition:transform .9s cubic-bezier(.2,.8,.2,1),color .3s}
+.bm-list a::before{content:"0" counter(m);font-family:'DM Sans',sans-serif;font-size:13px;letter-spacing:.2em;opacity:.45;transform:translateY(-1.6em)}
+.bm-list a small{font-family:'DM Sans',sans-serif;font-size:14px;opacity:.55;align-self:center;white-space:normal}
+.bm-list a:hover{color:#F3C98F;font-style:italic}
+.bm.open .bm-list a{transform:none}
+.bm-list li:nth-child(2) a{transition-delay:.06s}.bm-list li:nth-child(3) a{transition-delay:.12s}.bm-list li:nth-child(4) a{transition-delay:.18s}.bm-list li:nth-child(5) a{transition-delay:.24s}.bm-list li:nth-child(6) a{transition-delay:.3s}
+.bm-pic{position:relative;aspect-ratio:3/4;border-radius:220px 220px 24px 24px;overflow:hidden;max-height:62vh;justify-self:end;width:min(100%,420px);margin:0;background:#2D3F6B;opacity:0;transform:scale(.92);transition:opacity .8s .3s,transform 1.2s .3s cubic-bezier(.2,.8,.2,1)}
+.bm.open .bm-pic{opacity:1;transform:none}
+.bm-pic img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 0;transition:opacity .5s}
+.bm-pic figcaption{position:absolute;left:0;right:0;bottom:0;padding:14px 18px;background:linear-gradient(transparent,rgba(0,0,0,.55));color:#fff;font-size:13px}
+.bm-foot{max-width:1300px;width:100%;margin:30px auto 0;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:18px;padding-top:22px;border-top:1px solid rgba(255,255,255,.16);font-size:14px;opacity:0;transition:opacity .6s .5s}
+.bm.open .bm-foot{opacity:1}
+.bm-row{display:flex;flex-wrap:wrap;align-items:center;gap:8px 18px}
+.bm-link{display:inline-flex;align-items:center;gap:8px;min-height:44px;color:rgba(255,255,255,.85)}
+.bm-link:hover{color:#F3C98F}.bm-link svg{width:20px;height:20px}
+.bm-lang{display:flex;padding:3px;border-radius:999px;border:1px solid rgba(255,255,255,.16)}
+.bm-lang a{padding:9px 13px;border-radius:999px;font-size:12px;font-weight:700;letter-spacing:.06em;color:rgba(255,255,255,.6)}
+.bm-lang a.on{background:#fff;color:#1E2A4A}
+.bm .fxb{background:#fff;color:#1E2A4A;box-shadow:none}.bm .fxb::before{background:#D48B3A}.bm .fxb:hover,.bm .fxb:active{color:#fff}
+.bm .fxb .ar{background:#1E2A4A;color:#fff}
+body.bm-lock{overflow:hidden}
+@media(max-width:860px){.bm-grid{grid-template-columns:1fr}.bm-pic{display:none}.bm-list a{font-size:clamp(34px,10.5vw,48px);gap:14px}.bm-list a small{display:none}
+ .bm-foot{flex-direction:column;align-items:flex-start}.bm-foot .fxb{width:100%;justify-content:space-between}}
+@media(prefers-reduced-motion:reduce){.bm,.bm-list a,.bm-pic,.bm-foot{transition:none!important}}
+@media print{.bm{display:none}}
+</style>
+<div class="bm" id="mnav" role="dialog" aria-modal="true" aria-label="Menu" aria-hidden="true" inert>
+  <div class="bm-top"><a class="bm-brand" href="/ru/"><img src="/images/logo-white-128.webp" width="36" height="36" alt="" aria-hidden="true">Olha Polishchuk</a><button type="button" class="bm-x" aria-label="Закрыть меню"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+  <div class="bm-grid">
+    <ul class="bm-list">
+      <li><a href="/ru/#ablauf" data-pic="/images/shots/rose-d.webp" data-cap="Демо ROSÉ">Демо <small>как это работает</small></a></li>
+      <li><a href="/ru/#pakete" data-pic="/images/shots/midna-d.webp" data-cap="Демо MIDNA">Пакеты <small>цены от 19 €</small></a></li>
+      <li><a href="/ru/#beispiele" data-pic="/images/shots/elle-d.webp" data-cap="Демо Elle&#x27;s">Примеры <small>сайты для студий</small></a></li>
+      <li><a href="/ru/#about" data-pic="/images/olha-portrait-480.webp" data-cap="Olha Polishchuk">Обо мне</a></li>
+      <li><a href="/ru/blog/" data-pic="/images/shots/lila-d.webp" data-cap="Демо LILA">Блог</a></li>
+    </ul>
+    <figure class="bm-pic"><img data-src="/images/shots/rose-d.webp" alt=""><figcaption>Демо ROSÉ</figcaption></figure>
+  </div>
+  <div class="bm-foot">
+    <a class="btn-demo fxb" href="/ru/#contact" data-umami-event="demo-cta-hero" data-umami-event-wo="menu">Бесплатное демо вашего сайта<span class="ar" aria-hidden="true">→</span></a>
+    <div class="bm-row">
+      <a class="bm-link" href="https://wa.me/380666578075?text=%D0%A1%D0%90%D0%99%D0%A2%20%E2%80%94%20%D0%B7%D0%B4%D1%80%D0%B0%D0%B2%D1%81%D1%82%D0%B2%D1%83%D0%B9%D1%82%D0%B5%21%20%D0%A5%D0%BE%D1%87%D1%83%20%D0%B1%D0%B5%D1%81%D0%BF%D0%BB%D0%B0%D1%82%D0%BD%D0%BE%D0%B5%20%D0%B4%D0%B5%D0%BC%D0%BE.%20%D0%9C%D0%BE%D0%B9%20Instagram%3A%20" target="_blank" rel="noopener" data-umami-event="whatsapp-menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a9 9 0 0 1-13.4 7.9L3 21l1.2-4.4A9 9 0 1 1 21 12z"/></svg>WhatsApp</a>
+      <a class="bm-link" href="https://www.instagram.com/olha.polishchuk.web/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/></svg>@olha.polishchuk.web</a>
+      <div class="bm-lang" role="group" aria-label="Language"><a href="/blog/auf-google-bewertungen-antworten.html" hreflang="de" lang="de" translate="no">DE</a><a href="/ru/blog/otvety-na-otzyvy-v-google.html" hreflang="ru" lang="ru" translate="no" class="on" aria-current="true">RU</a><a href="/uk/blog/vidpovidi-na-vidguky-v-google.html" hreflang="uk" lang="uk" translate="no">UA</a></div>
     </div>
   </div>
-</header>
+</div>
 
 <main id="inhalt" tabindex="-1">
 <article class="post">
@@ -663,12 +724,21 @@ article.post tbody th{font-weight:600;color:var(--ink);width:26%}
 <a class="wa-float wait" href="https://wa.me/380666578075?text=%D0%A1%D0%90%D0%99%D0%A2%20%E2%80%94%20%D0%B7%D0%B4%D1%80%D0%B0%D0%B2%D1%81%D1%82%D0%B2%D1%83%D0%B9%D1%82%D0%B5%21%20%D0%A5%D0%BE%D1%87%D1%83%20%D0%B1%D0%B5%D1%81%D0%BF%D0%BB%D0%B0%D1%82%D0%BD%D0%BE%D0%B5%20%D0%B4%D0%B5%D0%BC%D0%BE.%20%D0%9C%D0%BE%D0%B9%20Instagram%3A%20" target="_blank" rel="noopener" aria-label="Написать в WhatsApp" title="Написать в WhatsApp" data-umami-event="whatsapp-float"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a9 9 0 0 1-13.4 7.9L3 21l1.2-4.4A9 9 0 1 1 21 12z"/><path d="M9 9.5c.3 2.2 2.3 4.2 4.5 4.5l1-1.2 2 .9c-.3 1.2-1.3 1.8-2.4 1.6A6.5 6.5 0 0 1 8.4 10c-.2-1.1.4-2.1 1.6-2.4l.9 2z"/></svg></a>
 <script>{const b=document.querySelector(".wa-float"),h=document.getElementById("top");if(b&&h&&"IntersectionObserver"in window){new IntersectionObserver(e=>b.classList.toggle("wait",e[0].isIntersecting),{threshold:.15}).observe(h)}else if(b)b.classList.remove("wait")}</script>
 <script>
-(function(){var h=document.getElementById('hdr');if(!h)return;var b=h.querySelector('.burger');
-function set(o){h.classList.toggle('open',o);b.setAttribute('aria-expanded',o?'true':'false');}
-b.addEventListener('click',function(){set(!h.classList.contains('open'));});
-h.querySelectorAll('.mnav a').forEach(function(a){a.addEventListener('click',function(){set(false);});});
-document.addEventListener('keydown',function(e){if(e.key==='Escape')set(false);});
-window.addEventListener('resize',function(){if(window.innerWidth>980)set(false);});})();
+(function(){var h=document.getElementById('hdr'),m=document.getElementById('mnav');if(!h||!m)return;
+var b=h.querySelector('.burger'),x=m.querySelector('.bm-x'),img=m.querySelector('.bm-pic img'),cap=m.querySelector('.bm-pic figcaption');
+function set(o){m.classList.toggle('open',o);document.body.classList.toggle('bm-lock',o);b.setAttribute('aria-expanded',o?'true':'false');
+ m.setAttribute('aria-hidden',o?'false':'true');if(o){m.removeAttribute('inert');if(img&&!img.getAttribute('src')&&getComputedStyle(img.parentNode).display!=='none')img.src=img.dataset.src;
+ setTimeout(function(){x.focus()},60);try{window.umami&&umami.track('menu-oeffnen')}catch(_){}}else{m.setAttribute('inert','');b.focus({preventScroll:true});}}
+b.addEventListener('click',function(){set(!m.classList.contains('open'))});x.addEventListener('click',function(){set(false)});
+m.querySelectorAll('a').forEach(function(a){a.addEventListener('click',function(){set(false)});
+ a.addEventListener('mouseenter',function(){if(!a.dataset.pic||!img||getComputedStyle(img.parentNode).display==='none')return;img.style.opacity=0;
+  setTimeout(function(){img.src=a.dataset.pic;img.style.opacity=1;if(cap)cap.textContent=a.dataset.cap||''},180)})});
+document.addEventListener('keydown',function(e){if(e.key==='Escape'&&m.classList.contains('open'))set(false)});})();
+</script>
+<script>
+(function(){if(!('IntersectionObserver' in window))return;document.documentElement.classList.add('js-rv');
+var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{threshold:.15});
+document.querySelectorAll('.rv').forEach(function(el){io.observe(el)});})();
 </script>
 </body>
 </html>

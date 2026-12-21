@@ -79,7 +79,7 @@ TX = {
         vs_text="Не хотите платить сразу — берите подписку. Работаете надолго — выгоднее купить один раз.",
         gbp_strip="Нужен только профиль в Google Картах? <b>Google-профиль — {p} €</b>: категории, описание на немецком, фото, часы, 3 публикации, QR-код для отзывов.",
         gbp_go="Обсудить →",
-        ws_strip="Хотите сначала попробовать сами? <b>Соберите черновик своего сайта за 5 минут.</b>",
+        ws_strip="Хотите сначала попробовать сами? <b>Соберите черновик своего сайта.</b>",
         ws_go="Попробовать →",
         af_also="<strong>Также могу помочь:</strong> ведение Instagram и Telegram — по запросу.",
     ),
@@ -131,7 +131,7 @@ TX = {
         vs_text="Не хочете платити одразу — беріть підписку. Працюєте надовго — вигідніше купити один раз.",
         gbp_strip="Потрібен лише профіль у Google Картах? <b>Google-профіль — {p} €</b>: категорії, опис німецькою, фото, години, 3 публікації, QR-код для відгуків.",
         gbp_go="Обговорити →",
-        ws_strip="Хочете спершу спробувати самі? <b>Зберіть чернетку свого сайту за 5 хвилин.</b>",
+        ws_strip="Хочете спершу спробувати самі? <b>Зберіть чернетку свого сайту.</b>",
         ws_go="Спробувати →",
         af_also="<strong>Також можу допомогти:</strong> ведення Instagram і Telegram — на запит.",
     ),
@@ -183,7 +183,7 @@ TX = {
         vs_text="Sie möchten nicht sofort viel zahlen — nehmen Sie das Abo. Sie planen langfristig — dann lohnt sich der einmalige Kauf.",
         gbp_strip="Sie brauchen nur das Profil in Google Maps? <b>Google-Profil — {p} €</b>: Kategorien, Beschreibung auf Deutsch, Fotos, Öffnungszeiten, 3 Beiträge, QR-Code für Bewertungen.",
         gbp_go="Anfragen →",
-        ws_strip="Möchten Sie es zuerst selbst ausprobieren? <b>Erstellen Sie in 5 Minuten einen Entwurf Ihrer Webseite.</b>",
+        ws_strip="Möchten Sie es zuerst selbst ausprobieren? <b>Erstellen Sie einen Entwurf Ihrer Webseite.</b>",
         ws_go="Ausprobieren →",
         af_also="<strong>Außerdem:</strong> Betreuung von Instagram und Telegram — auf Anfrage.",
     ),
@@ -202,7 +202,10 @@ CSS = r"""
 .pr-bk{display:grid;grid-template-columns:1fr 1.35fr;gap:20px;align-items:start}
 .pr-bk .pkg{position:relative}
 .pkg-year{font-size:14px;color:var(--ink);margin:-4px 0 14px}.pkg-year b{color:#9A6424}
-.pr-rent{font-size:13px;color:var(--ink-soft);background:var(--bg-mid);border-radius:8px;padding:10px 12px}
+.pr-try{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;font-size:14px;color:var(--ink-soft);background:var(--bg-mid);border-radius:10px;padding:12px 14px}
+.pr-try b{color:var(--ink)}.pr-try p{flex:1 1 180px}
+.pr-try a{flex-shrink:0;font-weight:700;color:var(--ink);border:1.5px solid var(--ink);border-radius:var(--r);padding:8px 14px;min-height:44px;display:inline-flex;align-items:center;background:#fff}
+.pr-try a:hover{background:var(--ink);color:#fff}
 .pr-add{margin-top:14px;display:flex;align-items:center;justify-content:center;min-height:44px;border:1.5px solid var(--ink);border-radius:var(--r);font-weight:600;font-size:14px;color:var(--ink);background:#fff;cursor:pointer;font-family:inherit;width:100%}
 .pr-add:hover{background:var(--ink);color:#fff}
 .calc{background:#fff;border:1px solid var(--line);border-radius:14px;padding:26px 24px 0;position:relative;scroll-margin-top:80px}
@@ -347,10 +350,12 @@ def packages_html(lang, ws_url, wa_num, af):
     # «Старт» + калькулятор
     o.append('    <div class="pr-bk">\n      <article class="pkg" id="paket-start">\n        <div class="pkg-tag">%s</div>\n        <h3>%s</h3>\n'
              '        <div class="pkg-price">%d € <small>%s</small></div>\n        <p class="pkg-year">%s</p>\n        <div class="pkg-start">%s</div>\n'
-             '        <p class="pkg-desc">%s</p>\n        <ul>\n%s        </ul>\n        <p class="pr-rent">%s</p>\n'
+             '        <p class="pkg-desc">%s</p>\n        <ul>\n%s        </ul>\n        %s\n'
              '        <button type="button" class="pr-add" id="prAdd">%s</button>\n      </article>\n'
              % (esc(t["st_tag"]), esc(t["st_name"]), m, esc(t["per_month"]), t["st_year"].format(y=y), t["st_start"].format(t=P["minTerm"]),
-                esc(t["st_desc"]), "".join('          <li>%s</li>\n' % esc(x) for x in t["st_items"]), esc(t["st_rent"]), esc(t["st_add"])))
+                esc(t["st_desc"]), "".join('          <li>%s</li>\n' % esc(x) for x in t["st_items"]),
+                ('<div class="pr-try" id="website-abo"><p>%s</p><a href="%s?lang=%s" data-umami-event="website-selbst-teaser">%s</a></div>' % (t["ws_strip"], ws_url, lang, esc(t["ws_go"]))) if ws_url else "",
+                esc(t["st_add"])))
     o.append('      <div class="calc" id="rechner">\n        <h3>%s</h3>\n        <p class="calc-sub">%s</p>\n'
              '        <button type="button" class="ctog" id="ctog" aria-expanded="false" aria-controls="cbody"><span><span id="ctogT">%s</span><small id="ctogS">%s</small></span><span class="chev" aria-hidden="true">▾</span></button>\n'
              '        <div class="cbody" id="cbody"><div class="cin">\n          <div class="opts" id="opts"></div>\n          <p class="opts-fine">%s</p>\n'
@@ -388,9 +393,6 @@ def packages_html(lang, ws_url, wa_num, af):
     # строки: только Google-профиль, конструктор
     o.append('    <div class="ws-strip" id="paket-a"><p>%s</p><a href="#contact" data-umami-event="paket-anfragen" data-umami-event-paket="A">%s</a></div>\n'
              % (t["gbp_strip"].format(p=P["gbpOnly"]), esc(t["gbp_go"])))
-    if ws_url:
-        o.append('    <div class="ws-strip" id="website-abo"><p>%s</p><a href="%s?lang=%s" data-umami-event="website-selbst-teaser">%s</a></div>\n'
-                 % (t["ws_strip"], ws_url, lang, esc(t["ws_go"])))
     # после запуска (тексты из redesign.RD)
     o.append('    <div class="after" id="nach-dem-start">\n      <div class="sec-label">%s</div>\n      <h3>%s</h3>\n      <div class="af-grid">\n'
              % (esc(af["af_label"]), esc(af["af_title"])))

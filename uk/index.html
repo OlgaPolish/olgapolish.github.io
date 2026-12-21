@@ -1063,7 +1063,10 @@ article.post a.inl{color:#9A6424;text-decoration:underline;text-underline-offset
 .pr-bk{display:grid;grid-template-columns:1fr 1.35fr;gap:20px;align-items:start}
 .pr-bk .pkg{position:relative}
 .pkg-year{font-size:14px;color:var(--ink);margin:-4px 0 14px}.pkg-year b{color:#9A6424}
-.pr-rent{font-size:13px;color:var(--ink-soft);background:var(--bg-mid);border-radius:8px;padding:10px 12px}
+.pr-try{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;font-size:14px;color:var(--ink-soft);background:var(--bg-mid);border-radius:10px;padding:12px 14px}
+.pr-try b{color:var(--ink)}.pr-try p{flex:1 1 180px}
+.pr-try a{flex-shrink:0;font-weight:700;color:var(--ink);border:1.5px solid var(--ink);border-radius:var(--r);padding:8px 14px;min-height:44px;display:inline-flex;align-items:center;background:#fff}
+.pr-try a:hover{background:var(--ink);color:#fff}
 .pr-add{margin-top:14px;display:flex;align-items:center;justify-content:center;min-height:44px;border:1.5px solid var(--ink);border-radius:var(--r);font-weight:600;font-size:14px;color:var(--ink);background:#fff;cursor:pointer;font-family:inherit;width:100%}
 .pr-add:hover{background:var(--ink);color:#fff}
 .calc{background:#fff;border:1px solid var(--line);border-radius:14px;padding:26px 24px 0;position:relative;scroll-margin-top:80px}
@@ -1127,6 +1130,27 @@ article.post a.inl{color:#9A6424;text-decoration:underline;text-underline-offset
 @media(max-width:560px){.calc{padding:22px 14px 0}.ctotal{margin:14px -14px 0;padding:12px 14px 16px}.opt{padding:12px;gap:10px}.opt.sub{margin-left:12px}
 .pr-vs{padding:20px 14px}.pr-vs th,.pr-vs td{padding:9px 5px;font-size:13.5px}}
 @media(prefers-reduced-motion:reduce){.cbody,.opt,.ctog .chev,.prog-bar i{transition:none!important}}
+
+@font-face{font-family:'Marck';font-display:block;src:url(/fonts/marck-script-latin-400-normal.woff2) format('woff2');unicode-range:U+0000-00FF}
+.pre{position:fixed;inset:0;z-index:1000;background:#1E2A4A;color:#fff;display:none;place-items:center;cursor:pointer;transition:transform 1s cubic-bezier(.76,0,.24,1)}
+.pre.on{display:grid}.pre.go{transform:translateY(-100%)}
+.pre-name{font-family:'Marck',cursive;font-size:clamp(46px,11vw,130px);line-height:1.1;white-space:nowrap;text-align:center;clip-path:inset(0 100% 0 0);animation:pre-w 1.2s .1s cubic-bezier(.2,.8,.2,1) forwards}
+@keyframes pre-w{to{clip-path:inset(0 0 0 0)}}
+.pre-sub{font-size:11px;letter-spacing:.35em;text-transform:uppercase;color:#F3C98F;opacity:.85;margin-top:10px;text-align:center;padding:0 16px}
+.pre-n{position:absolute;right:clamp(20px,5vw,72px);bottom:26px;font-family:'DM Serif Display',Georgia,serif;font-style:italic;font-size:clamp(40px,7vw,90px);line-height:1}
+.pre-bar{position:absolute;left:0;bottom:0;height:3px;background:#E8A84F;width:0}
+@media print{.pre{display:none!important}}
+
+.stc{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin-top:30px;list-style:none;padding:0}
+.stc li{background:#fff;border:1px solid var(--line);border-radius:18px;padding:28px 24px}
+.stc b{display:block;font-family:'DM Serif Display',Georgia,serif;font-style:italic;font-weight:400;font-size:46px;color:var(--amber);line-height:1;margin-bottom:12px}
+.stc h3{font-size:19px;font-weight:600;margin-bottom:6px}
+.stc p{font-size:15px;color:var(--ink-soft);line-height:1.6}
+.js-rv .rv{opacity:0;transform:translateY(36px);transition:opacity 1s cubic-bezier(.2,.8,.2,1),transform 1s cubic-bezier(.2,.8,.2,1)}
+.js-rv .rv.in{opacity:1;transform:none}
+.js-rv .rv.d1{transition-delay:.12s}.js-rv .rv.d2{transition-delay:.24s}
+@media(max-width:860px){.stc{grid-template-columns:1fr}}
+@media(prefers-reduced-motion:reduce){.js-rv .rv{opacity:1;transform:none;transition:none}}
 
 /* GESCHENK — сертификат 100 € (17.12.2026) */
 .gbar{background:var(--ink);color:#fff;font-size:14px}
@@ -1268,6 +1292,8 @@ article.post a.inl{color:#9A6424;text-decoration:underline;text-underline-offset
 </head>
 <body>
 
+<div class="pre" id="pre" aria-hidden="true"><div><div class="pre-name">Olha Polishchuk</div><div class="pre-sub">Сайти · Google-профіль · Düsseldorf</div></div><div class="pre-n">0</div><div class="pre-bar"></div></div>
+<script>(function(){var p=document.getElementById("pre"),s=false;try{s=!!sessionStorage.getItem("op-pre");sessionStorage.setItem("op-pre","1")}catch(e){}var rm=false;try{rm=matchMedia("(prefers-reduced-motion: reduce)").matches}catch(e){}if(s||rm||/[?&]nopre/.test(location.search)){p.remove();return}p.classList.add("on");var n=p.querySelector(".pre-n"),b=p.querySelector(".pre-bar"),t0=performance.now(),D=1300,done=false;function end(){if(done)return;done=true;p.classList.add("go");setTimeout(function(){p.remove()},1100)}p.addEventListener("click",end);(function f(t){if(done)return;var v=Math.min(100,Math.round((t-t0)/D*100));n.textContent=v;b.style.width=v+"%";if(v<100)requestAnimationFrame(f);else end()})(t0)})();</script>
 <div class="gbar" id="gbar" hidden><div class="wrap"><a href="#geschenk" data-umami-event="geschenk-banner"><span class="gb-t">🎁 Подарунковий сертифікат · 100 € — сайт для подруги</span> <span class="gb-go">Детальніше →</span></a><button type="button" id="gbar-x" aria-label="Закрити">&times;</button></div></div>
 <script>(function(){var b=document.getElementById("gbar");if(!b)return;if(Date.now()>=Date.parse("2027-01-07T00:00:00+01:00"))return;try{if(sessionStorage.getItem("gbar-x"))return}catch(_){}b.hidden=false;document.getElementById("gbar-x").addEventListener("click",function(){b.hidden=true;try{sessionStorage.setItem("gbar-x","1")}catch(_){}})})();</script>
 <a class="skip" href="#inhalt">Перейти до змісту</a>
@@ -1287,17 +1313,78 @@ article.post a.inl{color:#9A6424;text-decoration:underline;text-underline-offset
       <button class="burger" type="button" aria-label="Меню" aria-expanded="false" aria-controls="mnav"><span></span></button>
     </div>
   </nav>
-  <div class="mnav" id="mnav">
-    <div class="wrap">
-      <a class="ml" href="#ablauf">Демо</a>
-      <a class="ml" href="#pakete">Пакети</a>
-      <a class="ml" href="#beispiele">Приклади</a>
-      <a class="ml" href="#about">Про мене</a>
-      <a class="ml" href="/uk/blog/">Блог</a>
-      <a class="cta-m" href="#contact">Безкоштовне демо</a>
+</header>
+<style>
+.fxb{position:relative;overflow:hidden;isolation:isolate;display:inline-flex;align-items:center;justify-content:center;gap:12px;border-radius:999px!important;transition:color .45s cubic-bezier(.2,.8,.2,1),box-shadow .3s}
+.fxb::before{content:"";position:absolute;inset:0;z-index:-1;border-radius:inherit;background:#1E2A4A;transform:translateY(101%);transition:transform .55s cubic-bezier(.2,.8,.2,1)}
+.fxb:hover::before,.fxb:active::before,.fxb:focus-visible::before{transform:none}
+.fxb:hover,.fxb:active{transform:none!important}
+.fxb .ar{width:26px;height:26px;flex:0 0 26px;border-radius:50%;display:grid;place-items:center;background:rgba(255,255,255,.2);font-size:14px;line-height:1;transition:transform .45s cubic-bezier(.2,.8,.2,1)}
+.fxb:hover .ar,.fxb:active .ar{transform:rotate(-45deg)}
+.pkg-btn.fxb{padding-left:22px;padding-right:12px;justify-content:space-between}
+.pkg-btn.fxb::before{background:var(--amber)}.pkg.feat .pkg-btn.fxb::before,.ctotal .pkg-btn.fxb::before{background:#1E2A4A}
+@media(prefers-reduced-motion:reduce){.fxb::before,.fxb .ar{transition:none}}
+.bm .btn-demo{min-height:52px;padding:12px 14px 12px 24px;font-weight:700;font-size:15px;text-decoration:none}
+
+.burger{display:inline-flex!important}
+.bm{position:fixed;inset:0;z-index:900;background:#1E2A4A;color:#fff;display:flex;flex-direction:column;padding:14px clamp(20px,5vw,72px) 24px;overflow:auto;
+ clip-path:circle(0% at calc(100% - 44px) 34px);visibility:hidden;transition:clip-path .9s cubic-bezier(.76,0,.24,1),visibility 0s .9s}
+.bm.open{clip-path:circle(150% at calc(100% - 44px) 34px);visibility:visible;transition:clip-path .9s cubic-bezier(.76,0,.24,1),visibility 0s}
+.bm-top{display:flex;align-items:center;justify-content:space-between;max-width:1300px;width:100%;margin:0 auto;min-height:50px}
+.bm-brand{display:flex;align-items:center;gap:10px;font-weight:600;font-size:15px;color:#fff}
+.bm-brand img{width:36px;height:36px}
+.bm-x{width:46px;height:46px;border-radius:50%;border:0;background:#fff;color:#1E2A4A;cursor:pointer;display:grid;place-items:center}
+.bm-x svg{width:20px;height:20px}.bm-x:focus-visible,.bm a:focus-visible{outline:2px solid #E8A84F;outline-offset:3px}
+.bm-grid{flex:1;display:grid;grid-template-columns:1.4fr 1fr;gap:40px;align-items:center;max-width:1300px;width:100%;margin:24px auto 0}
+.bm-list{list-style:none;counter-reset:m;margin:0;padding:0}
+.bm-list li{counter-increment:m;overflow:hidden}
+.bm-list a{display:flex;align-items:baseline;gap:18px;font-family:'DM Serif Display',Georgia,serif;font-size:clamp(38px,min(6.2vw,9vh),92px);line-height:1.15;white-space:nowrap;letter-spacing:-.01em;color:#fff;transform:translateY(110%);transition:transform .9s cubic-bezier(.2,.8,.2,1),color .3s}
+.bm-list a::before{content:"0" counter(m);font-family:'DM Sans',sans-serif;font-size:13px;letter-spacing:.2em;opacity:.45;transform:translateY(-1.6em)}
+.bm-list a small{font-family:'DM Sans',sans-serif;font-size:14px;opacity:.55;align-self:center;white-space:normal}
+.bm-list a:hover{color:#F3C98F;font-style:italic}
+.bm.open .bm-list a{transform:none}
+.bm-list li:nth-child(2) a{transition-delay:.06s}.bm-list li:nth-child(3) a{transition-delay:.12s}.bm-list li:nth-child(4) a{transition-delay:.18s}.bm-list li:nth-child(5) a{transition-delay:.24s}.bm-list li:nth-child(6) a{transition-delay:.3s}
+.bm-pic{position:relative;aspect-ratio:3/4;border-radius:220px 220px 24px 24px;overflow:hidden;max-height:62vh;justify-self:end;width:min(100%,420px);margin:0;background:#2D3F6B;opacity:0;transform:scale(.92);transition:opacity .8s .3s,transform 1.2s .3s cubic-bezier(.2,.8,.2,1)}
+.bm.open .bm-pic{opacity:1;transform:none}
+.bm-pic img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 0;transition:opacity .5s}
+.bm-pic figcaption{position:absolute;left:0;right:0;bottom:0;padding:14px 18px;background:linear-gradient(transparent,rgba(0,0,0,.55));color:#fff;font-size:13px}
+.bm-foot{max-width:1300px;width:100%;margin:30px auto 0;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:18px;padding-top:22px;border-top:1px solid rgba(255,255,255,.16);font-size:14px;opacity:0;transition:opacity .6s .5s}
+.bm.open .bm-foot{opacity:1}
+.bm-row{display:flex;flex-wrap:wrap;align-items:center;gap:8px 18px}
+.bm-link{display:inline-flex;align-items:center;gap:8px;min-height:44px;color:rgba(255,255,255,.85)}
+.bm-link:hover{color:#F3C98F}.bm-link svg{width:20px;height:20px}
+.bm-lang{display:flex;padding:3px;border-radius:999px;border:1px solid rgba(255,255,255,.16)}
+.bm-lang a{padding:9px 13px;border-radius:999px;font-size:12px;font-weight:700;letter-spacing:.06em;color:rgba(255,255,255,.6)}
+.bm-lang a.on{background:#fff;color:#1E2A4A}
+.bm .fxb{background:#fff;color:#1E2A4A;box-shadow:none}.bm .fxb::before{background:#D48B3A}.bm .fxb:hover,.bm .fxb:active{color:#fff}
+.bm .fxb .ar{background:#1E2A4A;color:#fff}
+body.bm-lock{overflow:hidden}
+@media(max-width:860px){.bm-grid{grid-template-columns:1fr}.bm-pic{display:none}.bm-list a{font-size:clamp(34px,10.5vw,48px);gap:14px}.bm-list a small{display:none}
+ .bm-foot{flex-direction:column;align-items:flex-start}.bm-foot .fxb{width:100%;justify-content:space-between}}
+@media(prefers-reduced-motion:reduce){.bm,.bm-list a,.bm-pic,.bm-foot{transition:none!important}}
+@media print{.bm{display:none}}
+</style>
+<div class="bm" id="mnav" role="dialog" aria-modal="true" aria-label="Menu" aria-hidden="true" inert>
+  <div class="bm-top"><a class="bm-brand" href="/uk/"><img src="/images/logo-white-128.webp" width="36" height="36" alt="" aria-hidden="true">Olha Polishchuk</a><button type="button" class="bm-x" aria-label="Закрити меню"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+  <div class="bm-grid">
+    <ul class="bm-list">
+      <li><a href="#ablauf" data-pic="/images/shots/rose-d.webp" data-cap="Демо ROSÉ">Демо <small>як це працює</small></a></li>
+      <li><a href="#pakete" data-pic="/images/shots/midna-d.webp" data-cap="Демо MIDNA">Пакети <small>ціни від 19 €</small></a></li>
+      <li><a href="#beispiele" data-pic="/images/shots/elle-d.webp" data-cap="Демо Elle&#x27;s">Приклади <small>сайти для студій</small></a></li>
+      <li><a href="#about" data-pic="/images/olha-portrait-480.webp" data-cap="Olha Polishchuk">Про мене</a></li>
+      <li><a href="/uk/blog/" data-pic="/images/shots/lila-d.webp" data-cap="Демо LILA">Блог</a></li>
+    </ul>
+    <figure class="bm-pic"><img data-src="/images/shots/rose-d.webp" alt=""><figcaption>Демо ROSÉ</figcaption></figure>
+  </div>
+  <div class="bm-foot">
+    <a class="btn-demo fxb" href="#contact" data-umami-event="demo-cta-hero" data-umami-event-wo="menu">Безкоштовне демо вашого сайту<span class="ar" aria-hidden="true">→</span></a>
+    <div class="bm-row">
+      <a class="bm-link" href="https://wa.me/380666578075?text=%D0%A1%D0%90%D0%99%D0%A2%20%E2%80%94%20%D0%B4%D0%BE%D0%B1%D1%80%D0%B8%D0%B9%20%D0%B4%D0%B5%D0%BD%D1%8C%21%20%D0%A5%D0%BE%D1%87%D1%83%20%D0%B1%D0%B5%D0%B7%D0%BA%D0%BE%D1%88%D1%82%D0%BE%D0%B2%D0%BD%D0%B5%20%D0%B4%D0%B5%D0%BC%D0%BE.%20%D0%9C%D1%96%D0%B9%20Instagram%3A%20" target="_blank" rel="noopener" data-umami-event="whatsapp-menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a9 9 0 0 1-13.4 7.9L3 21l1.2-4.4A9 9 0 1 1 21 12z"/></svg>WhatsApp</a>
+      <a class="bm-link" href="https://www.instagram.com/olha.polishchuk.web/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/></svg>@olha.polishchuk.web</a>
+      <div class="bm-lang" role="group" aria-label="Language"><a href="/" hreflang="de" lang="de" translate="no">DE</a><a href="/ru/" hreflang="ru" lang="ru" translate="no">RU</a><a href="/uk/" hreflang="uk" lang="uk" translate="no" class="on" aria-current="true">UA</a></div>
     </div>
   </div>
-</header>
+</div>
 
 <main id="inhalt" tabindex="-1">
 
@@ -1309,7 +1396,7 @@ article.post a.inl{color:#9A6424;text-decoration:underline;text-underline-offset
       <p class="hero-claim">Клієнти шукають вас у Google. Покажу, як може виглядати ваш сайт, — <em>безкоштовно, за 2–3 дні</em>.</p>
       <p class="hero-sub">Надішліть посилання на ваш Instagram — я зберу демо-сайт із вашими фото й послугами та заразом подивлюся, як вас видно в Google Картах. Сподобається — домовимося про ціну письмово. Ні — демо видаляю, ви нічого не винні.</p>
       <div class="hero-btns">
-        <a href="#contact" class="btn-demo" data-umami-event="demo-cta-hero" data-umami-event-wo="hero">Отримати безкоштовне демо →</a>
+        <a href="#contact" class="btn-demo fxb" data-umami-event="demo-cta-hero" data-umami-event-wo="hero">Отримати безкоштовне демо<span class="ar" aria-hidden="true">→</span></a>
         <a href="https://wa.me/380666578075?text=%D0%A1%D0%90%D0%99%D0%A2%20%E2%80%94%20%D0%B4%D0%BE%D0%B1%D1%80%D0%B8%D0%B9%20%D0%B4%D0%B5%D0%BD%D1%8C%21%20%D0%A5%D0%BE%D1%87%D1%83%20%D0%B1%D0%B5%D0%B7%D0%BA%D0%BE%D1%88%D1%82%D0%BE%D0%B2%D0%BD%D0%B5%20%D0%B4%D0%B5%D0%BC%D0%BE.%20%D0%9C%D1%96%D0%B9%20Instagram%3A%20" class="btn-wa" target="_blank" rel="noopener" data-umami-event="demo-whatsapp" data-umami-event-wo="hero"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a9 9 0 0 1-13.4 7.9L3 21l1.2-4.4A9 9 0 1 1 21 12z"/><path d="M9 9.5c0 3 2.5 5.5 5.5 5.5"/></svg>Написати «САЙТ» у WhatsApp</a>
       </div>
       <p class="hero-under"><span>Демо готую за 2–3 робочі дні.</span><a href="#pakete">Пакети та ціни</a></p>
@@ -1503,12 +1590,12 @@ article.post a.inl{color:#9A6424;text-decoration:underline;text-underline-offset
   <div class="wrap">
     <div class="sec-label">Як ми працюємо</div>
     <h2 class="sec-title">Три кроки — і у вас є сайт</h2>
-    <ol class="steps3">
-      <li class="step"><div class="step-num" aria-hidden="true">1</div><h3>Демо</h3><p>Ви надсилаєте посилання на Instagram. За 2–3 робочі дні я збираю ваш сайт із вашими фото й заразом дивлюся ваш профіль у Google.</p></li>
-      <li class="step"><div class="step-num" aria-hidden="true">2</div><h3>Рішення</h3><p>Подобається — домовляємося про ціну й термін письмово. Не подобається — демо видаляю, ви нічого не винні.</p></li>
-      <li class="step"><div class="step-num" aria-hidden="true">3</div><h3>Запуск</h3><p>Ваш домен, профіль у Google, правки. Рахунок — лише після виконання.</p></li>
+    <ol class="stc">
+      <li class="rv"><b aria-hidden="true">01</b><h3>Демо</h3><p>Ви надсилаєте посилання на Instagram. За 2–3 робочі дні я збираю ваш сайт із вашими фото й заразом дивлюся ваш профіль у Google.</p></li>
+      <li class="rv d1"><b aria-hidden="true">02</b><h3>Рішення</h3><p>Подобається — домовляємося про ціну й термін письмово. Не подобається — демо видаляю, ви нічого не винні.</p></li>
+      <li class="rv d2"><b aria-hidden="true">03</b><h3>Запуск</h3><p>Ваш домен, профіль у Google, правки. Рахунок — лише після виконання.</p></li>
     </ol>
-    <div class="st-cta"><a href="#contact" class="btn-demo" data-umami-event="demo-cta-hero" data-umami-event-wo="ablauf">Отримати безкоштовне демо →</a></div>
+    <div class="st-cta"><a href="#contact" class="btn-demo fxb" data-umami-event="demo-cta-hero" data-umami-event-wo="ablauf">Отримати безкоштовне демо<span class="ar" aria-hidden="true">→</span></a></div>
   </div>
 </section>
 
@@ -1535,7 +1622,7 @@ article.post a.inl{color:#9A6424;text-decoration:underline;text-underline-offset
           <li>Impressum і Datenschutz</li>
           <li>1 дрібна правка на місяць від мене (текст, ціна, години, фото) — і самі можете змінювати за посиланням</li>
         </ul>
-        <p class="pr-rent">Сайт в оренду: працює, поки діє підписка.</p>
+        <div class="pr-try" id="website-abo"><p>Хочете спершу спробувати самі? <b>Зберіть чернетку свого сайту.</b></p><a href="/website-selbst/?lang=uk" data-umami-event="website-selbst-teaser">Спробувати →</a></div>
         <button type="button" class="pr-add" id="prAdd">+ Додати опції</button>
       </article>
       <div class="calc" id="rechner">
@@ -1552,7 +1639,7 @@ article.post a.inl{color:#9A6424;text-decoration:underline;text-underline-offset
           <div class="t-row"><span>Разово</span><b id="tOnce">0 €</b></div>
           <div class="t-row m"><span>Щомісяця</span><b>19 €</b></div>
           <div class="t-start">стартовий внесок 0 € · мінімум 12 міс. · або 228 € одразу за рік</div>
-          <a href="#contact" class="pkg-btn" data-umami-event="paket-anfragen" data-umami-event-paket="start">Отримати безкоштовне демо →</a>
+          <a href="#contact" class="pkg-btn fxb" data-umami-event="paket-anfragen" data-umami-event-paket="start">Отримати безкоштовне демо<span class="ar" aria-hidden="true">→</span></a>
           <a href="#" class="wa-send" id="waSend" target="_blank" rel="noopener">Надіслати мій вибір у WhatsApp</a>
         </div>
       </div>
@@ -1575,7 +1662,7 @@ article.post a.inl{color:#9A6424;text-decoration:underline;text-underline-offset
           <li>2 кола правок — можна переробити після перегляду</li>
         </ul>
         <p class="pkg-term">Термін: 1–2 тижні.</p>
-        <a href="#contact" class="pkg-btn" data-umami-event="paket-anfragen" data-umami-event-paket="B">Почати з безкоштовного демо</a>
+        <a href="#contact" class="pkg-btn fxb" data-umami-event="paket-anfragen" data-umami-event-paket="B">Почати з безкоштовного демо<span class="ar" aria-hidden="true">→</span></a>
       </article>
       <article class="pkg feat" id="paket-ab">
         <div class="pkg-badge">Рекомендую</div>
@@ -1590,7 +1677,7 @@ article.post a.inl{color:#9A6424;text-decoration:underline;text-underline-offset
           <li>QR-код для відгуків</li>
         </ul>
         <p class="pkg-term">Термін: близько 2 тижнів після ваших матеріалів.</p>
-        <a href="#contact" class="pkg-btn" data-umami-event="paket-anfragen" data-umami-event-paket="AB">Почати з безкоштовного демо →</a>
+        <a href="#contact" class="pkg-btn fxb" data-umami-event="paket-anfragen" data-umami-event-paket="AB">Почати з безкоштовного демо<span class="ar" aria-hidden="true">→</span></a>
       </article>
     </div>
     <div class="pr-vs">
@@ -1599,7 +1686,6 @@ article.post a.inl{color:#9A6424;text-decoration:underline;text-underline-offset
       <p>Не хочете платити одразу — беріть підписку. Працюєте надовго — вигідніше купити один раз.</p>
     </div>
     <div class="ws-strip" id="paket-a"><p>Потрібен лише профіль у Google Картах? <b>Google-профіль — 150 €</b>: категорії, опис німецькою, фото, години, 3 публікації, QR-код для відгуків.</p><a href="#contact" data-umami-event="paket-anfragen" data-umami-event-paket="A">Обговорити →</a></div>
-    <div class="ws-strip" id="website-abo"><p>Хочете спершу спробувати самі? <b>Зберіть чернетку свого сайту за 5 хвилин.</b></p><a href="/website-selbst/?lang=uk" data-umami-event="website-selbst-teaser">Спробувати →</a></div>
     <div class="ws-strip gs-strip"><p>🎁 <b>Подарувати сайт?</b> Сертифікат на 100 € — подруга отримує Сайт-старт.</p><a href="#geschenk" data-umami-event="geschenk-paket">Детальніше →</a></div>
     <div class="after" id="nach-dem-start">
       <div class="sec-label">Після запуску</div>
@@ -2043,12 +2129,21 @@ article.post a.inl{color:#9A6424;text-decoration:underline;text-underline-offset
 <div class="mbar wait" id="mbar"><a class="mb-demo" href="#contact" data-umami-event="demo-cta-hero" data-umami-event-wo="bar">Безкоштовне демо</a><a class="mb-wa" href="https://wa.me/380666578075?text=%D0%A1%D0%90%D0%99%D0%A2%20%E2%80%94%20%D0%B4%D0%BE%D0%B1%D1%80%D0%B8%D0%B9%20%D0%B4%D0%B5%D0%BD%D1%8C%21%20%D0%A5%D0%BE%D1%87%D1%83%20%D0%B1%D0%B5%D0%B7%D0%BA%D0%BE%D1%88%D1%82%D0%BE%D0%B2%D0%BD%D0%B5%20%D0%B4%D0%B5%D0%BC%D0%BE.%20%D0%9C%D1%96%D0%B9%20Instagram%3A%20" target="_blank" rel="noopener" aria-label="WhatsApp" data-umami-event="demo-whatsapp" data-umami-event-wo="bar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a9 9 0 0 1-13.4 7.9L3 21l1.2-4.4A9 9 0 1 1 21 12z"/><path d="M9 9.5c0 3 2.5 5.5 5.5 5.5"/></svg></a></div>
 <script>{const b=document.getElementById("mbar"),h=document.getElementById("top"),c=document.getElementById("contact");if(b&&h&&"IntersectionObserver"in window){let top=true,ct=false;const u=()=>b.classList.toggle("wait",top||ct);new IntersectionObserver(e=>{top=e[0].isIntersecting;u()},{threshold:.15}).observe(h);if(c)new IntersectionObserver(e=>{ct=e[0].isIntersecting;u()},{threshold:.2}).observe(c);}else if(b)b.classList.remove("wait")}</script>
 <script>
-(function(){var h=document.getElementById('hdr');if(!h)return;var b=h.querySelector('.burger');
-function set(o){h.classList.toggle('open',o);b.setAttribute('aria-expanded',o?'true':'false');}
-b.addEventListener('click',function(){set(!h.classList.contains('open'));});
-h.querySelectorAll('.mnav a').forEach(function(a){a.addEventListener('click',function(){set(false);});});
-document.addEventListener('keydown',function(e){if(e.key==='Escape')set(false);});
-window.addEventListener('resize',function(){if(window.innerWidth>980)set(false);});})();
+(function(){var h=document.getElementById('hdr'),m=document.getElementById('mnav');if(!h||!m)return;
+var b=h.querySelector('.burger'),x=m.querySelector('.bm-x'),img=m.querySelector('.bm-pic img'),cap=m.querySelector('.bm-pic figcaption');
+function set(o){m.classList.toggle('open',o);document.body.classList.toggle('bm-lock',o);b.setAttribute('aria-expanded',o?'true':'false');
+ m.setAttribute('aria-hidden',o?'false':'true');if(o){m.removeAttribute('inert');if(img&&!img.getAttribute('src')&&getComputedStyle(img.parentNode).display!=='none')img.src=img.dataset.src;
+ setTimeout(function(){x.focus()},60);try{window.umami&&umami.track('menu-oeffnen')}catch(_){}}else{m.setAttribute('inert','');b.focus({preventScroll:true});}}
+b.addEventListener('click',function(){set(!m.classList.contains('open'))});x.addEventListener('click',function(){set(false)});
+m.querySelectorAll('a').forEach(function(a){a.addEventListener('click',function(){set(false)});
+ a.addEventListener('mouseenter',function(){if(!a.dataset.pic||!img||getComputedStyle(img.parentNode).display==='none')return;img.style.opacity=0;
+  setTimeout(function(){img.src=a.dataset.pic;img.style.opacity=1;if(cap)cap.textContent=a.dataset.cap||''},180)})});
+document.addEventListener('keydown',function(e){if(e.key==='Escape'&&m.classList.contains('open'))set(false)});})();
+</script>
+<script>
+(function(){if(!('IntersectionObserver' in window))return;document.documentElement.classList.add('js-rv');
+var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{threshold:.15});
+document.querySelectorAll('.rv').forEach(function(el){io.observe(el)});})();
 </script>
 <script>
 (function(){

@@ -1033,7 +1033,8 @@ for _l, _d in EXTRA.items():
 # ---- Редизайн 17.12.2026: новые тексты главной (redesign.py) поверх старых ----
 import redesign as RDM  # noqa: E402
 import geschenk as GS  # noqa: E402
-import preise as PR  # noqa: E402  (21.12: «Старт 19 € + опции» с калькулятором)
+import preise as PR  # noqa: E402
+import fx as FX  # noqa: E402  (21.12: заставка, большое меню, «живые» кнопки, карточки шагов)  (21.12: «Старт 19 € + опции» с калькулятором)
 import galerie as G  # noqa: E402  (20.12: галерея примеров «хочу такой же»)
 for _l in ("de", "uk", "ru"):
     _r = RDM.RD[_l]
@@ -1304,22 +1305,12 @@ def header_html(lang, home=True, alt_paths=None, current=None):
         w('<a href="%s" hreflang="%s" lang="%s" translate="no"%s>%s</a>' % (alt[l2], l2, l2, cur, LABELS[l2]))
     w('</div>\n      <a href="%s#contact" class="cta-nav" data-umami-event="demo-cta-hero" data-umami-event-wo="header">%s</a>\n' % (base, esc(t["cta_nav"])))
     w('      <button class="burger" type="button" aria-label="%s" aria-expanded="false" aria-controls="mnav"><span></span></button>\n' % MENU_LABEL[lang])
-    w('    </div>\n  </nav>\n  <div class="mnav" id="mnav">\n    <div class="wrap">\n')
-    for href, label, key in links:
-        w('      <a class="ml" href="%s">%s</a>\n' % (href, esc(label)))
-    w('      <a class="cta-m" href="%s#contact">%s</a>\n    </div>\n  </div>\n</header>\n\n' % (base, esc(t["cta_nav"])))
+    w('    </div>\n  </nav>\n</header>\n')
+    w(FX.menu_html(lang, links, alt, LABELS, "/" + PATHS[lang], base + "#contact", WA_NUM, t["wa_text"]))   # 21.12: большое меню
     return "".join(o)
 
 
-BURGER_JS = """<script>
-(function(){var h=document.getElementById('hdr');if(!h)return;var b=h.querySelector('.burger');
-function set(o){h.classList.toggle('open',o);b.setAttribute('aria-expanded',o?'true':'false');}
-b.addEventListener('click',function(){set(!h.classList.contains('open'));});
-h.querySelectorAll('.mnav a').forEach(function(a){a.addEventListener('click',function(){set(false);});});
-document.addEventListener('keydown',function(e){if(e.key==='Escape')set(false);});
-window.addEventListener('resize',function(){if(window.innerWidth>980)set(false);});})();
-</script>
-"""
+BURGER_JS = FX.MENU_JS + FX.RV_JS   # 21.12: большое меню (раньше — выпадающий список .mnav)
 
 
 # Кнопка «наверх» (17.12.2026): появляется после первого экрана; над кнопкой WhatsApp, на телефоне — над нижней панелью
@@ -1539,11 +1530,12 @@ def render(lang):
     w('<link rel="alternate" hreflang="x-default" href="%s">\n' % SITE)
     w(jsonld(lang, t))
     w('<link rel="preload" href="/fonts/dm-serif-display-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>\n')
-    w('<style>\n/* Schriften lokal gehostet (keine Verbindung zu Google Fonts) */\n' + FONTS + CSS + PZ_CSS + RDM.CSS + RDM.TALK_CSS + PR.CSS + GS.CSS + G.CSS + '</style>\n' + analytics_html() + '</head>\n<body>\n\n')
+    w('<style>\n/* Schriften lokal gehostet (keine Verbindung zu Google Fonts) */\n' + FONTS + CSS + PZ_CSS + RDM.CSS + RDM.TALK_CSS + PR.CSS + FX.CSS + GS.CSS + G.CSS + '</style>\n' + analytics_html() + '</head>\n<body>\n\n')
 
     # header (+ плашка языка на DE-странице для браузеров ru/uk)
     if lang == "de":
         w(RDM.lang_hint_html())
+    w(FX.pre_html(lang))   # 21.12: заставка с именем (один раз за визит)
     w(GS.bar_html(lang))   # сезонная плашка сертификата (до 06.01.2027)
     w(header_html(lang))
 
@@ -1753,7 +1745,7 @@ def main():
         d = os.path.join(root, PATHS[lang])
         os.makedirs(d, exist_ok=True)
         with open(os.path.join(d, "index.html"), "w", encoding="utf-8", newline="\n") as f:
-            f.write(render(lang))
+            f.write(FX.buttons(render(lang)))
         print("ok", lang, os.path.join(d, "index.html"))
         d2 = os.path.join(root, PJ_PATHS[lang])
         os.makedirs(d2, exist_ok=True)
