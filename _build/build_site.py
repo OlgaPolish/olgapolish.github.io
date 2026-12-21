@@ -10,7 +10,7 @@ import os
 import sys
 
 SITE = "https://olhapolishchuk.de/"
-EMAIL = "olha.polishchuk.web@gmail.com"
+EMAIL = "hello@olhapolishchuk.de"
 WA_NUM = "380666578075"
 LINKEDIN = "https://linkedin.com/in/olha-882b30113"
 PATHS = {"de": "", "uk": "uk/", "ru": "ru/"}
@@ -1033,6 +1033,7 @@ for _l, _d in EXTRA.items():
 # ---- Редизайн 17.12.2026: новые тексты главной (redesign.py) поверх старых ----
 import redesign as RDM  # noqa: E402
 import geschenk as GS  # noqa: E402
+import preise as PR  # noqa: E402  (21.12: «Старт 19 € + опции» с калькулятором)
 import galerie as G  # noqa: E402  (20.12: галерея примеров «хочу такой же»)
 for _l in ("de", "uk", "ru"):
     _r = RDM.RD[_l]
@@ -1538,7 +1539,7 @@ def render(lang):
     w('<link rel="alternate" hreflang="x-default" href="%s">\n' % SITE)
     w(jsonld(lang, t))
     w('<link rel="preload" href="/fonts/dm-serif-display-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>\n')
-    w('<style>\n/* Schriften lokal gehostet (keine Verbindung zu Google Fonts) */\n' + FONTS + CSS + PZ_CSS + RDM.CSS + RDM.TALK_CSS + GS.CSS + G.CSS + '</style>\n' + analytics_html() + '</head>\n<body>\n\n')
+    w('<style>\n/* Schriften lokal gehostet (keine Verbindung zu Google Fonts) */\n' + FONTS + CSS + PZ_CSS + RDM.CSS + RDM.TALK_CSS + PR.CSS + GS.CSS + G.CSS + '</style>\n' + analytics_html() + '</head>\n<body>\n\n')
 
     # header (+ плашка языка на DE-странице для браузеров ru/uk)
     if lang == "de":
@@ -1636,7 +1637,7 @@ try{window.umami&&umami.track("quiz-"+o.dataset.n)}catch(_){}}))}}</script>\n\n'
         w('    </div>\n')
     # Как работаем (3 шага) → Пакеты (3 карточки + «Сайт сама» + «После запуска»)
     w(RDM.steps_html(lang))
-    w(RDM.packages_html(lang, WS_URL).replace('    <div class="after"', GS.strip_html(lang) + '    <div class="after"', 1))
+    w(PR.packages_html(lang, WS_URL, WA_NUM, RDM.RD[lang]).replace('    <div class="after"', GS.strip_html(lang) + '    <div class="after"', 1))
     # Подарочный сертификат (17.12.2026)
     w(GS.section_html(lang, WA_NUM, ICON["wa"], GIFT_LINK))
 
