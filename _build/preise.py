@@ -5,6 +5,7 @@
 
 ВСЕ ЦЕНЫ — в PRICES ниже (одни на три языка). Тексты — в TX[lang].
 """
+import datetime
 import html
 import json
 
@@ -30,19 +31,33 @@ PRICES = {
     ],
 }
 
+# Акция «эффекты за те же 19 €»: видна до 31.01.2027 включительно (время Берлина), потом исчезает сама —
+# в браузере по дате, при сборке после этой даты в HTML не попадает.
+PROMO_UNTIL = "2027-02-01"
+
 TX = {
     "ru": dict(
         label="Пакеты и цены", title="Сайт от {m} € в месяц — <em>или свой навсегда</em>",
         sub="Начните с подписки без стартового взноса и добавьте то, что нужно именно вам. Или купите сайт один раз — без ежемесячной оплаты.",
-        common=["Бесплатное демо до оплаты", "Общаемся по-русски или по-украински", "Домен на ваше имя", "Impressum и Datenschutz", "Цены без НДС и окончательные"],
+        common=["Бесплатное демо до оплаты", "Общаемся по-русски или по-украински", "Помогу с доменом на ваше имя", "Impressum и Datenschutz", "Цены без НДС и окончательные"],
         st_tag="Основа", st_name="Старт под ключ", per_month="/ мес.",
         st_year="или <b>{y} € сразу за год</b> — одним платежом, без ежемесячных списаний",
-        st_start="<b>0 € стартовый взнос.</b> Минимальный срок {t} месяцев, потом отмена в любой момент.",
-        st_desc="Делаю я — из вашего демо:",
+        st_start="<b>0 € за старт.</b> Минимум {t} месяцев, потом можно отменить в любой месяц.",
+        st_desc="Самый простой шаблон: быстро, аккуратно, без лишнего.",
         st_items=["одна страница, 5 разделов: обо мне · услуги и цены · фото · отзывы · контакты",
-                  "готовый бьюти-шаблон: меняю цвета и фото под вас", "один язык — немецкий", "кнопка WhatsApp",
-                  "домен .de на ваше имя, хостинг и SSL", "Impressum и Datenschutz",
-                  "1 мелкая правка в месяц от меня (текст, цена, часы, фото) — и сами можете менять по ссылке"],
+                  "один язык", "фото из вашего Instagram", "кнопка WhatsApp или Instagram",
+                  "хостинг и SSL включены", "Impressum и Datenschutz", "одна мелкая правка в месяц"],
+        dom_q="Хотите красивое имя сайта, например ваше-имя.de?",
+        dom_p="Домен покупается отдельно, обычно около 6 € в год. Я помогу:",
+        dom_steps=["Вы придумываете 2–3 имени, я проверяю, какое свободно.",
+                   "Покупаете домен на своё имя, я подсказываю каждый шаг.",
+                   "Я подключаю его к вашему сайту."],
+        dom_end="Домен ваш и останется вашим, даже если вы отмените подписку.",
+        promo_tag="Акция", promo_h="До 31 января: сайт с эффектами — за те же {m} € в месяц",
+        promo_p="Анимации, большое меню и живые фото — без доплаты. Один язык, 0 € за старт, минимум {t} месяцев.",
+        promo_keep="",
+        promo_btn="Получить бесплатное демо →",
+        promo_design="свои цвета и шрифты (эффекты и большое меню до 31 января уже входят)",
         st_rent="Сайт в аренду: работает, пока действует подписка.", st_add="+ Добавить опции",
         c_title="Соберите свой сайт", c_sub="Добавьте к «Старту» то, что нужно именно вам. Опции оплачиваются один раз при запуске.",
         c_open="Выбрать опции", c_close="Свернуть опции", c_count="{n} опций по желанию", c_sel="выбрано опций: {n}",
@@ -60,11 +75,11 @@ TX = {
         up_text="Выгоднее <b class=\"up-name\"></b> — всё включено и без ежемесячной оплаты.", up_save="Ваша экономия:",
         up_site="«Свой сайт» за {p} €", up_ab="«Сайт + Google» за {p} €",
         up_note="Сравнение за первый год: опции {o} € + {t} × {m} €.", up_l3=" Третий язык к пакету — тоже +{p} €.", up_link="Посмотреть пакет ↓",
-        t_once="Разово", t_month="Ежемесячно", t_start="стартовый взнос 0 € · минимум {t} мес. · или {y} € сразу за год",
+        t_once="Разово", t_month="Ежемесячно", t_start="0 € за старт · минимум {t} мес. · или {y} € сразу за год",
         demo="Получить бесплатное демо →", wa_btn="Отправить мой выбор в WhatsApp",
         wa_hi="Здравствуйте, Оля! Хочу сайт «Старт под ключ» за {m} €/мес.", wa_opts="Опции:", wa_once="Разово:",
         wa_none="Пока без опций.", wa_end="Хочу бесплатное демо.",
-        full_h="Или сразу свой сайт — навсегда", full_sub="Один платёж, без абонплаты. Сайт принадлежит вам, хостинг бесплатный.",
+        full_h="Или сразу свой сайт — навсегда", full_sub="Один платёж, без абонплаты. Сайт принадлежит вам, хостинг бесплатный. Домен оплачивается отдельно — помогу оформить на ваше имя.",
         once="разово", own="Сайт ваш навсегда · хостинг бесплатный · без абонплаты",
         b_name="Свой сайт", b_was="по отдельности — {s} € + {m} €/мес",
         b_items=["второй язык: немецкий + RU или UA, с переключателем", "дизайн под вашу студию", "до 8 разделов",
@@ -86,15 +101,25 @@ TX = {
     "uk": dict(
         label="Пакети та ціни", title="Сайт від {m} € на місяць — <em>або свій назавжди</em>",
         sub="Почніть із підписки без стартового внеску й додайте те, що потрібно саме вам. Або купіть сайт один раз — без щомісячної оплати.",
-        common=["Безкоштовне демо до оплати", "Спілкуємося українською або російською", "Домен на ваше ім'я", "Impressum і Datenschutz", "Ціни без ПДВ і остаточні"],
+        common=["Безкоштовне демо до оплати", "Спілкуємося українською або російською", "Допоможу з доменом на ваше ім'я", "Impressum і Datenschutz", "Ціни без ПДВ і остаточні"],
         st_tag="Основа", st_name="Старт під ключ", per_month="/ міс.",
         st_year="або <b>{y} € одразу за рік</b> — одним платежем, без щомісячних списань",
-        st_start="<b>0 € стартовий внесок.</b> Мінімальний строк {t} місяців, потім скасування будь-коли.",
-        st_desc="Роблю я — з вашого демо:",
+        st_start="<b>0 € за старт.</b> Мінімум {t} місяців, потім можна скасувати будь-якого місяця.",
+        st_desc="Найпростіший шаблон: швидко, акуратно, без зайвого.",
         st_items=["одна сторінка, 5 розділів: про мене · послуги й ціни · фото · відгуки · контакти",
-                  "готовий б'юті-шаблон: змінюю кольори й фото під вас", "одна мова — німецька", "кнопка WhatsApp",
-                  "домен .de на ваше ім'я, хостинг і SSL", "Impressum і Datenschutz",
-                  "1 дрібна правка на місяць від мене (текст, ціна, години, фото) — і самі можете змінювати за посиланням"],
+                  "одна мова", "фото з вашого Instagram", "кнопка WhatsApp або Instagram",
+                  "хостинг і SSL включено", "Impressum і Datenschutz", "одна дрібна правка на місяць"],
+        dom_q="Хочете гарне ім'я сайту, наприклад назва-студії.de?",
+        dom_p="Домен купується окремо, зазвичай близько 6 € на рік. Я допоможу:",
+        dom_steps=["Ви придумуєте 2–3 імені, я перевіряю, яке вільне.",
+                   "Купуєте домен на своє ім'я, я підказую кожен крок.",
+                   "Я підключаю його до вашого сайту."],
+        dom_end="Домен ваш і залишиться вашим, навіть якщо ви скасуєте підписку.",
+        promo_tag="Акція", promo_h="До 31 січня: сайт з ефектами — за ті самі {m} € на місяць",
+        promo_p="Анімації, велике меню й живі фото — без доплати. Одна мова, 0 € за старт, мінімум {t} місяців.",
+        promo_keep="",
+        promo_btn="Отримати безкоштовне демо →",
+        promo_design="свої кольори й шрифти (ефекти та велике меню до 31 січня вже входять)",
         st_rent="Сайт в оренду: працює, поки діє підписка.", st_add="+ Додати опції",
         c_title="Зберіть свій сайт", c_sub="Додайте до «Старту» те, що потрібно саме вам. Опції оплачуються один раз під час запуску.",
         c_open="Обрати опції", c_close="Згорнути опції", c_count="{n} опцій на вибір", c_sel="обрано опцій: {n}",
@@ -112,11 +137,11 @@ TX = {
         up_text="Вигідніше <b class=\"up-name\"></b> — усе включено й без щомісячної оплати.", up_save="Ваша економія:",
         up_site="«Свій сайт» за {p} €", up_ab="«Сайт + Google» за {p} €",
         up_note="Порівняння за перший рік: опції {o} € + {t} × {m} €.", up_l3=" Третя мова до пакета — теж +{p} €.", up_link="Переглянути пакет ↓",
-        t_once="Разово", t_month="Щомісяця", t_start="стартовий внесок 0 € · мінімум {t} міс. · або {y} € одразу за рік",
+        t_once="Разово", t_month="Щомісяця", t_start="0 € за старт · мінімум {t} міс. · або {y} € одразу за рік",
         demo="Отримати безкоштовне демо →", wa_btn="Надіслати мій вибір у WhatsApp",
         wa_hi="Вітаю, Олю! Хочу сайт «Старт під ключ» за {m} €/міс.", wa_opts="Опції:", wa_once="Разово:",
         wa_none="Поки без опцій.", wa_end="Хочу безкоштовне демо.",
-        full_h="Або одразу свій сайт — назавжди", full_sub="Один платіж, без абонплати. Сайт належить вам, хостинг безкоштовний.",
+        full_h="Або одразу свій сайт — назавжди", full_sub="Один платіж, без абонплати. Сайт належить вам, хостинг безкоштовний. Домен оплачується окремо — допоможу оформити на ваше ім'я.",
         once="разово", own="Сайт ваш назавжди · хостинг безкоштовний · без абонплати",
         b_name="Свій сайт", b_was="окремо — {s} € + {m} €/міс.",
         b_items=["друга мова: німецька + UA або RU, з перемикачем", "дизайн під вашу студію", "до 8 розділів",
@@ -138,15 +163,25 @@ TX = {
     "de": dict(
         label="Pakete & Preise", title="Webseite ab {m} € im Monat — <em>oder für immer Ihre</em>",
         sub="Starten Sie mit dem Abo ohne Einrichtungsgebühr und wählen Sie dazu, was Sie wirklich brauchen. Oder kaufen Sie die Webseite einmal — ohne monatliche Kosten.",
-        common=["Kostenlose Demo vor der Zahlung", "Beratung auch auf Ukrainisch oder Russisch", "Domain auf Ihren Namen", "Impressum und Datenschutz", "Endpreise ohne Umsatzsteuer"],
+        common=["Kostenlose Demo vor der Zahlung", "Beratung auch auf Ukrainisch oder Russisch", "Hilfe bei der Domain auf Ihren Namen", "Impressum und Datenschutz", "Endpreise ohne Umsatzsteuer"],
         st_tag="Basis", st_name="Start-Webseite", per_month="/ Monat",
         st_year="oder <b>{y} € für das ganze Jahr</b> — eine Zahlung, keine monatlichen Abbuchungen",
-        st_start="<b>0 € Einrichtungsgebühr.</b> Mindestlaufzeit {t} Monate, danach jederzeit kündbar.",
-        st_desc="Ich mache alles — aus Ihrer Demo:",
+        st_start="<b>0 € Einrichtungsgebühr.</b> Mindestlaufzeit {t} Monate, danach monatlich kündbar.",
+        st_desc="Die einfachste Vorlage: schnell, sauber, ohne Extras.",
         st_items=["eine Seite, 5 Bereiche: über mich · Leistungen und Preise · Fotos · Bewertungen · Kontakt",
-                  "fertige Beauty-Vorlage: Farben und Fotos passe ich an Sie an", "eine Sprache — Deutsch", "WhatsApp-Button",
-                  ".de-Domain auf Ihren Namen, Hosting und SSL", "Impressum und Datenschutzerklärung",
-                  "1 kleine Änderung im Monat durch mich (Text, Preis, Öffnungszeiten, Foto) — und Sie können selbst per Link ändern"],
+                  "eine Sprache", "Fotos aus Ihrem Instagram", "WhatsApp- oder Instagram-Button",
+                  "Hosting und SSL inklusive", "Impressum und Datenschutzerklärung", "eine kleine Änderung im Monat"],
+        dom_q="Möchten Sie einen schönen Namen für Ihre Webseite, zum Beispiel ihr-name.de?",
+        dom_p="Die Domain kaufen Sie separat, meist für etwa 6 € im Jahr. Ich helfe Ihnen dabei:",
+        dom_steps=["Sie überlegen sich 2–3 Namen, ich prüfe, welcher frei ist.",
+                   "Sie kaufen die Domain auf Ihren Namen, ich begleite Sie bei jedem Schritt.",
+                   "Ich verbinde sie mit Ihrer Webseite."],
+        dom_end="Die Domain gehört Ihnen und bleibt Ihre, auch wenn Sie das Abo kündigen.",
+        promo_tag="Aktion", promo_h="Bis 31. Januar: Webseite mit Effekten — für dieselben {m} € im Monat",
+        promo_p="Animationen, großes Menü und lebendige Fotos — ohne Aufpreis. Eine Sprache, 0 € Einrichtungsgebühr, mindestens {t} Monate.",
+        promo_keep="",
+        promo_btn="Kostenlose Demo anfordern →",
+        promo_design="eigene Farben und Schriften (Effekte und großes Menü sind bis 31. Januar schon dabei)",
         st_rent="Webseite zur Miete: Sie läuft, solange das Abo besteht.", st_add="+ Optionen hinzufügen",
         c_title="Stellen Sie Ihre Webseite zusammen", c_sub="Wählen Sie zum „Start“ dazu, was Sie brauchen. Optionen zahlen Sie einmal beim Start.",
         c_open="Optionen wählen", c_close="Optionen zuklappen", c_count="{n} Optionen nach Wunsch", c_sel="gewählte Optionen: {n}",
@@ -168,7 +203,7 @@ TX = {
         demo="Kostenlose Demo anfordern →", wa_btn="Meine Auswahl per WhatsApp senden",
         wa_hi="Hallo Olha! Ich möchte die Start-Webseite für {m} € im Monat.", wa_opts="Optionen:", wa_once="Einmalig:",
         wa_none="Vorerst ohne Optionen.", wa_end="Ich möchte eine kostenlose Demo.",
-        full_h="Oder gleich Ihre eigene Webseite — für immer", full_sub="Eine Zahlung, kein Abo. Die Webseite gehört Ihnen, Hosting kostenlos.",
+        full_h="Oder gleich Ihre eigene Webseite — für immer", full_sub="Eine Zahlung, kein Abo. Die Webseite gehört Ihnen, Hosting kostenlos. Die Domain zahlen Sie separat — ich helfe bei der Anmeldung auf Ihren Namen.",
         once="einmalig", own="Für immer Ihre Webseite · Hosting kostenlos · kein Abo",
         b_name="Eigene Webseite", b_was="einzeln — {s} € + {m} € im Monat",
         b_items=["zweite Sprache: Deutsch + RU oder UA, mit Umschalter", "Design für Ihr Studio", "bis zu 8 Bereiche",
@@ -199,6 +234,24 @@ CSS = r"""
 .pr-common{display:flex;flex-wrap:wrap;gap:8px 10px;margin-bottom:30px;list-style:none;padding:0}
 .pr-common li{background:#fff;border:1px solid var(--line);border-radius:30px;padding:6px 14px;font-size:13.5px;color:var(--ink);display:inline-flex;align-items:center;gap:7px}
 .pr-common li::before{content:"✓";color:#188038;font-weight:700}
+.pr-promo{display:flex;align-items:center;justify-content:space-between;gap:18px 28px;flex-wrap:wrap;background:var(--ink);color:#fff;border-radius:14px;padding:24px 26px;margin-bottom:26px}
+.pr-promo[hidden]{display:none}
+.pr-promo>div{flex:1 1 380px}
+.pr-promo .pp-tag{display:inline-block;background:var(--amber);color:#1E2A4A;font-size:12.5px;font-weight:700;border-radius:20px;padding:3px 12px;margin-bottom:10px}
+.pr-promo h3{font-family:'DM Serif Display',serif;font-weight:400;font-size:clamp(1.35rem,2.3vw,1.8rem);line-height:1.2;margin-bottom:8px;color:#fff}
+.pr-promo p{font-size:15px;line-height:1.55;color:rgba(255,255,255,.86)}
+.pr-promo .pkg-btn{flex:0 0 auto;width:auto;background:var(--amber);color:#1E2A4A;padding-left:22px;padding-right:22px;margin:0}
+.pr-promo .pkg-btn:hover{background:var(--amber-light)}
+.pr-dom{margin-bottom:14px;font-size:14px}
+.pr-dom summary{cursor:pointer;padding:10px 12px 10px 16px;min-height:48px;font-weight:600;line-height:1.35;color:var(--ink);background:var(--amber-pale);border:1.5px solid var(--amber);border-radius:var(--r);list-style:none;display:flex;justify-content:space-between;align-items:center;gap:12px;transition:background .2s}
+.pr-dom summary:hover{background:#FBE8D2}
+.pr-dom summary::-webkit-details-marker{display:none}
+.pr-dom summary::after{content:"▾";width:28px;height:28px;border-radius:50%;background:var(--amber);color:#fff;display:grid;place-items:center;font-size:14px;line-height:1;flex-shrink:0;transition:transform .3s}
+.pr-dom[open] summary::after{transform:rotate(180deg)}
+.pr-dom summary:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+.pr-dom div{margin-top:8px;padding:14px;background:#fff;border:1px solid var(--line);border-radius:10px;color:var(--ink-soft);line-height:1.55}
+.pkg .pr-dom ol{margin:8px 0 10px;padding-left:20px;list-style:decimal}.pkg .pr-dom ol li{display:list-item;padding:0;margin-bottom:5px}.pkg .pr-dom ol li::before{content:none}
+.pr-dom b{color:var(--ink)}
 .pr-bk{display:grid;grid-template-columns:1fr 1.35fr;gap:20px;align-items:start}
 .pr-bk .pkg{position:relative}
 .pkg-year{font-size:14px;color:var(--ink);margin:-4px 0 14px}.pkg-year b{color:#9A6424}
@@ -267,6 +320,7 @@ CSS = r"""
 .pr-vs p{font-size:15px;margin-top:14px}
 @media(max-width:860px){.pr-bk,.pk2{grid-template-columns:1fr}.pk2 .pkg.feat{order:-1}}
 @media(max-width:560px){.calc{padding:22px 14px 0}.ctotal{margin:14px -14px 0;padding:12px 14px 16px}.opt{padding:12px;gap:10px}.opt.sub{margin-left:12px}
+.pr-promo{padding:20px 16px}.pr-promo .pkg-btn{width:100%}
 .pr-vs{padding:20px 14px}.pr-vs th,.pr-vs td{padding:9px 5px;font-size:13.5px}}
 @media(prefers-reduced-motion:reduce){.cbody,.opt,.ctog .chev,.prog-bar i{transition:none!important}}
 """
@@ -279,6 +333,8 @@ JS = r"""<script>
   var eur=function(n){return n.toLocaleString('de-DE')+' €'};
   var fmt=function(s,o){return s.replace(/\{(\w)\}/g,function(_,k){return o[k]})};
   function track(n,d){try{window.umami&&umami.track(n,d)}catch(_){}}
+  var promo=document.getElementById('aktion');
+  if(promo&&Date.now()<Date.parse(P.promoUntil+'T00:00:00+01:00')){promo.hidden=false;if(X.promo_design)X.opts.design=[X.opts.design[0],X.promo_design]}
   var pkgSum=0; P.options.forEach(function(o){if(o.inPkg)pkgSum+=o.price});
   var gbp=P.options.filter(function(o){return o.google})[0], l3=P.options.filter(function(o){return o.needs})[0];
   P.options.forEach(function(o){
@@ -339,6 +395,19 @@ JS = r"""<script>
 """
 
 
+def promo_active():
+    """Для сборки: акция ещё идёт? (в браузере дату проверяет JS)"""
+    return datetime.date.today() < datetime.date.fromisoformat(PROMO_UNTIL)
+
+
+def domain_html(t):
+    """Раскрывающаяся строка «Хотите красивое имя сайта?» внутри карточки «Старт»."""
+    if not t.get("dom_q"):
+        return ""
+    return ('<details class="pr-dom"><summary data-umami-event="domain-info">%s</summary><div><p>%s</p><ol>%s</ol><p><b>%s</b></p></div></details>'
+            % (esc(t["dom_q"]), esc(t["dom_p"]), "".join("<li>%s</li>" % esc(x) for x in t["dom_steps"]), esc(t["dom_end"])))
+
+
 def packages_html(lang, ws_url, wa_num, af):
     """af — словарь RD[lang] из redesign.py (af_label, af_title, af, pk_note)."""
     t, P = TX[lang], PRICES
@@ -347,6 +416,11 @@ def packages_html(lang, ws_url, wa_num, af):
     o = ['<section class="pakete" id="pakete">\n  <div class="wrap">\n    <div class="sec-label">%s</div>\n    <h2 class="sec-title">%s</h2>\n    <p class="sec-sub">%s</p>\n'
          % (esc(t["label"]), t["title"].format(m=m), esc(t["sub"]))]
     o.append('    <ul class="pr-common">%s</ul>\n' % "".join("<li>%s</li>" % esc(x) for x in t["common"]))
+    if t.get("promo_h") and promo_active():
+        o.append('    <div class="pr-promo" id="aktion" hidden>\n      <div><span class="pp-tag">%s</span><h3>%s</h3><p>%s%s</p></div>\n'
+                 '      <a href="#contact" class="pkg-btn" data-umami-event="paket-anfragen" data-umami-event-paket="aktion">%s</a>\n    </div>\n'
+                 % (esc(t["promo_tag"]), esc(t["promo_h"].format(m=m)), esc(t["promo_p"].format(t=P["minTerm"])),
+                    " " + esc(t["promo_keep"]) if t["promo_keep"] else "", esc(t["promo_btn"])))
     # «Старт» + калькулятор
     o.append('    <div class="pr-bk">\n      <article class="pkg" id="paket-start">\n        <div class="pkg-tag">%s</div>\n        <h3>%s</h3>\n'
              '        <div class="pkg-price">%d € <small>%s</small></div>\n        <p class="pkg-year">%s</p>\n        <div class="pkg-start">%s</div>\n'
@@ -354,7 +428,7 @@ def packages_html(lang, ws_url, wa_num, af):
              '        <button type="button" class="pr-add" id="prAdd">%s</button>\n      </article>\n'
              % (esc(t["st_tag"]), esc(t["st_name"]), m, esc(t["per_month"]), t["st_year"].format(y=y), t["st_start"].format(t=P["minTerm"]),
                 esc(t["st_desc"]), "".join('          <li>%s</li>\n' % esc(x) for x in t["st_items"]),
-                ('<div class="pr-try" id="website-abo"><p>%s</p><a href="%s?lang=%s" data-umami-event="website-selbst-teaser">%s</a></div>' % (t["ws_strip"], ws_url, lang, esc(t["ws_go"]))) if ws_url else "",
+                domain_html(t) + ('<div class="pr-try" id="website-abo"><p>%s</p><a href="%s?lang=%s" data-umami-event="website-selbst-teaser">%s</a></div>' % (t["ws_strip"], ws_url, lang, esc(t["ws_go"]))) if ws_url else "",
                 esc(t["st_add"])))
     o.append('      <div class="calc" id="rechner">\n        <h3>%s</h3>\n        <p class="calc-sub">%s</p>\n'
              '        <button type="button" class="ctog" id="ctog" aria-expanded="false" aria-controls="cbody"><span><span id="ctogT">%s</span><small id="ctogS">%s</small></span><span class="chev" aria-hidden="true">▾</span></button>\n'
@@ -400,8 +474,8 @@ def packages_html(lang, ws_url, wa_num, af):
         o.append('        <div class="af" id="%s"><h4>%s</h4><div class="af-price">%s <small>%s</small></div><div class="af-term">%s</div><ul>%s</ul></div>\n'
                  % (a["id"], esc(a["name"]), esc(a["price"]), esc(a["per"]), esc(a["term"]), "".join('<li>%s</li>' % esc(x) for x in a["items"])))
     o.append('      </div>\n      <p class="af-also">%s</p>\n    </div>\n    <p class="pkg-note">%s</p>\n  </div>\n' % (t["af_also"], esc(af["pk_note"])))
-    data = dict(PRICES, wa=wa_num, tx={k: t[k] for k in ("opts", "c_open", "c_close", "c_count", "c_sel", "up_site", "up_ab", "up_note", "up_l3",
-                                                          "wa_hi", "wa_opts", "wa_once", "wa_none", "wa_end")})
+    data = dict(PRICES, wa=wa_num, promoUntil=PROMO_UNTIL, tx={k: t[k] for k in ("opts", "c_open", "c_close", "c_count", "c_sel", "up_site", "up_ab", "up_note", "up_l3",
+                                                          "wa_hi", "wa_opts", "wa_once", "wa_none", "wa_end", "promo_design") if k in t})
     o.append('  <script type="application/json" id="pr-data">%s</script>\n</section>\n\n' % json.dumps(data, ensure_ascii=False).replace("</", "<\\/"))
     o.append(JS)
     return "".join(o)

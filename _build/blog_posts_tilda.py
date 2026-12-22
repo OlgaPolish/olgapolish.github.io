@@ -1,6 +1,6 @@
 # -*- coding: utf-8 -*-
 """Статья «Tilda или заказать сайт» (RU/UK/DE), одобрена 20.11.2026.
-Цена «Сайт сам»: 79 € настройка + 19 € в месяц (09.12.2026 акция 50 € убрана)."""
+Цена «Сайт сам»: 19 € в месяц, 0 € за старт, домен отдельно (с 22.12.2026)."""
 
 TILDA_POST = {
     "date": "2026-11-20",
@@ -54,14 +54,14 @@ Tilda даёт блоки и хостинг. Всё остальное — ва�
 ## Три пути — в одной таблице
 
 | | Самой на Tilda | Готовый шаблон, правите сами | Сайт под ключ |
-| Деньги в первый год | ~120–130 € + домен | 79 € настройка + 19 € в месяц | 450 € один раз + домен |
+| Деньги в первый год | ~120–130 € + домен | 19 € в месяц (228 € за год), 0 € за старт + домен по желанию | 450 € один раз + домен |
 | Ваше время | несколько вечеров и выходных | около часа на анкету | около часа на разговор и материалы |
 | Дизайн | любой, но делаете сами | готовый, проверенный | под вас |
 | Немецкие тексты | сами | помощь при запуске | пишу я |
 | Impressum и Datenschutz | сами | входят в шаблон | делаю я |
 | Кто меняет цены и фото | вы | вы, сами, в любое время | я или вы — как договоримся |
 
-Цены в двух правых колонках — мои, на ноябрь 2026. Цены Tilda — с сайта tilda.cc на то же время.
+Цены в двух правых колонках — мои, на декабрь 2026. Цены Tilda — с сайта tilda.cc, на ноябрь 2026.
 
 ## Как решить за две минуты
 
@@ -131,14 +131,14 @@ Tilda дає блоки та хостинг. Усе інше — ваша від
 ## Три шляхи — в одній таблиці
 
 | | Самій на Tilda | Готовий шаблон, правите самі | Сайт під ключ |
-| Гроші за перший рік | ~120–130 € + домен | 79 € налаштування + 19 € на місяць | 450 € один раз + домен |
+| Гроші за перший рік | ~120–130 € + домен | 19 € на місяць (228 € за рік), 0 € за старт + домен за бажанням | 450 € один раз + домен |
 | Ваш час | кілька вечорів і вихідних | близько години на анкету | близько години на розмову й матеріали |
 | Дизайн | будь-який, але робите самі | готовий, перевірений | під вас |
 | Німецькі тексти | самі | допомога під час запуску | пишу я |
 | Impressum і Datenschutz | самі | входять у шаблон | роблю я |
 | Хто змінює ціни й фото | ви | ви, самі, будь-коли | я або ви — як домовимося |
 
-Ціни у двох правих колонках — мої, на листопад 2026. Ціни Tilda — із сайту tilda.cc на той самий час.
+Ціни у двох правих колонках — мої, на грудень 2026. Ціни Tilda — із сайту tilda.cc, на листопад 2026.
 
 ## Як вирішити за дві хвилини
 
@@ -208,14 +208,14 @@ All das lässt sich beheben. Besser aber, Sie wissen es, bevor Sie Ihre Wochenen
 ## Drei Wege im Überblick
 
 | | Selbst mit Tilda | Fertige Vorlage, selbst bearbeiten | Website zum Festpreis |
-| Kosten im ersten Jahr | ca. 120–130 € + Domain | 79 € Einrichtung + 19 € im Monat | 450 € einmalig + Domain |
+| Kosten im ersten Jahr | ca. 120–130 € + Domain | 19 € im Monat (228 € im Jahr), 0 € Einrichtung + Domain nach Wunsch | 450 € einmalig + Domain |
 | Ihre Zeit | mehrere Abende und Wochenenden | etwa eine Stunde für den Fragebogen | etwa eine Stunde für Gespräch und Material |
 | Design | beliebig, aber selbst gemacht | fertig und erprobt | auf Sie zugeschnitten |
 | Deutsche Texte | selbst | Hilfe beim Start | schreibe ich |
 | Impressum und Datenschutz | selbst | in der Vorlage enthalten | übernehme ich |
 | Wer ändert Preise und Fotos | Sie | Sie selbst, jederzeit | ich oder Sie – wie vereinbart |
 
-Die Preise in den beiden rechten Spalten sind meine, Stand November 2026. Die Tilda-Preise stammen von tilda.cc zum selben Zeitpunkt.
+Die Preise in den beiden rechten Spalten sind meine, Stand Dezember 2026. Die Tilda-Preise stammen von tilda.cc, Stand November 2026.
 
 ## In zwei Minuten entscheiden
 

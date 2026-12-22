@@ -643,7 +643,7 @@ T["de"] = dict(
     badge_num="Nr. 1", badge_lbl="in Google für einen Kunden",
     quiz_label="Mini-Check", quiz_q="Was brauchen Sie?",
     quiz=[("✏️", "Website selbst gestalten", "Formular ausfüllen – Ihre Website sofort sehen", "ws",
-           "Im <b>Website-Baukasten</b> füllen Sie Ihre Angaben aus und sehen Ihre Website sofort. Ich prüfe, registriere die Domain und veröffentliche – {monat} im Monat + {start} einmalig für die Einrichtung.", "Website selbst gestalten →"),
+           "Im <b>Website-Baukasten</b> füllen Sie Ihre Angaben aus und sehen Ihre Website sofort. Ich prüfe und veröffentliche – {monat} im Monat, ohne Einrichtungsgebühr. Hosting inklusive, Domain separat.", "Website selbst gestalten →"),
           ("🗝️", "Website zum Festpreis", "Ich mache alles – Sie schicken nur Fotos und Infos", "#paket-b",
            "<b>Paket B · Webseite</b>: Ich schreibe die Texte, gestalte die Seite und kümmere mich um Impressum und Datenschutz. Sie schicken nur Fotos und Infos.", "Zu Paket B →"),
           ("📍", "Google-Profil", "Damit man Sie in Google Maps findet", "#paket-a",
@@ -689,9 +689,9 @@ T["de"] = dict(
     pk_combo="<strong>A + B zusammen — 550 €.</strong> Google-Profil und Webseite aus einer Hand.",
     pk_addon="<strong>Zusätzlich zur Betreuung: Content für Sie — +190 € pro Monat.</strong> 12 Beiträge im Monat für Instagram, Telegram oder Threads: Texte, einfache Grafiken, Veröffentlichung nach Plan.",
     ws_neu="Neu", ws_title="Website selbst gestalten",
-    ws_text="Sie füllen Ihre Angaben aus und sehen sofort Ihre Website im fertigen Beauty-Design. Ich prüfe alles, registriere die Domain und schalte die Seite frei.",
-    ws_start="einmalig für die Einrichtung", ws_monat="/ Monat", ws_jahr="oder %s / Jahr + Einrichtung", ws_first="Für die ersten %s Kundinnen: Start %s mit Code",
-    ws_incl=["Hosting, SSL und .de-Domain – Inhaberin sind Sie", "Texte, Preise und Fotos ändern Sie jederzeit selbst", "1 kleine Änderung pro Monat durch mich", "Kündigung jederzeit zum Ende des Zeitraums"],
+    ws_text="Sie füllen Ihre Angaben aus und sehen sofort Ihre Website im fertigen Beauty-Design. Ich prüfe alles und schalte die Seite frei.",
+    ws_start="einmalig für die Einrichtung", ws_monat="/ Monat", ws_jahr="oder %s / Jahr", ws_first="Für die ersten %s Kundinnen: Start %s mit Code",
+    ws_incl=["Hosting und SSL inklusive, Domain separat", "Texte, Preise und Fotos ändern Sie jederzeit selbst", "1 kleine Änderung pro Monat durch mich", "Mindestens 12 Monate, danach monatlich kündbar"],
     ws_btn="Jetzt starten →", ws_after="Bezahlung erst nach Prüfung — Zahlungslink per E-Mail.", ws_agb="Vertragsbedingungen Website-Abo", ws_ust="Kleinunternehmerin nach § 19 UStG, keine USt.",
     pk_note="Alle Preise sind Endpreise. Gemäß § 19 UStG wird keine Umsatzsteuer berechnet. Den genauen Leistungsumfang halten wir schriftlich im Angebot fest.",
     st_label="Ablauf", st_title="Vier Schritte — und man sieht Sie",
@@ -773,7 +773,7 @@ T["uk"] = dict(
     badge_num="№ 1", badge_lbl="у Google для клієнта",
     quiz_label="Міні-тест", quiz_q="Що вам потрібно?",
     quiz=[("✏️", "Зробити сайт самостійно", "Заповнюєте форму — і одразу бачите свій сайт", "ws",
-           "У <b>конструкторі</b> ви заповнюєте дані й одразу бачите свій сайт. Я перевіряю, реєструю домен і публікую — {monat} на місяць + {start} одноразово за налаштування.", "Створити сайт самостійно →"),
+           "У <b>конструкторі</b> ви заповнюєте дані й одразу бачите свій сайт. Я перевіряю й публікую — {monat} на місяць, 0 € за старт. Хостинг включено, домен окремо.", "Створити сайт самостійно →"),
           ("🗝️", "Сайт під ключ", "Я роблю все — ви надсилаєте лише фото й інформацію", "#paket-b",
            "<b>Пакет B · Сайт-візитка</b>: я пишу тексти, створюю сайт і подбаю про Impressum і Datenschutz. Від вас — лише фото й інформація.", "До пакета B →"),
           ("📍", "Профіль у Google", "Щоб вас знаходили в Google Картах", "#paket-a",
@@ -819,9 +819,9 @@ T["uk"] = dict(
     pk_combo="<strong>A + B разом — 550 €.</strong> Google-профіль і сайт в одних руках. Сайт-візитка для майстра манікюру — <a class=\"inl\" href=\"/uk/sait-vizytka-dlia-maistra-manikiuru.html\">детально →</a>",
     pk_addon="<strong>Додатково до підтримки: контент за вас — +190 € на місяць.</strong> 12 дописів на місяць для Instagram, Telegram або Threads: тексти, прості картинки, публікація за розкладом.",
     ws_neu="Новинка", ws_title="Сайт самостійно",
-    ws_text="Ви заповнюєте дані й одразу бачите свій сайт у готовому beauty-дизайні. Я все перевіряю, реєструю домен і публікую сайт.",
-    ws_start="одноразово за налаштування", ws_monat="/ міс.", ws_jahr="або %s / рік + налаштування", ws_first="Для перших %s клієнток: старт %s за кодом",
-    ws_incl=["Хостинг, SSL і домен .de — власниця ви", "Тексти, ціни й фото змінюєте самі будь-коли", "1 невелика правка на місяць від мене", "Скасування будь-коли, діє до кінця оплаченого періоду"],
+    ws_text="Ви заповнюєте дані й одразу бачите свій сайт у готовому beauty-дизайні. Я все перевіряю й публікую сайт.",
+    ws_start="одноразово за налаштування", ws_monat="/ міс.", ws_jahr="або %s / рік", ws_first="Для перших %s клієнток: старт %s за кодом",
+    ws_incl=["Хостинг і SSL включено, домен окремо", "Тексти, ціни й фото змінюєте самі будь-коли", "1 невелика правка на місяць від мене", "Мінімум 12 місяців, потім можна скасувати будь-якого місяця"],
     ws_btn="Почати →", ws_after="Оплата лише після перевірки — посилання на оплату надішлю e-mail.", ws_agb="Умови договору (Vertragsbedingungen, DE)", ws_ust="Kleinunternehmerin за § 19 UStG, без ПДВ.",
     pk_note="Ціни остаточні: як Kleinunternehmer за § 19 UStG я не нараховую ПДВ. Точний обсяг робіт фіксуємо письмово в пропозиції.",
     st_label="Як ми працюємо", st_title="Чотири кроки — і вас видно",
@@ -906,7 +906,7 @@ T["ru"] = dict(
     badge_num="№ 1", badge_lbl="в Google для клиента",
     quiz_label="Мини-тест", quiz_q="Что вам нужно?",
     quiz=[("✏️", "Сделать сайт самостоятельно", "Заполняете форму — и сразу видите свой сайт", "ws",
-           "В <b>конструкторе</b> вы заполняете данные и сразу видите свой сайт. Я проверяю, регистрирую домен и публикую — {monat} в месяц + {start} единоразово за настройку.", "Сделать сайт самой →"),
+           "В <b>конструкторе</b> вы заполняете данные и сразу видите свой сайт. Я проверяю и публикую — {monat} в месяц, 0 € за старт. Хостинг включён, домен отдельно.", "Сделать сайт самой →"),
           ("🗝️", "Сайт под ключ", "Я делаю всё — вы присылаете только фото и информацию", "#paket-b",
            "<b>Пакет B · Сайт-визитка</b>: я пишу тексты, делаю сайт и беру на себя Impressum и Datenschutz. От вас — только фото и информация.", "К пакету B →"),
           ("📍", "Профиль в Google", "Чтобы вас находили в Google Картах", "#paket-a",
@@ -952,9 +952,9 @@ T["ru"] = dict(
     pk_combo="<strong>A + B вместе — 550 €.</strong> Google-профиль и сайт в одних руках. Сайт-визитка для мастера маникюра — <a class=\"inl\" href=\"/ru/sait-vizitka-dlya-mastera-manikyura.html\">подробно →</a>",
     pk_addon="<strong>Дополнительно к поддержке: контент за вас — +190 € в месяц.</strong> 12 постов в месяц для Instagram, Telegram или Threads: тексты, простые картинки, публикация по расписанию.",
     ws_neu="Новинка", ws_title="Сайт самостоятельно",
-    ws_text="Вы заполняете данные и сразу видите свой сайт в готовом beauty-дизайне. Я всё проверяю, регистрирую домен и публикую сайт.",
-    ws_start="единоразово за настройку", ws_monat="/ мес.", ws_jahr="или %s / год + настройка", ws_first="Для первых %s клиенток: старт %s по коду",
-    ws_incl=["Хостинг, SSL и домен .de — владелица вы", "Тексты, цены и фото меняете сами в любой момент", "1 небольшая правка в месяц от меня", "Отмена в любой момент, действует до конца оплаченного периода"],
+    ws_text="Вы заполняете данные и сразу видите свой сайт в готовом beauty-дизайне. Я всё проверяю и публикую сайт.",
+    ws_start="единоразово за настройку", ws_monat="/ мес.", ws_jahr="или %s / год", ws_first="Для первых %s клиенток: старт %s по коду",
+    ws_incl=["Хостинг и SSL включены, домен отдельно", "Тексты, цены и фото меняете сами в любой момент", "1 небольшая правка в месяц от меня", "Минимум 12 месяцев, потом можно отменить в любой месяц"],
     ws_btn="Начать →", ws_after="Оплата только после проверки — ссылку на оплату пришлю по e-mail.", ws_agb="Условия договора (Vertragsbedingungen, DE)", ws_ust="Kleinunternehmerin по § 19 UStG, без НДС.",
     pk_note="Цены окончательные: как Kleinunternehmer по § 19 UStG я не начисляю НДС. Точный объём работ фиксируем письменно в предложении.",
     st_label="Как мы работаем", st_title="Четыре шага — и вас видно",
@@ -1214,29 +1214,20 @@ def jsonld(lang, t):
     url = SITE + PATHS[lang]
     biz_id = SITE + "#business"
     offers = []
-    for p in t["pk"]:
-        nums = [int(n) for n in _re.findall(r"(\d+)\s*€", p["price"])]
-        regular = max(nums)
-        spec = {"@type": "UnitPriceSpecification", "price": regular, "priceCurrency": "EUR"}
-        if "feat" in p:  # пакет C — помесячно
-            spec["unitCode"] = "MON"
-        offers.append({"@type": "Offer", "priceSpecification": spec,
-                       "itemOffered": {"@type": "Service", "name": _plain(p["name"]),
-                                       "description": _plain(p["desc"]) + " " + "; ".join(_plain(i) for i in p["items"])}})
-    for key, monthly in (("pk_combo", False), ("pk_addon", True)):
-        txt = _plain(t[key])
-        m = _re.search(r"(\d+)\s*€", txt)
-        if not m:
-            continue
-        name = _re.split(r"\s[—–-]\s", _re.search(r"<strong>(.*?)</strong>", t[key]).group(1))[0]
-        if ":" in name:  # «Дополнительно к поддержке: контент за вас» → «Контент за вас»
-            name = name.split(":", 1)[1].strip()
-            name = name[:1].upper() + name[1:]
-        spec = {"@type": "UnitPriceSpecification", "price": int(m.group(1)), "priceCurrency": "EUR"}
+    # Актуальные пакеты и цены — из preise.py (22.12.2026; раньше здесь были старые пакеты из T)
+    x, pr, af = PR.TX[lang], PR.PRICES, RDM.RD[lang]["af"]
+    rows = [(x["st_name"], pr["monthly"], True, x["st_items"]),
+            (x["b_name"], pr["pkgSite"], False, x["b_items"]),
+            (x["ab_name"], pr["pkgSiteGoogle"], False, x["ab_items"]),
+            (_plain(x["gbp_strip"].split("<b>")[1].split("—")[0]), pr["gbpOnly"], False,
+             [_plain(x["gbp_strip"].split("</b>:")[1]).rstrip(".")])]
+    rows += [(a["name"], int(_re.search(r"\d+", a["price"]).group()), True, a["items"]) for a in af]
+    for name, price, monthly, items in rows:
+        spec = {"@type": "UnitPriceSpecification", "price": price, "priceCurrency": "EUR"}
         if monthly:
             spec["unitCode"] = "MON"
         offers.append({"@type": "Offer", "priceSpecification": spec,
-                       "itemOffered": {"@type": "Service", "name": _plain(name), "description": txt}})
+                       "itemOffered": {"@type": "Service", "name": _plain(name), "description": "; ".join(_plain(k) for k in items)}})
     same = [LINKEDIN] + ([GBP_URL] if GBP_URL else [])
     biz = {
         "@type": "ProfessionalService",
@@ -1253,7 +1244,7 @@ def jsonld(lang, t):
                        {"@type": "State", "name": "Nordrhein-Westfalen"},
                        {"@type": "Country", "name": "Deutschland"}],
         "knowsLanguage": ["de", "uk", "ru"],
-        "priceRange": "150–550 €",
+        "priceRange": "19–550 €",
         "currenciesAccepted": "EUR",
         "founder": {"@type": "Person", "@id": SITE + "#olha", "name": "Olha Polishchuk",
                     "jobTitle": "Google-Profil, Webseiten & SEO", "sameAs": same},

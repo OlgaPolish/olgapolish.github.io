@@ -54,8 +54,9 @@ def pre_html(lang):
 MENU_HINT = {"de": ["so funktioniert's", "Preise ab 19 €", "Webseiten für Studios", "", ""],
              "ru": ["как это работает", "цены от 19 €", "сайты для студий", "", ""],
              "uk": ["як це працює", "ціни від 19 €", "сайти для студій", "", ""]}
-MENU_PICS = [("/images/shots/rose-d.webp", "ROSÉ"), ("/images/shots/midna-d.webp", "MIDNA"), ("/images/shots/elle-d.webp", "Elle's"),
-             ("/images/olha-portrait-480.webp", "Olha Polishchuk"), ("/images/shots/lila-d.webp", "LILA")]
+# Телефон в меню: демо по очереди. Файлы images/shots/<демо>-p.webp — 540×4015 (снято с /demo/<демо>/ в мобильном размере, 22.12.2026).
+MENU_PICS = [("/images/shots/rose-p.webp", "ROSÉ"), ("/images/shots/midna-p.webp", "MIDNA"), ("/images/shots/elle-p.webp", "Elle's"),
+             ("/images/shots/salbei-p.webp", "SALBEI"), ("/images/shots/lila-p.webp", "LILA")]
 MENU_TXT = {"de": dict(cta="Kostenlose Demo für Ihre Webseite", close="Menü schließen", demo="Demo"),
             "ru": dict(cta="Бесплатное демо вашего сайта", close="Закрыть меню", demo="Демо"),
             "uk": dict(cta="Безкоштовне демо вашого сайту", close="Закрити меню", demo="Демо")}
@@ -79,10 +80,18 @@ MENU_CSS = r"""<style>
 .bm-list a:hover{color:#F3C98F;font-style:italic}
 .bm.open .bm-list a{transform:none}
 .bm-list li:nth-child(2) a{transition-delay:.06s}.bm-list li:nth-child(3) a{transition-delay:.12s}.bm-list li:nth-child(4) a{transition-delay:.18s}.bm-list li:nth-child(5) a{transition-delay:.24s}.bm-list li:nth-child(6) a{transition-delay:.3s}
-.bm-pic{position:relative;aspect-ratio:3/4;border-radius:220px 220px 24px 24px;overflow:hidden;max-height:62vh;justify-self:end;width:min(100%,420px);margin:0;background:#2D3F6B;opacity:0;transform:scale(.92);transition:opacity .8s .3s,transform 1.2s .3s cubic-bezier(.2,.8,.2,1)}
+.bm-pic{justify-self:center;margin:0;display:flex;flex-direction:column;align-items:center;gap:14px;opacity:0;transform:translateY(40px) scale(.95);transition:opacity .8s .3s,transform 1.2s .3s cubic-bezier(.2,.8,.2,1)}
 .bm.open .bm-pic{opacity:1;transform:none}
-.bm-pic img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 0;transition:opacity .5s}
-.bm-pic figcaption{position:absolute;left:0;right:0;bottom:0;padding:14px 18px;background:linear-gradient(transparent,rgba(0,0,0,.55));color:#fff;font-size:13px}
+.bm-ph{position:relative;height:clamp(380px,64vh,640px);aspect-ratio:9/18.6;box-sizing:border-box;padding:9px;border-radius:46px;background:#0B1020;box-shadow:0 0 0 2px #46547F,0 30px 70px rgba(0,0,0,.45)}
+.bm-ph::before,.bm-ph::after{content:"";position:absolute;background:#46547F;border-radius:3px;width:4px}
+.bm-ph::before{left:-5px;top:21%;height:52px}.bm-ph::after{right:-5px;top:26%;height:74px}
+.bm-scr{position:relative;width:100%;height:100%;border-radius:37px;overflow:hidden;background:#2D3F6B;container-type:size}
+.bm-bar{position:absolute;left:0;right:0;top:0;height:34px;z-index:2;background:#0B1020;color:#fff;font-size:12px;font-weight:600;display:flex;align-items:center;padding:0 22px}
+.bm-bar::after{content:"";position:absolute;left:50%;top:8px;width:32%;height:18px;border-radius:12px;background:#000;transform:translateX(-50%);box-shadow:inset 0 0 0 1px #222B47}
+.bm-scr img{position:absolute;left:0;top:34px;width:100%;height:auto;transition:opacity .4s}
+.bm-scr img.run{animation:bm-sc 9s 1.4s cubic-bezier(.45,0,.55,1) both}
+@keyframes bm-sc{to{transform:translateY(calc(-100% + 100cqh - 34px))}}
+.bm-pic figcaption{color:rgba(255,255,255,.75);font-size:14px}
 .bm-foot{max-width:1300px;width:100%;margin:30px auto 0;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:18px;padding-top:22px;border-top:1px solid rgba(255,255,255,.16);font-size:14px;opacity:0;transition:opacity .6s .5s}
 .bm.open .bm-foot{opacity:1}
 .bm-row{display:flex;flex-wrap:wrap;align-items:center;gap:8px 18px}
@@ -96,7 +105,7 @@ MENU_CSS = r"""<style>
 body.bm-lock{overflow:hidden}
 @media(max-width:860px){.bm-grid{grid-template-columns:1fr}.bm-pic{display:none}.bm-list a{font-size:clamp(34px,10.5vw,48px);gap:14px}.bm-list a small{display:none}
  .bm-foot{flex-direction:column;align-items:flex-start}.bm-foot .fxb{width:100%;justify-content:space-between}}
-@media(prefers-reduced-motion:reduce){.bm,.bm-list a,.bm-pic,.bm-foot{transition:none!important}}
+@media(prefers-reduced-motion:reduce){.bm,.bm-list a,.bm-pic,.bm-foot{transition:none!important}.bm-scr img.run{animation:none}}
 @media print{.bm{display:none}}
 </style>
 """
@@ -116,7 +125,7 @@ def menu_html(lang, links, alt, lang_labels, home_href, cta_href, wa_num, wa_tex
         o.append('      <li><a href="%s" data-pic="%s" data-cap="%s">%s%s</a></li>\n'
                  % (href, pic, esc(cap if cap.startswith("Olha") else t["demo"] + " " + cap), esc(label), (' <small>%s</small>' % esc(hint)) if hint else ""))
     p0, c0 = MENU_PICS[0]
-    o.append('    </ul>\n    <figure class="bm-pic"><img data-src="%s" alt=""><figcaption>%s</figcaption></figure>\n  </div>\n' % (p0, esc(t["demo"] + " " + c0)))
+    o.append('    </ul>\n    <figure class="bm-pic"><div class="bm-ph" aria-hidden="true"><div class="bm-scr"><div class="bm-bar">9:41</div><img data-src="%s" width="540" height="4015" alt=""></div></div><figcaption>%s</figcaption></figure>\n  </div>\n' % (p0, esc(t["demo"] + " " + c0)))
     o.append('  <div class="bm-foot">\n    <a class="btn-demo" href="%s" data-umami-event="demo-cta-hero" data-umami-event-wo="menu">%s →</a>\n    <div class="bm-row">\n'
              % (cta_href, esc(t["cta"])))
     o.append('      <a class="bm-link" href="https://wa.me/%s?text=%s" target="_blank" rel="noopener" data-umami-event="whatsapp-menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a9 9 0 0 1-13.4 7.9L3 21l1.2-4.4A9 9 0 1 1 21 12z"/></svg>WhatsApp</a>\n'
@@ -133,14 +142,18 @@ def menu_html(lang, links, alt, lang_labels, home_href, cta_href, wa_num, wa_tex
 
 MENU_JS = """<script>
 (function(){var h=document.getElementById('hdr'),m=document.getElementById('mnav');if(!h||!m)return;
-var b=h.querySelector('.burger'),x=m.querySelector('.bm-x'),img=m.querySelector('.bm-pic img'),cap=m.querySelector('.bm-pic figcaption');
+var b=h.querySelector('.burger'),x=m.querySelector('.bm-x'),img=m.querySelector('.bm-pic img'),cap=m.querySelector('.bm-pic figcaption'),fig=m.querySelector('.bm-pic');
+var L=[].slice.call(m.querySelectorAll('.bm-list a[data-pic]')),cur=0,tm=0,rm=false;try{rm=matchMedia('(prefers-reduced-motion: reduce)').matches}catch(e){}
+function vis(){return img&&fig&&getComputedStyle(fig).display!=='none'}
+function show(i){clearTimeout(tm);if(!vis()||!L.length)return;cur=i%L.length;var a=L[cur];img.style.opacity=0;
+ setTimeout(function(){img.classList.remove('run');img.onload=function(){void img.offsetWidth;img.style.opacity=1;img.classList.add('run')};img.src=a.dataset.pic;if(cap)cap.textContent=a.dataset.cap||''},img.getAttribute('src')?300:0);
+ if(!rm)tm=setTimeout(function(){show(cur+1)},11500)}
 function set(o){m.classList.toggle('open',o);document.body.classList.toggle('bm-lock',o);b.setAttribute('aria-expanded',o?'true':'false');
- m.setAttribute('aria-hidden',o?'false':'true');if(o){m.removeAttribute('inert');if(img&&!img.getAttribute('src')&&getComputedStyle(img.parentNode).display!=='none')img.src=img.dataset.src;
- setTimeout(function(){x.focus()},60);try{window.umami&&umami.track('menu-oeffnen')}catch(_){}}else{m.setAttribute('inert','');b.focus({preventScroll:true});}}
+ m.setAttribute('aria-hidden',o?'false':'true');if(o){m.removeAttribute('inert');show(cur);
+ setTimeout(function(){x.focus()},60);try{window.umami&&umami.track('menu-oeffnen')}catch(_){}}else{clearTimeout(tm);m.setAttribute('inert','');b.focus({preventScroll:true});}}
 b.addEventListener('click',function(){set(!m.classList.contains('open'))});x.addEventListener('click',function(){set(false)});
 m.querySelectorAll('a').forEach(function(a){a.addEventListener('click',function(){set(false)});
- a.addEventListener('mouseenter',function(){if(!a.dataset.pic||!img||getComputedStyle(img.parentNode).display==='none')return;img.style.opacity=0;
-  setTimeout(function(){img.src=a.dataset.pic;img.style.opacity=1;if(cap)cap.textContent=a.dataset.cap||''},180)})});
+ a.addEventListener('mouseenter',function(){var i=L.indexOf(a);if(i>=0&&i!==cur)show(i)})});
 document.addEventListener('keydown',function(e){if(e.key==='Escape'&&m.classList.contains('open'))set(false)});})();
 </script>
 """
