@@ -23,7 +23,7 @@ TILDA_POST = {
 
 У Tilda есть бесплатный тариф, но на нём нельзя подключить свой домен: сайт будет по адресу вида имя.tilda.ws и с плашкой «Made on Tilda». Для бизнеса это выглядит несерьёзно, и клиенты это замечают.
 
-Для своего домена нужен тариф Personal. На международной версии tilda.cc он стоит **15 долларов в месяц** или **10 долларов в месяц при оплате за год** (цены на ноябрь 2026). Плюс домен — обычно 10–20 € в год у регистратора.
+Для своего домена нужен тариф Personal. На международной версии tilda.cc он стоит **15 долларов в месяц** или **10 долларов в месяц при оплате за год** (цены на ноябрь 2026). Плюс домен: .de — обычно около 6 € в год, другие окончания дороже.
 
 То есть деньгами это примерно **120–130 € в первый год**. Это честно недорого. Но главная цена — не деньги.
 
@@ -100,7 +100,7 @@ Tilda даёт блоки и хостинг. Всё остальное — ва�
 
 У Tilda є безкоштовний тариф, але на ньому не можна підключити свій домен: сайт буде за адресою на кшталт ім'я.tilda.ws і з плашкою «Made on Tilda». Для бізнесу це виглядає несерйозно, і клієнти це помічають.
 
-Для свого домену потрібен тариф Personal. На міжнародній версії tilda.cc він коштує **15 доларів на місяць** або **10 доларів на місяць при оплаті за рік** (ціни на листопад 2026). Плюс домен — зазвичай 10–20 € на рік у реєстратора.
+Для свого домену потрібен тариф Personal. На міжнародній версії tilda.cc він коштує **15 доларів на місяць** або **10 доларів на місяць при оплаті за рік** (ціни на листопад 2026). Плюс домен: .de — зазвичай близько 6 € на рік, інші закінчення дорожчі.
 
 Тобто грошима це приблизно **120–130 € за перший рік**. Це чесно недорого. Але головна ціна — не гроші.
 
@@ -177,7 +177,7 @@ Im Folgenden ausführlich und mit Zahlen.
 
 Tilda hat einen kostenlosen Tarif, aber darin können Sie keine eigene Domain verbinden: Die Website läuft dann unter einer Adresse wie name.tilda.ws und mit dem Hinweis „Made on Tilda“. Für ein Unternehmen wirkt das wenig professionell – und Kundinnen bemerken es.
 
-Für eine eigene Domain brauchen Sie den Tarif Personal. Auf der internationalen Seite tilda.cc kostet er **15 Dollar im Monat** oder **10 Dollar im Monat bei jährlicher Zahlung** (Stand November 2026). Dazu kommt die Domain – meist 10–20 € im Jahr beim Anbieter.
+Für eine eigene Domain brauchen Sie den Tarif Personal. Auf der internationalen Seite tilda.cc kostet er **15 Dollar im Monat** oder **10 Dollar im Monat bei jährlicher Zahlung** (Stand November 2026). Dazu kommt die Domain: .de meist für etwa 6 € im Jahr, andere Endungen kosten mehr.
 
 Das sind also rund **120–130 € im ersten Jahr**. Ehrlich gesagt: günstig. Aber der größte Preis ist nicht das Geld.
 

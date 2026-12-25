@@ -2,6 +2,8 @@
 
 Подключается в build_site.py: плашка над шапкой (сезон), строка в «Пакетах», блок #geschenk после пакетов,
 вопрос в FAQ. Решения: Uslugi/plan/ideya-sajt-v-podarok.md (14.12) + ответы Оли 17.12:
+решение 25.12: сайт по шаблону на 2 языках (DE + UA/RU), домен не входит
+(говорим лично); 2 месяца хостинга + QR-карточка, потом подписка (мин. 12 мес.) или покупка;
 100 € засчитываются в любой пакет (450 € и 550 €); пока нет Stripe — кнопка WhatsApp; не суммируется с бонусом 50 €.
 Тексты сверены с постом Instagram Dg_IUGpguht (6 слайдов).
 """
@@ -9,6 +11,8 @@ import datetime
 import html
 import json
 from urllib.parse import quote
+
+import preise as PR   # цены «второй язык» и 19 €/мес — одни на весь сайт
 
 DIRECT = "https://ig.me/m/olha.polishchuk.web"     # открывает Direct с Олей
 SAMPLE_NO = "WEB-26-0001-K7"                         # номер на образце открытки (префикс — решение Оли)
@@ -26,12 +30,13 @@ T = {
         h2=("Что подарить подруге, у которой есть всё?", "Сайт."),
         sub="Своего сайта у неё ещё нет. А он работает на неё каждый день: работы, услуги и контакты на одной странице.",
         card_k="Сертификат на сайт", card_t="Сайт-старт — готов сразу:",
-        items=["одна страница по шаблону", "6–8 фото работ, 3–5 услуг, контакты", "кнопки Instagram и WhatsApp",
-               "адрес сайта и первый месяц размещения", "Impressum и Datenschutz (данные для них даёт подруга)"],
-        then_t="А дальше — как она решит:",
-        then=["оставить сайт — 19 €/мес", "сайт под ключ за 450 € или «Сайт + Google» за 550 € — 100 € уже засчитаны",
-              "не нужен — сертификат можно передать или использовать самой"],
-        noabo="Никаких автоматических списаний: после первого месяца я спрошу, оставить ли сайт.",
+        items=["сайт по шаблону — одна страница", "2 языка с переключателем: немецкий + украинский или русский", "6–8 фото работ, 3–5 услуг, контакты", "кнопки Instagram и WhatsApp",
+               "2 месяца размещения (хостинг)", "карточка с QR-кодом на её сайт — файл для печати", "картинка для Stories «У меня теперь есть сайт»", "Impressum и Datenschutz (данные для них даёт подруга)"],
+        then_t="Через 2 месяца она решает сама:",
+        then=["подписка — 19 €/мес, минимум 12 месяцев", "покупка — доплата 350 €, и сайт её навсегда (цена 450 €, 100 € уже засчитаны)",
+              "не нужен — сайт просто отключается, платить ничего не надо"],
+        worth=("Если считать отдельно", "второй язык", "2 месяца сайта по {m} €", "QR-карточка и картинка для Stories", "входит", "Вместе", "По сертификату"),
+        noabo="Никаких автоматических списаний: перед концом второго месяца я сама напишу ей и спрошу, что она выбирает.",
         how="Как это работает",
         steps=[("Напишите «ПОДАРОК»", "в WhatsApp или Direct — я отвечу и всё расскажу."),
                ("Пришлите её Instagram", "по нему я соберу её работы и стиль."),
@@ -46,7 +51,7 @@ T = {
         aria0="Открыть конверт — образец сертификата", aria1="Закрыть конверт",
         strip="<b>Подарить сайт?</b> Сертификат на 100 € — подруга получает Сайт-старт.", strip_go="Подробнее →",
         faq=("Можно ли подарить сайт?",
-             "Да. Сертификат на 100 € — это Сайт-старт для подруги: одна страница с её работами, услугами и контактами, первый месяц размещения включён. Действует 3 года, его можно передать.",
+             "Да. Сертификат на 100 € — это Сайт-старт для подруги: одна страница на двух языках с её работами, услугами и контактами, 2 месяца размещения и карточка с QR-кодом включены. Действует 3 года, его можно передать.",
              "Подробнее →"),
     ),
     "uk": dict(
@@ -55,12 +60,13 @@ T = {
         h2=("Що подарувати подрузі, у якої є все?", "Сайт."),
         sub="Власного сайту в неї ще немає. А він працює на неї щодня: роботи, послуги й контакти на одній сторінці.",
         card_k="Сертифікат на сайт", card_t="Сайт-старт — готовий одразу:",
-        items=["одна сторінка за шаблоном", "6–8 фото робіт, 3–5 послуг, контакти", "кнопки Instagram і WhatsApp",
-               "адреса сайту й перший місяць розміщення", "Impressum і Datenschutz (дані для них дає подруга)"],
-        then_t="А далі — як вона вирішить:",
-        then=["залишити сайт — 19 €/міс.", "сайт під ключ за 450 € або «Сайт + Google» за 550 € — 100 € уже зараховано",
-              "не потрібен — сертифікат можна передати або використати самій"],
-        noabo="Жодних автоматичних списань: після першого місяця я запитаю, чи залишити сайт.",
+        items=["сайт за шаблоном — одна сторінка", "2 мови з перемикачем: німецька + українська або російська", "6–8 фото робіт, 3–5 послуг, контакти", "кнопки Instagram і WhatsApp",
+               "2 місяці розміщення (хостинг)", "картка з QR-кодом на її сайт — файл для друку", "картинка для Stories «У мене тепер є сайт»", "Impressum і Datenschutz (дані для них дає подруга)"],
+        then_t="Через 2 місяці вона вирішує сама:",
+        then=["підписка — 19 €/міс., мінімум 12 місяців", "купівля — доплата 350 €, і сайт її назавжди (ціна 450 €, 100 € уже зараховано)",
+              "не потрібен — сайт просто вимикається, платити нічого не треба"],
+        worth=("Якщо рахувати окремо", "друга мова", "2 місяці сайту по {m} €", "QR-картка й картинка для Stories", "входить", "Разом", "За сертифікатом"),
+        noabo="Жодних автоматичних списань: перед кінцем другого місяця я сама напишу їй і запитаю, що вона обирає.",
         how="Як це працює",
         steps=[("Напишіть «ПОДАРУНОК»", "у WhatsApp або Direct — я відповім і все розповім."),
                ("Надішліть її Instagram", "за ним я зберу її роботи та стиль."),
@@ -75,7 +81,7 @@ T = {
         aria0="Відкрити конверт — зразок сертифіката", aria1="Закрити конверт",
         strip="<b>Подарувати сайт?</b> Сертифікат на 100 € — подруга отримує Сайт-старт.", strip_go="Детальніше →",
         faq=("Чи можна подарувати сайт?",
-             "Так. Сертифікат на 100 € — це Сайт-старт для подруги: одна сторінка з її роботами, послугами й контактами, перший місяць розміщення включено. Діє 3 роки, його можна передати.",
+             "Так. Сертифікат на 100 € — це Сайт-старт для подруги: одна сторінка двома мовами з її роботами, послугами й контактами, 2 місяці розміщення й картка з QR-кодом включені. Діє 3 роки, його можна передати.",
              "Детальніше →"),
     ),
     "de": dict(
@@ -84,12 +90,13 @@ T = {
         h2=("Was schenkt man einer Freundin, die schon alles hat?", "Eine Website."),
         sub="Eine eigene Website hat sie noch nicht. Dabei arbeitet sie jeden Tag für sie: Arbeiten, Leistungen und Kontakt auf einer Seite.",
         card_k="Gutschein für eine Website", card_t="Website-Start — sofort fertig:",
-        items=["eine Seite nach Vorlage", "6–8 Fotos ihrer Arbeiten, 3–5 Leistungen, Kontakt", "Buttons für Instagram und WhatsApp",
-               "Webadresse und der erste Monat Hosting", "Impressum und Datenschutz (die Angaben macht die Freundin)"],
-        then_t="Danach entscheidet sie selbst:",
-        then=["Website behalten — 19 € im Monat", "Rundum-Website für 450 € oder Website + Google-Profil für 550 € — die 100 € werden angerechnet",
-              "nicht gebraucht — Gutschein weitergeben oder selbst einlösen"],
-        noabo="Kein Abo im Hintergrund: Nach dem ersten Monat frage ich nach, ob die Website bleiben soll.",
+        items=["Website nach Vorlage — eine Seite", "2 Sprachen mit Umschalter: Deutsch + Ukrainisch oder Russisch", "6–8 Fotos ihrer Arbeiten, 3–5 Leistungen, Kontakt", "Buttons für Instagram und WhatsApp",
+               "2 Monate Hosting", "Karte mit QR-Code zu ihrer Website — Datei zum Drucken", "Bild für die Instagram-Story: „Ich habe jetzt eine Website“", "Impressum und Datenschutz (die Angaben macht die Freundin)"],
+        then_t="Nach 2 Monaten entscheidet sie selbst:",
+        then=["Abo — 19 € im Monat, mindestens 12 Monate", "Kauf — 350 € dazu, und die Website gehört ihr für immer (Preis 450 €, die 100 € sind angerechnet)",
+              "nicht gebraucht — die Website geht einfach offline, es kostet nichts"],
+        worth=("Einzeln gerechnet", "zweite Sprache", "2 Monate Website je {m} €", "QR-Karte und Story-Bild", "inklusive", "Zusammen", "Mit dem Gutschein"),
+        noabo="Keine automatischen Abbuchungen: Vor Ende des zweiten Monats schreibe ich ihr und frage, wofür sie sich entscheidet.",
         how="So funktioniert’s",
         steps=[("Schreiben Sie „GESCHENK“", "per WhatsApp oder Instagram-Direct — ich antworte und erkläre alles."),
                ("Schicken Sie ihren Instagram", "daraus stelle ich ihre Arbeiten und ihren Stil zusammen."),
@@ -104,13 +111,23 @@ T = {
         aria0="Umschlag öffnen — Muster-Gutschein", aria1="Umschlag schließen",
         strip="<b>Eine Website verschenken?</b> Gutschein für 100 € — die Freundin bekommt einen Website-Start.", strip_go="Mehr dazu →",
         faq=("Kann man eine Website verschenken?",
-             "Ja. Der Gutschein für 100 € ist ein Website-Start für die Freundin: eine Seite mit ihren Arbeiten, Leistungen und Kontakt, der erste Monat Hosting ist inklusive. Gültig 3 Jahre, übertragbar.",
+             "Ja. Der Gutschein für 100 € ist ein Website-Start für die Freundin: eine Seite in zwei Sprachen mit ihren Arbeiten, Leistungen und Kontakt, 2 Monate Hosting und eine Karte mit QR-Code sind inklusive. Gültig 3 Jahre, übertragbar.",
              "Mehr dazu →"),
     ),
 }
 
 IG_SVG = ('<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">'
           '<rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/></svg>')
+
+
+def worth_html(t):
+    """«Если считать отдельно»: только реальные цены из preise.py (UWG)."""
+    m = PR.PRICES["monthly"]
+    lang2 = [x["price"] for x in PR.PRICES["options"] if x["id"] == "lang2"][0]
+    h, a, b, qr, inc, total, card = t["worth"]
+    row = '<div%s><span>%s</span><b>%s</b></div>'
+    return ('<div class="gs-worth"><p>%s</p>' % esc(h) + row % ("", esc(a), "%d €" % lang2) + row % ("", esc(b.format(m=m)), "%d €" % (2 * m))
+            + row % ("", esc(qr), esc(inc)) + row % (' class="sum"', esc(total), "<s>%d €</s>" % (lang2 + 2 * m)) + row % (' class="now"', esc(card), "100 €") + '</div>\n')
 
 
 def wa_href(lang, wa_num):
@@ -155,13 +172,13 @@ def envelope_html(lang):
             '            <span class="genv-back" aria-hidden="true"></span>\n'
             '            <span class="genv-cert" lang="%s"><span class="c-stamp">%s</span><span class="c-lab">%s</span>'
             '<span class="c-title">%s <i>%s</i></span>'
-            '<span class="c-row"><span><span class="c-who">%s<b>%s</b></span><span class="c-who">%s<b>%s</b></span></span><span class="c-sum">100 €</span></span>'
+            '<span class="c-row"><span><span class="c-who">%s<b>%s</b></span><span class="c-who">%s<b>%s</b></span></span><span class="c-qr"><img src="/images/qr-%s.svg" alt="" width="66" height="66" loading="lazy" decoding="async"></span><span class="c-sum">100 €</span></span>'
             '<span class="c-foot"><span>olhapolishchuk.de</span><span>№ %s</span></span></span>\n'
             '            <span class="genv-front" aria-hidden="true"></span>\n            <span class="genv-flap" aria-hidden="true"></span>\n'
             '            <span class="genv-seal" aria-hidden="true"><img src="/images/logo-navy-96.webp" alt="" width="96" height="96" loading="lazy" decoding="async"></span>\n'
             '          </button>\n        </div>\n        <p class="genv-hint" id="genv-hint" aria-live="polite" data-h0="%s" data-h1="%s">%s</p>\n      </div>\n'
             % (esc(t["aria0"]), esc(t["aria0"]), esc(t["aria1"]), lang, esc(t["c_stamp"]), esc(t["c_lab"]),
-               esc(t["c_title"][0]), esc(t["c_title"][1]), esc(t["c_for"]), esc(t["c_to"]), esc(t["c_from"]), esc(t["c_by"]),
+               esc(t["c_title"][0]), esc(t["c_title"][1]), esc(t["c_for"]), esc(t["c_to"]), esc(t["c_from"]), esc(t["c_by"]), lang,
                SAMPLE_NO, esc(t["hint0"]), esc(t["hint1"]), esc(t["hint0"])))
 
 
@@ -174,6 +191,7 @@ def section_html(lang, wa_num, wa_icon, gift_link=""):
     o.append(envelope_html(lang))
     o.append('      <div class="gs-card">\n        <div class="gs-card-h"><span>%s</span><b>100 €</b></div>\n        <p class="gs-card-t">%s</p>\n        <ul class="gs-inc">%s</ul>\n'
              % (esc(t["card_k"]), esc(t["card_t"]), "".join("<li>%s</li>" % esc(x) for x in t["items"])))
+    o.append('        ' + worth_html(t))
     o.append('        <p class="gs-card-t">%s</p>\n        <ul class="gs-then">%s</ul>\n        <p class="gs-noabo">%s</p>\n      </div>\n    </div>\n'
              % (esc(t["then_t"]), "".join("<li>%s</li>" % esc(x) for x in t["then"]), esc(t["noabo"])))
     o.append('    <h3 class="gs-how">%s</h3>\n    <ol class="gs-steps">\n' % esc(t["how"]))
@@ -232,6 +250,12 @@ CSS = r"""
 .gs-card li{position:relative;padding-left:22px;margin:6px 0;color:var(--ink-soft);font-size:15px;line-height:1.5}
 .gs-inc li::before{content:"";position:absolute;left:4px;top:.6em;width:7px;height:7px;border-radius:50%;background:var(--amber)}
 .gs-then li::before{content:"→";position:absolute;left:0;top:0;color:#B4572F;font-weight:700}
+.gs-worth{border:1px dashed var(--amber);border-radius:12px;padding:12px 16px;margin:0 0 18px;font-size:14.5px}
+.gs-worth p{font-weight:700;margin:0 0 6px}
+.gs-worth div{display:flex;justify-content:space-between;gap:12px;padding:3px 0;color:var(--ink-soft)}
+.gs-worth b{color:var(--ink);white-space:nowrap}
+.gs-worth .sum{border-top:1px solid var(--line);margin-top:5px;padding-top:7px}
+.gs-worth .now{color:var(--ink);font-weight:700}.gs-worth .now b{color:#B4572F;font-size:17px}
 .gs-noabo{font-size:14px;color:var(--ink);background:var(--amber-pale);border-radius:10px;padding:10px 14px;margin:0}
 .gs-how{font-family:'DM Serif Display',serif;font-weight:400;font-size:clamp(1.4rem,2.2vw,1.8rem);margin:44px 0 18px}
 .gs-steps{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
@@ -270,6 +294,8 @@ CSS = r"""
 .genv-cert .c-row{display:flex;justify-content:space-between;align-items:flex-end;margin-top:3cqw;padding-top:3cqw;border-top:1px solid rgba(255,255,255,.15)}
 .genv-cert .c-who{display:block;font-size:2.6cqw;color:rgba(255,255,255,.6);line-height:1.9}
 .genv-cert .c-who b{font-family:'DM Serif Display',serif;font-style:italic;font-weight:400;font-size:4.6cqw;color:#fff;margin-left:1.6cqw}
+.genv-cert .c-qr{display:block;width:16.5cqw;height:16.5cqw;background:#FDF3E6;border-radius:1.4cqw;overflow:hidden;flex-shrink:0;margin:0 1cqw}
+.genv-cert .c-qr img{display:block;width:100%;height:100%}
 .genv-cert .c-sum{font-family:'DM Serif Display',serif;font-size:11cqw;line-height:1;color:#E3A27E;white-space:nowrap}
 .genv-cert .c-foot{display:flex;justify-content:space-between;margin-top:3cqw;font-size:2.5cqw;color:rgba(255,255,255,.55);letter-spacing:.04em}
 .genv-cert .c-stamp{position:absolute;right:5cqw;top:4.6cqw;transform:rotate(-12deg);border:1.5px solid rgba(255,255,255,.55);border-radius:4px;padding:.6cqw 1.6cqw;font-size:2.5cqw;letter-spacing:.18em;text-transform:uppercase;font-weight:600;color:rgba(255,255,255,.75)}

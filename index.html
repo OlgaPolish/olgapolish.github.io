@@ -248,7 +248,7 @@
      "name": "Kann man eine Website verschenken?",
      "acceptedAnswer": {
       "@type": "Answer",
-      "text": "Ja. Der Gutschein für 100 € ist ein Website-Start für die Freundin: eine Seite mit ihren Arbeiten, Leistungen und Kontakt, der erste Monat Hosting ist inklusive. Gültig 3 Jahre, übertragbar."
+      "text": "Ja. Der Gutschein für 100 € ist ein Website-Start für die Freundin: eine Seite in zwei Sprachen mit ihren Arbeiten, Leistungen und Kontakt, 2 Monate Hosting und eine Karte mit QR-Code sind inklusive. Gültig 3 Jahre, übertragbar."
      }
     },
     {
@@ -1207,6 +1207,12 @@ article.post a.inl{color:#9A6424;text-decoration:underline;text-underline-offset
 .gs-card li{position:relative;padding-left:22px;margin:6px 0;color:var(--ink-soft);font-size:15px;line-height:1.5}
 .gs-inc li::before{content:"";position:absolute;left:4px;top:.6em;width:7px;height:7px;border-radius:50%;background:var(--amber)}
 .gs-then li::before{content:"→";position:absolute;left:0;top:0;color:#B4572F;font-weight:700}
+.gs-worth{border:1px dashed var(--amber);border-radius:12px;padding:12px 16px;margin:0 0 18px;font-size:14.5px}
+.gs-worth p{font-weight:700;margin:0 0 6px}
+.gs-worth div{display:flex;justify-content:space-between;gap:12px;padding:3px 0;color:var(--ink-soft)}
+.gs-worth b{color:var(--ink);white-space:nowrap}
+.gs-worth .sum{border-top:1px solid var(--line);margin-top:5px;padding-top:7px}
+.gs-worth .now{color:var(--ink);font-weight:700}.gs-worth .now b{color:#B4572F;font-size:17px}
 .gs-noabo{font-size:14px;color:var(--ink);background:var(--amber-pale);border-radius:10px;padding:10px 14px;margin:0}
 .gs-how{font-family:'DM Serif Display',serif;font-weight:400;font-size:clamp(1.4rem,2.2vw,1.8rem);margin:44px 0 18px}
 .gs-steps{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
@@ -1245,6 +1251,8 @@ article.post a.inl{color:#9A6424;text-decoration:underline;text-underline-offset
 .genv-cert .c-row{display:flex;justify-content:space-between;align-items:flex-end;margin-top:3cqw;padding-top:3cqw;border-top:1px solid rgba(255,255,255,.15)}
 .genv-cert .c-who{display:block;font-size:2.6cqw;color:rgba(255,255,255,.6);line-height:1.9}
 .genv-cert .c-who b{font-family:'DM Serif Display',serif;font-style:italic;font-weight:400;font-size:4.6cqw;color:#fff;margin-left:1.6cqw}
+.genv-cert .c-qr{display:block;width:16.5cqw;height:16.5cqw;background:#FDF3E6;border-radius:1.4cqw;overflow:hidden;flex-shrink:0;margin:0 1cqw}
+.genv-cert .c-qr img{display:block;width:100%;height:100%}
 .genv-cert .c-sum{font-family:'DM Serif Display',serif;font-size:11cqw;line-height:1;color:#E3A27E;white-space:nowrap}
 .genv-cert .c-foot{display:flex;justify-content:space-between;margin-top:3cqw;font-size:2.5cqw;color:rgba(255,255,255,.55);letter-spacing:.04em}
 .genv-cert .c-stamp{position:absolute;right:5cqw;top:4.6cqw;transform:rotate(-12deg);border:1.5px solid rgba(255,255,255,.55);border-radius:4px;padding:.6cqw 1.6cqw;font-size:2.5cqw;letter-spacing:.18em;text-transform:uppercase;font-weight:600;color:rgba(255,255,255,.75)}
@@ -1651,7 +1659,7 @@ var p=document.getElementById("pre");if(p&&p.classList.contains("on")){document.
     <p class="sec-sub">Starten Sie mit dem Abo ohne Einrichtungsgebühr und wählen Sie dazu, was Sie wirklich brauchen. Oder kaufen Sie die Webseite einmal — ohne monatliche Kosten.</p>
     <ul class="pr-common"><li>Kostenlose Demo vor der Zahlung</li><li>Beratung auch auf Ukrainisch oder Russisch</li><li>Hilfe bei der Domain auf Ihren Namen</li><li>Impressum und Datenschutz</li><li>Endpreise ohne Umsatzsteuer</li></ul>
     <div class="pr-promo" id="aktion" hidden>
-      <div><span class="pp-tag">Aktion</span><h3>Bis 31. Januar: Webseite mit Effekten — für dieselben 19 € im Monat</h3><p>Animationen, großes Menü und lebendige Fotos — ohne Aufpreis. Eine Sprache, 0 € Einrichtungsgebühr, mindestens 12 Monate.</p></div>
+      <div><span class="pp-tag">Aktion</span><h3>Bis 31. Januar: Webseite mit Effekten — für dieselben 19 € im Monat</h3><p>Animationen, großes Menü und lebendige Fotos — ohne Aufpreis. Sonst gehören sie zur Option „Design für Ihr Studio“ für 99 €. Eine Sprache, 0 € Einrichtungsgebühr, mindestens 12 Monate.</p></div>
       <a href="#contact" class="pkg-btn fxb" data-umami-event="paket-anfragen" data-umami-event-paket="aktion">Kostenlose Demo anfordern<span class="ar" aria-hidden="true">→</span></a>
     </div>
     <div class="pr-bk">
@@ -1671,7 +1679,7 @@ var p=document.getElementById("pre");if(p&&p.classList.contains("on")){document.
           <li>Impressum und Datenschutzerklärung</li>
           <li>eine kleine Änderung im Monat</li>
         </ul>
-        <details class="pr-dom"><summary data-umami-event="domain-info">Möchten Sie einen schönen Namen für Ihre Webseite, zum Beispiel ihr-name.de?</summary><div><p>Die Domain kaufen Sie separat, meist für etwa 6 € im Jahr. Ich helfe Ihnen dabei:</p><ol><li>Sie überlegen sich 2–3 Namen, ich prüfe, welcher frei ist.</li><li>Sie kaufen die Domain auf Ihren Namen, ich begleite Sie bei jedem Schritt.</li><li>Ich verbinde sie mit Ihrer Webseite.</li></ol><p><b>Die Domain gehört Ihnen und bleibt Ihre, auch wenn Sie das Abo kündigen.</b></p></div></details><div class="pr-try" id="website-abo"><p>Möchten Sie es zuerst selbst ausprobieren? <b>Erstellen Sie einen Entwurf Ihrer Webseite.</b></p><a href="/website-selbst/?lang=de" data-umami-event="website-selbst-teaser">Ausprobieren →</a></div>
+        <details class="pr-dom"><summary data-umami-event="domain-info">Möchten Sie einen schönen Namen für Ihre Webseite, zum Beispiel ihr-name.de?</summary><div><p>Die Domain kaufen Sie separat: .de meist für etwa 6 € im Jahr, andere Endungen (.com, .beauty) kosten mehr. Ich helfe Ihnen dabei:</p><ol><li>Sie überlegen sich 2–3 Namen, ich prüfe, welcher frei ist.</li><li>Sie kaufen die Domain auf Ihren Namen, ich begleite Sie bei jedem Schritt.</li><li>Ich verbinde sie mit Ihrer Webseite.</li></ol><p><b>Die Domain gehört Ihnen und bleibt Ihre, auch wenn Sie das Abo kündigen.</b></p></div></details><div class="pr-try" id="website-abo"><p>Möchten Sie es zuerst selbst ausprobieren? <b>Erstellen Sie einen Entwurf Ihrer Webseite.</b></p><a href="/website-selbst/?lang=de" data-umami-event="website-selbst-teaser">Ausprobieren →</a></div>
         <button type="button" class="pr-add" id="prAdd">+ Optionen hinzufügen</button>
       </article>
       <div class="calc" id="rechner">
@@ -1830,7 +1838,7 @@ var p=document.getElementById("pre");if(p&&p.classList.contains("on")){document.
         <div class="genv" id="genv">
           <button class="genv-btn" type="button" aria-expanded="false" aria-label="Umschlag öffnen — Muster-Gutschein" data-a0="Umschlag öffnen — Muster-Gutschein" data-a1="Umschlag schließen" data-umami-event="geschenk-umschlag">
             <span class="genv-back" aria-hidden="true"></span>
-            <span class="genv-cert" lang="de"><span class="c-stamp">Muster</span><span class="c-lab">Geschenkgutschein</span><span class="c-title">Deine Website <i>wartet schon</i></span><span class="c-row"><span><span class="c-who">für<b>Elena</b></span><span class="c-who">von<b>Irina</b></span></span><span class="c-sum">100 €</span></span><span class="c-foot"><span>olhapolishchuk.de</span><span>№ WEB-26-0001-K7</span></span></span>
+            <span class="genv-cert" lang="de"><span class="c-stamp">Muster</span><span class="c-lab">Geschenkgutschein</span><span class="c-title">Deine Website <i>wartet schon</i></span><span class="c-row"><span><span class="c-who">für<b>Elena</b></span><span class="c-who">von<b>Irina</b></span></span><span class="c-qr"><img src="/images/qr-de.svg" alt="" width="66" height="66" loading="lazy" decoding="async"></span><span class="c-sum">100 €</span></span><span class="c-foot"><span>olhapolishchuk.de</span><span>№ WEB-26-0001-K7</span></span></span>
             <span class="genv-front" aria-hidden="true"></span>
             <span class="genv-flap" aria-hidden="true"></span>
             <span class="genv-seal" aria-hidden="true"><img src="/images/logo-navy-96.webp" alt="" width="96" height="96" loading="lazy" decoding="async"></span>
@@ -1841,10 +1849,11 @@ var p=document.getElementById("pre");if(p&&p.classList.contains("on")){document.
       <div class="gs-card">
         <div class="gs-card-h"><span>Gutschein für eine Website</span><b>100 €</b></div>
         <p class="gs-card-t">Website-Start — sofort fertig:</p>
-        <ul class="gs-inc"><li>eine Seite nach Vorlage</li><li>6–8 Fotos ihrer Arbeiten, 3–5 Leistungen, Kontakt</li><li>Buttons für Instagram und WhatsApp</li><li>Webadresse und der erste Monat Hosting</li><li>Impressum und Datenschutz (die Angaben macht die Freundin)</li></ul>
-        <p class="gs-card-t">Danach entscheidet sie selbst:</p>
-        <ul class="gs-then"><li>Website behalten — 19 € im Monat</li><li>Rundum-Website für 450 € oder Website + Google-Profil für 550 € — die 100 € werden angerechnet</li><li>nicht gebraucht — Gutschein weitergeben oder selbst einlösen</li></ul>
-        <p class="gs-noabo">Kein Abo im Hintergrund: Nach dem ersten Monat frage ich nach, ob die Website bleiben soll.</p>
+        <ul class="gs-inc"><li>Website nach Vorlage — eine Seite</li><li>2 Sprachen mit Umschalter: Deutsch + Ukrainisch oder Russisch</li><li>6–8 Fotos ihrer Arbeiten, 3–5 Leistungen, Kontakt</li><li>Buttons für Instagram und WhatsApp</li><li>2 Monate Hosting</li><li>Karte mit QR-Code zu ihrer Website — Datei zum Drucken</li><li>Bild für die Instagram-Story: „Ich habe jetzt eine Website“</li><li>Impressum und Datenschutz (die Angaben macht die Freundin)</li></ul>
+        <div class="gs-worth"><p>Einzeln gerechnet</p><div><span>zweite Sprache</span><b>79 €</b></div><div><span>2 Monate Website je 19 €</span><b>38 €</b></div><div><span>QR-Karte und Story-Bild</span><b>inklusive</b></div><div class="sum"><span>Zusammen</span><b><s>117 €</s></b></div><div class="now"><span>Mit dem Gutschein</span><b>100 €</b></div></div>
+        <p class="gs-card-t">Nach 2 Monaten entscheidet sie selbst:</p>
+        <ul class="gs-then"><li>Abo — 19 € im Monat, mindestens 12 Monate</li><li>Kauf — 350 € dazu, und die Website gehört ihr für immer (Preis 450 €, die 100 € sind angerechnet)</li><li>nicht gebraucht — die Website geht einfach offline, es kostet nichts</li></ul>
+        <p class="gs-noabo">Keine automatischen Abbuchungen: Vor Ende des zweiten Monats schreibe ich ihr und frage, wofür sie sich entscheidet.</p>
       </div>
     </div>
     <h3 class="gs-how">So funktioniert’s</h3>
@@ -1907,7 +1916,7 @@ var p=document.getElementById("pre");if(p&&p.classList.contains("on")){document.
       <details class="talk"><summary><span class="tk-q">„Das ist zu teuer“</span></summary><p class="tk-a">Webseite mit Google-Profil kostet einmalig 550 €, ohne monatliche Baukasten-Gebühr. Rechnen Sie nach, wie viele Stunden im Monat Sie mit Terminanfragen und Preisfragen im Chat verbringen — das übernimmt die Webseite.</p></details>
       <details class="talk"><summary><span class="tk-q">„Die KI baut mir eine Webseite in 5 Minuten! Wozu brauche ich Sie?“</span></summary><p class="tk-a">Gel-Lack kann man auch kaufen und sich die Nägel zu Hause machen 😉 KI ist mein Werkzeug, wie der Pinsel für eine Künstlerin. Entscheidend ist, wessen Hände ihn führen.</p></details>
       <details class="talk"><summary><span class="tk-q">„Ist ein Impressum wirklich Pflicht?“</span></summary><p class="tk-a">Ja, in Deutschland ist das für jede geschäftliche Webseite Pflicht, auch für eine kleine. Ich erkläre kurz, was hineingehört, und erstelle Impressum und Datenschutzerklärung mit einem bewährten Generator für Ihre Situation, auch als Kleinunternehmer. Eine Rechtsberatung gebe ich nicht.</p></details>
-      <details class="talk"><summary><span class="tk-q">Kann man eine Website verschenken?</span></summary><p class="tk-a">Ja. Der Gutschein für 100 € ist ein Website-Start für die Freundin: eine Seite mit ihren Arbeiten, Leistungen und Kontakt, der erste Monat Hosting ist inklusive. Gültig 3 Jahre, übertragbar. <a class="inl" href="#geschenk">Mehr dazu →</a></p></details>
+      <details class="talk"><summary><span class="tk-q">Kann man eine Website verschenken?</span></summary><p class="tk-a">Ja. Der Gutschein für 100 € ist ein Website-Start für die Freundin: eine Seite in zwei Sprachen mit ihren Arbeiten, Leistungen und Kontakt, 2 Monate Hosting und eine Karte mit QR-Code sind inklusive. Gültig 3 Jahre, übertragbar. <a class="inl" href="#geschenk">Mehr dazu →</a></p></details>
       <details class="talk"><summary><span class="tk-q">Ist die Demo wirklich kostenlos?</span></summary><p class="tk-a">Ja. Ich baue die Demo in 2–3 Werktagen. Gefällt sie Ihnen nicht, lösche ich sie — Sie schulden mir nichts. Sie zahlen nur die Webseite, die Sie bestellt haben, per Rechnung nach Fertigstellung.</p></details>
       <details class="talk"><summary><span class="tk-q">Was brauchen Sie für die Demo?</span></summary><p class="tk-a">Den Link zu Ihrem Instagram und Ihre Stadt. Fotos und Leistungen nehme ich von dort, den Rest frage ich nach.</p></details>
       <details class="talk"><summary><span class="tk-q">Was kostet eine Webseite?</span></summary><p class="tk-a">Die Start-Webseite kostet 19 € im Monat, 0 € Einrichtungsgebühr (mindestens 12 Monate): Hosting inklusive, Domain separat. Oder Sie kaufen Ihre eigene Webseite einmalig für 450 €, zusammen mit dem Google-Profil für 550 € — ohne Abo, Hosting kostenlos. Dauer: 1–2 Wochen nach Ihren Unterlagen.</p></details>

@@ -256,7 +256,7 @@
      "name": "Чи можна подарувати сайт?",
      "acceptedAnswer": {
       "@type": "Answer",
-      "text": "Так. Сертифікат на 100 € — це Сайт-старт для подруги: одна сторінка з її роботами, послугами й контактами, перший місяць розміщення включено. Діє 3 роки, його можна передати."
+      "text": "Так. Сертифікат на 100 € — це Сайт-старт для подруги: одна сторінка двома мовами з її роботами, послугами й контактами, 2 місяці розміщення й картка з QR-кодом включені. Діє 3 роки, його можна передати."
      }
     },
     {
@@ -1215,6 +1215,12 @@ article.post a.inl{color:#9A6424;text-decoration:underline;text-underline-offset
 .gs-card li{position:relative;padding-left:22px;margin:6px 0;color:var(--ink-soft);font-size:15px;line-height:1.5}
 .gs-inc li::before{content:"";position:absolute;left:4px;top:.6em;width:7px;height:7px;border-radius:50%;background:var(--amber)}
 .gs-then li::before{content:"→";position:absolute;left:0;top:0;color:#B4572F;font-weight:700}
+.gs-worth{border:1px dashed var(--amber);border-radius:12px;padding:12px 16px;margin:0 0 18px;font-size:14.5px}
+.gs-worth p{font-weight:700;margin:0 0 6px}
+.gs-worth div{display:flex;justify-content:space-between;gap:12px;padding:3px 0;color:var(--ink-soft)}
+.gs-worth b{color:var(--ink);white-space:nowrap}
+.gs-worth .sum{border-top:1px solid var(--line);margin-top:5px;padding-top:7px}
+.gs-worth .now{color:var(--ink);font-weight:700}.gs-worth .now b{color:#B4572F;font-size:17px}
 .gs-noabo{font-size:14px;color:var(--ink);background:var(--amber-pale);border-radius:10px;padding:10px 14px;margin:0}
 .gs-how{font-family:'DM Serif Display',serif;font-weight:400;font-size:clamp(1.4rem,2.2vw,1.8rem);margin:44px 0 18px}
 .gs-steps{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
@@ -1253,6 +1259,8 @@ article.post a.inl{color:#9A6424;text-decoration:underline;text-underline-offset
 .genv-cert .c-row{display:flex;justify-content:space-between;align-items:flex-end;margin-top:3cqw;padding-top:3cqw;border-top:1px solid rgba(255,255,255,.15)}
 .genv-cert .c-who{display:block;font-size:2.6cqw;color:rgba(255,255,255,.6);line-height:1.9}
 .genv-cert .c-who b{font-family:'DM Serif Display',serif;font-style:italic;font-weight:400;font-size:4.6cqw;color:#fff;margin-left:1.6cqw}
+.genv-cert .c-qr{display:block;width:16.5cqw;height:16.5cqw;background:#FDF3E6;border-radius:1.4cqw;overflow:hidden;flex-shrink:0;margin:0 1cqw}
+.genv-cert .c-qr img{display:block;width:100%;height:100%}
 .genv-cert .c-sum{font-family:'DM Serif Display',serif;font-size:11cqw;line-height:1;color:#E3A27E;white-space:nowrap}
 .genv-cert .c-foot{display:flex;justify-content:space-between;margin-top:3cqw;font-size:2.5cqw;color:rgba(255,255,255,.55);letter-spacing:.04em}
 .genv-cert .c-stamp{position:absolute;right:5cqw;top:4.6cqw;transform:rotate(-12deg);border:1.5px solid rgba(255,255,255,.55);border-radius:4px;padding:.6cqw 1.6cqw;font-size:2.5cqw;letter-spacing:.18em;text-transform:uppercase;font-weight:600;color:rgba(255,255,255,.75)}
@@ -1660,7 +1668,7 @@ var p=document.getElementById("pre");if(p&&p.classList.contains("on")){document.
     <p class="sec-sub">Почніть із підписки без стартового внеску й додайте те, що потрібно саме вам. Або купіть сайт один раз — без щомісячної оплати.</p>
     <ul class="pr-common"><li>Безкоштовне демо до оплати</li><li>Спілкуємося українською або російською</li><li>Допоможу з доменом на ваше ім&#x27;я</li><li>Impressum і Datenschutz</li><li>Ціни без ПДВ і остаточні</li></ul>
     <div class="pr-promo" id="aktion" hidden>
-      <div><span class="pp-tag">Акція</span><h3>До 31 січня: сайт з ефектами — за ті самі 19 € на місяць</h3><p>Анімації, велике меню й живі фото — без доплати. Одна мова, 0 € за старт, мінімум 12 місяців.</p></div>
+      <div><span class="pp-tag">Акція</span><h3>До 31 січня: сайт з ефектами — за ті самі 19 € на місяць</h3><p>Анімації, велике меню й живі фото — без доплати. Зазвичай вони входять в опцію «Дизайн під студію» за 99 €. Одна мова, 0 € за старт, мінімум 12 місяців.</p></div>
       <a href="#contact" class="pkg-btn fxb" data-umami-event="paket-anfragen" data-umami-event-paket="aktion">Отримати безкоштовне демо<span class="ar" aria-hidden="true">→</span></a>
     </div>
     <div class="pr-bk">
@@ -1680,7 +1688,7 @@ var p=document.getElementById("pre");if(p&&p.classList.contains("on")){document.
           <li>Impressum і Datenschutz</li>
           <li>одна дрібна правка на місяць</li>
         </ul>
-        <details class="pr-dom"><summary data-umami-event="domain-info">Хочете гарне ім&#x27;я сайту, наприклад назва-студії.de?</summary><div><p>Домен купується окремо, зазвичай близько 6 € на рік. Я допоможу:</p><ol><li>Ви придумуєте 2–3 імені, я перевіряю, яке вільне.</li><li>Купуєте домен на своє ім&#x27;я, я підказую кожен крок.</li><li>Я підключаю його до вашого сайту.</li></ol><p><b>Домен ваш і залишиться вашим, навіть якщо ви скасуєте підписку.</b></p></div></details><div class="pr-try" id="website-abo"><p>Хочете спершу спробувати самі? <b>Зберіть чернетку свого сайту.</b></p><a href="/website-selbst/?lang=uk" data-umami-event="website-selbst-teaser">Спробувати →</a></div>
+        <details class="pr-dom"><summary data-umami-event="domain-info">Хочете гарне ім&#x27;я сайту, наприклад назва-студії.de?</summary><div><p>Домен купується окремо: .de — зазвичай близько 6 € на рік, інші закінчення (.com, .beauty) — дорожче. Я допоможу:</p><ol><li>Ви придумуєте 2–3 імені, я перевіряю, яке вільне.</li><li>Купуєте домен на своє ім&#x27;я, я підказую кожен крок.</li><li>Я підключаю його до вашого сайту.</li></ol><p><b>Домен ваш і залишиться вашим, навіть якщо ви скасуєте підписку.</b></p></div></details><div class="pr-try" id="website-abo"><p>Хочете спершу спробувати самі? <b>Зберіть чернетку свого сайту.</b></p><a href="/website-selbst/?lang=uk" data-umami-event="website-selbst-teaser">Спробувати →</a></div>
         <button type="button" class="pr-add" id="prAdd">+ Додати опції</button>
       </article>
       <div class="calc" id="rechner">
@@ -1839,7 +1847,7 @@ var p=document.getElementById("pre");if(p&&p.classList.contains("on")){document.
         <div class="genv" id="genv">
           <button class="genv-btn" type="button" aria-expanded="false" aria-label="Відкрити конверт — зразок сертифіката" data-a0="Відкрити конверт — зразок сертифіката" data-a1="Закрити конверт" data-umami-event="geschenk-umschlag">
             <span class="genv-back" aria-hidden="true"></span>
-            <span class="genv-cert" lang="uk"><span class="c-stamp">Зразок</span><span class="c-lab">Подарунковий сертифікат</span><span class="c-title">Твій сайт <i>уже чекає</i></span><span class="c-row"><span><span class="c-who">для<b>Олена</b></span><span class="c-who">від<b>Ірина</b></span></span><span class="c-sum">100 €</span></span><span class="c-foot"><span>olhapolishchuk.de</span><span>№ WEB-26-0001-K7</span></span></span>
+            <span class="genv-cert" lang="uk"><span class="c-stamp">Зразок</span><span class="c-lab">Подарунковий сертифікат</span><span class="c-title">Твій сайт <i>уже чекає</i></span><span class="c-row"><span><span class="c-who">для<b>Олена</b></span><span class="c-who">від<b>Ірина</b></span></span><span class="c-qr"><img src="/images/qr-uk.svg" alt="" width="66" height="66" loading="lazy" decoding="async"></span><span class="c-sum">100 €</span></span><span class="c-foot"><span>olhapolishchuk.de</span><span>№ WEB-26-0001-K7</span></span></span>
             <span class="genv-front" aria-hidden="true"></span>
             <span class="genv-flap" aria-hidden="true"></span>
             <span class="genv-seal" aria-hidden="true"><img src="/images/logo-navy-96.webp" alt="" width="96" height="96" loading="lazy" decoding="async"></span>
@@ -1850,10 +1858,11 @@ var p=document.getElementById("pre");if(p&&p.classList.contains("on")){document.
       <div class="gs-card">
         <div class="gs-card-h"><span>Сертифікат на сайт</span><b>100 €</b></div>
         <p class="gs-card-t">Сайт-старт — готовий одразу:</p>
-        <ul class="gs-inc"><li>одна сторінка за шаблоном</li><li>6–8 фото робіт, 3–5 послуг, контакти</li><li>кнопки Instagram і WhatsApp</li><li>адреса сайту й перший місяць розміщення</li><li>Impressum і Datenschutz (дані для них дає подруга)</li></ul>
-        <p class="gs-card-t">А далі — як вона вирішить:</p>
-        <ul class="gs-then"><li>залишити сайт — 19 €/міс.</li><li>сайт під ключ за 450 € або «Сайт + Google» за 550 € — 100 € уже зараховано</li><li>не потрібен — сертифікат можна передати або використати самій</li></ul>
-        <p class="gs-noabo">Жодних автоматичних списань: після першого місяця я запитаю, чи залишити сайт.</p>
+        <ul class="gs-inc"><li>сайт за шаблоном — одна сторінка</li><li>2 мови з перемикачем: німецька + українська або російська</li><li>6–8 фото робіт, 3–5 послуг, контакти</li><li>кнопки Instagram і WhatsApp</li><li>2 місяці розміщення (хостинг)</li><li>картка з QR-кодом на її сайт — файл для друку</li><li>картинка для Stories «У мене тепер є сайт»</li><li>Impressum і Datenschutz (дані для них дає подруга)</li></ul>
+        <div class="gs-worth"><p>Якщо рахувати окремо</p><div><span>друга мова</span><b>79 €</b></div><div><span>2 місяці сайту по 19 €</span><b>38 €</b></div><div><span>QR-картка й картинка для Stories</span><b>входить</b></div><div class="sum"><span>Разом</span><b><s>117 €</s></b></div><div class="now"><span>За сертифікатом</span><b>100 €</b></div></div>
+        <p class="gs-card-t">Через 2 місяці вона вирішує сама:</p>
+        <ul class="gs-then"><li>підписка — 19 €/міс., мінімум 12 місяців</li><li>купівля — доплата 350 €, і сайт її назавжди (ціна 450 €, 100 € уже зараховано)</li><li>не потрібен — сайт просто вимикається, платити нічого не треба</li></ul>
+        <p class="gs-noabo">Жодних автоматичних списань: перед кінцем другого місяця я сама напишу їй і запитаю, що вона обирає.</p>
       </div>
     </div>
     <h3 class="gs-how">Як це працює</h3>
@@ -1917,7 +1926,7 @@ var p=document.getElementById("pre");if(p&&p.classList.contains("on")){document.
       <details class="talk"><summary><span class="tk-q">«Це дорого»</span></summary><p class="tk-a">Сайт із Google-профілем — 550 € один раз, без щомісячної плати за конструктор. Порахуйте, скільки годин на місяць ви витрачаєте на запис і питання в переписці: сайт бере це на себе.</p></details>
       <details class="talk"><summary><span class="tk-q">«ШІ зробить мені сайт за 5 хвилин! Навіщо мені ви?»</span></summary><p class="tk-a">А гель-лак можна купити й зробити манікюр удома 😉 ШІ — мій інструмент, як пензель у художника. Важливо, чиї руки його тримають.</p></details>
       <details class="talk"><summary><span class="tk-q">«А Impressum — це взагалі обов&#x27;язково?»</span></summary><p class="tk-a">Так, у Німеччині це обов&#x27;язково для будь-якого комерційного сайту, навіть маленького. Коротко поясню, що це, і зроблю Impressum і Datenschutz за перевіреним генератором для вашої ситуації, зокрема для Kleinunternehmer. Юридичних консультацій я не даю.</p></details>
-      <details class="talk"><summary><span class="tk-q">Чи можна подарувати сайт?</span></summary><p class="tk-a">Так. Сертифікат на 100 € — це Сайт-старт для подруги: одна сторінка з її роботами, послугами й контактами, перший місяць розміщення включено. Діє 3 роки, його можна передати. <a class="inl" href="#geschenk">Детальніше →</a></p></details>
+      <details class="talk"><summary><span class="tk-q">Чи можна подарувати сайт?</span></summary><p class="tk-a">Так. Сертифікат на 100 € — це Сайт-старт для подруги: одна сторінка двома мовами з її роботами, послугами й контактами, 2 місяці розміщення й картка з QR-кодом включені. Діє 3 роки, його можна передати. <a class="inl" href="#geschenk">Детальніше →</a></p></details>
       <details class="talk"><summary><span class="tk-q">Демо справді безкоштовне?</span></summary><p class="tk-a">Так. Я збираю демо за 2–3 робочі дні. Якщо не сподобається — видаляю, ви нічого не винні. Платите лише за сайт, який замовили, за рахунком після виконання.</p></details>
       <details class="talk"><summary><span class="tk-q">Що потрібно для демо?</span></summary><p class="tk-a">Посилання на ваш Instagram і місто. Фото й послуги я візьму звідти, решту запитаю.</p></details>
       <details class="talk"><summary><span class="tk-q">Скільки коштує створити сайт у Німеччині?</span></summary><p class="tk-a">«Старт під ключ» — 19 € на місяць, 0 € за старт (мінімум 12 місяців): хостинг включено, домен окремо. Або свій сайт один раз за 450 €, разом із профілем у Google Картах — 550 €, без абонплати, хостинг безкоштовний. Термін — 1–2 тижні після ваших матеріалів. <a class="inl" href="/uk/sait-vizytka-dlia-maistra-manikiuru.html">Детально →</a></p></details>
